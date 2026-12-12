@@ -33,7 +33,7 @@ export function ProductCard({ product }: { product: Product }) {
         className={
           named
             ? "store-accent-text text-xs font-medium sm:text-sm"
-            : "store-heading text-sm font-semibold sm:text-base"
+            : "store-accent-text text-sm font-semibold tabular-nums sm:text-base"
         }
       >
         {formatMoney(discountedPrice(product))}

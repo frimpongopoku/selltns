@@ -129,7 +129,7 @@ export default async function ProductPage({
             )}
             <span
               className={
-                named ? "store-accent-text text-xl font-medium" : "store-heading text-3xl font-semibold"
+                named ? "store-accent-text text-xl font-medium" : "store-accent-text text-3xl font-semibold tabular-nums"
               }
             >
               {formatMoney(discountedPrice(product))}
