@@ -4,6 +4,7 @@ import { getMe } from "@/lib/get-me";
 import { requireRole } from "@/lib/require-role";
 import { PaymentMethodsManager } from "@/components/admin/payment-methods-manager";
 import { PaymentPageLinkCard } from "@/components/admin/payment-page-link-card";
+import { GuideLink } from "@/components/guides/guide-link";
 
 export const metadata = { title: "Payment methods" };
 
@@ -15,7 +16,10 @@ export default async function AdminPaymentsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold">Payment methods</h1>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <h1 className="text-2xl font-semibold">Payment methods</h1>
+        <GuideLink slug="payments" />
+      </div>
       <div className="mt-7">
         <PaymentPageLinkCard slug={me.tenant.slug} />
       </div>

@@ -93,7 +93,7 @@ function newRow(patch: Partial<DraftRow> = {}): DraftRow {
     affiliatePrice: "",
     forAffiliates: true,
     stock: "",
-    alwaysInStock: false,
+    alwaysInStock: true,
     isActive: true,
     sizes: [],
     colors: [],

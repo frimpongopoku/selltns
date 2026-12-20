@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .lc { margin-top: 22px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; }
+    .lc-l { flex: 1; min-width: 0; }
+    .lc-t { font: 600 17px/1.2 "Inter"; }
+    .lc-u { font: 400 16px/1.2 "Inter"; color: var(--muted); margin-top: 5px; }
+    .lc-on { display: flex; align-items: center; gap: 10px; font: 500 15px/1 "Inter"; position: relative; width: 150px; }
+    .lc-on span + span { position: absolute; left: 56px; opacity: 0; }
+    .flt { margin-top: 22px; display: flex; gap: 8px; }
+    .flt span { font: 500 15px/1 "Inter"; padding: 9px 13px; border-radius: 99px; border: 1px solid var(--line); }
+    .flt span:first-child { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .dg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .di { padding: 10px; position: relative; }
+    .di .pi { height: 128px; }
+    .di-n { font: 500 16px/1.2 "Inter"; margin: 10px 4px 0; }
+    .di-d { font: 400 14px/1.2 "Inter"; color: var(--muted); margin: 4px 4px 2px; }
+    .di .chk { position: absolute; right: 18px; top: 18px; }
+    .di .ring { position: absolute; right: 18px; top: 18px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: rgba(24, 24, 27, 0.15); }
+    .badge2 { position: absolute; left: 18px; top: 18px; font: 500 13px/1 "Inter"; background: #fff; padding: 6px 9px; border-radius: 99px; }
+    .badge2.red { background: #fee2e2; color: #991b1b; }
+    .selbar { position: absolute; left: 50%; bottom: 26px; width: 640px; margin-left: -320px; padding: 12px 12px 12px 22px; display: flex; align-items: center; gap: 10px; box-shadow: 0 14px 34px rgba(24, 24, 27, 0.16); }
+    .selbar b { flex: 1; font: 600 17px/1 "Inter"; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+    .pc { padding: 10px; }
+    .pc .pi { height: 150px; }
+    .pc-n { font: 500 16px/1.2 "Inter"; margin: 10px 4px 0; }
+    .pc-p { font: 400 15px/1.2 "Inter"; color: var(--muted); margin: 4px; display: flex; justify-content: space-between; }
+    .pc-p span { color: #047857; }
+  </style>
+  <div id="root" data-composition-id="pd-outro" data-width="1920" data-height="1080">
+    <div id="pd-outro-lt" class="lt clip" data-start="0" data-duration="4">
+      
+      <h2 class="title" id="pd-outro-title">Your team shoots. You approve.</h2>
+      <p class="help" id="pd-outro-help">Every guide lives at <b>selltns.com/help/guides</b></p>
+    </div>
+    <div id="pd-outro-win" class="win clip" data-start="0" data-duration="4">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="pd-outro-url">selltns.com/admin</div></div>
+      <div class="vp">
+        <div class="cam" id="pd-outro-cam">
+          <div id="pd-outro-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav on">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="pd-outro-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main">
+            <div class="hd"><div><div class="h1">Products</div><div class="sub">Everything customers can order.</div></div></div>
+            <div class="grid"><div class="card pc"><div class="pi"><div class="ph-img" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="pc-n">Linen shirt</div><div class="pc-p">GHS 150.00<span>In stock</span></div></div><div class="card pc"><div class="pi"><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="pc-n">Wrap dress</div><div class="pc-p">GHS 260.00<span>In stock</span></div></div><div class="card pc"><div class="pi"><div class="ph-img" style="background:linear-gradient(160deg,#f5e3b5,#e2b95c)"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="pc-n">Kente tote</div><div class="pc-p">GHS 120.00<span>In stock</span></div></div></div>
+          </div>
+          </div>
+          
+          <div class="cursor" id="pd-outro-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="pd-outro-toast"><span class="ok">✓</span><span id="pd-outro-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="pd-outro"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#pd-outro-cam"), cur = $("#pd-outro-cur");
+      UI.words(root, "#pd-outro-title, #pd-outro-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 520, y: 420 }, 0);
+      UI.swapIn(tl, $("#pd-outro-content"), 0);
+      
+      UI.wordsIn(tl, root, "#pd-outro-title", 0.15);
+      UI.wordsIn(tl, root, "#pd-outro-help", 0.75);
+      const toastAt = (text, t) => { $("#pd-outro-toast-t").textContent = text; UI.toast(tl, $("#pd-outro-toast"), t); };
+tl.set(cur, { opacity: 0 }, 0);
+      tl.to("#pd-outro-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 3.7);
+      window.__timelines["pd-outro"] = tl;
+    })();
+  </script>
+</template>

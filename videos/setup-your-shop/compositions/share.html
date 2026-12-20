@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .pc { position: absolute; left: 40px; top: 124px; width: 240px; padding: 10px; }
+    .pc .pi { height: 240px; border-radius: 10px; background: linear-gradient(160deg, #e7dccb, #cdb99c); display: flex; align-items: center; justify-content: center; }
+    .pc-n { font: 500 17px/1.2 "Inter"; margin: 12px 4px 0; }
+    .pc-p { font: 400 16px/1.2 "Inter"; color: var(--muted); margin: 4px; display: flex; justify-content: space-between; }
+    .pc-p span { color: #047857; }
+    .hd { display: flex; justify-content: space-between; align-items: flex-start; }
+    #share-store { position: absolute; inset: 0; background: #fff; clip-path: circle(0px at 115px 695px); }
+    .sf-h { height: 64px; background: var(--theme); color: #fff; display: flex; align-items: center; gap: 12px; padding: 0 40px; font: 700 20px/1 "Manrope"; }
+    .sf-h img { width: 34px; height: 34px; border-radius: 8px; }
+    .sf-hero { padding: 34px 40px 10px; }
+    .sf-hero h3 { font: 700 34px/1.1 "Manrope"; letter-spacing: -0.02em; }
+    .sf-hero p { font: 400 16px/1.4 "Inter"; color: var(--muted); margin-top: 8px; }
+    .sf-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 20px 40px; }
+    .sf-i { height: 200px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .sf-n { font: 500 17px/1.2 "Inter"; margin-top: 10px; }
+    .sf-p { font: 400 16px/1.2 "Inter"; color: var(--muted); margin-top: 3px; }
+    .lk { position: absolute; left: 50%; bottom: 30px; margin-left: -300px; width: 600px; padding: 12px 12px 12px 20px; display: flex; align-items: center; gap: 12px; box-shadow: 0 12px 30px rgba(24, 24, 27, 0.14); opacity: 0; }
+    .lk-u { flex: 1; font: 500 18px/1 "Inter"; }
+    #share-toast { top: 84px; bottom: auto; }
+    .lk-u span { display: block; font: 400 13px/1 "Inter"; color: var(--muted); margin-bottom: 6px; }
+  </style>
+  <div id="root" data-composition-id="share" data-width="1920" data-height="1080">
+    <div id="share-lt" class="lt clip" data-start="0" data-duration="7">
+      <p class="step" id="share-step">Step <b>5</b> of 5</p>
+      <h2 class="title" id="share-title">Share your shop link</h2>
+      <p class="help" id="share-help">Tap <b>Visit storefront</b>, then copy your link.</p>
+    </div>
+    <div id="share-win" class="win clip" data-start="0" data-duration="7">
+      <div class="bar"><i></i><i></i><i></i><div class="url" id="share-url"><span id="share-u1">selltns.com/admin/products</span><span id="share-u2" style="position:absolute;left:14px;opacity:0">selltns.com/amas-closet</span></div></div>
+      <div class="vp">
+        <div class="cam" id="share-cam">
+          <div id="share-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav on">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav" id="share-nav-settings">Settings</div>
+          <div class="visit" id="share-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main">
+            <div class="hd"><div><div class="h1">Products</div><div class="sub">Everything customers can order.</div></div><div class="btn">New product</div></div>
+            <div class="card pc"><div class="pi"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="pc-n">Linen shirt</div><div class="pc-p">GHS 180.00<span>In stock</span></div></div>
+          </div>
+          </div>
+          <div id="share-store" data-layout-allow-occlusion data-layout-allow-overlap>
+            <div class="sf-h"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+            <div class="sf-hero"><h3>New in: linen for the heat</h3><p>Order on WhatsApp or here. Delivery across Accra.</p></div>
+            <div class="sf-g">
+              <div><div class="sf-i" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="sf-n">Linen shirt</div><div class="sf-p">GHS 180.00</div></div><div><div class="sf-i" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="sf-n">Wrap dress</div><div class="sf-p">GHS 260.00</div></div><div><div class="sf-i" style="background:linear-gradient(160deg,#f5e3b5,#e2b95c)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="sf-n">Kente tote</div><div class="sf-p">GHS 120.00</div></div><div><div class="sf-i" style="background:linear-gradient(160deg,#efe6d2,#d7c49c)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="sf-n">Straw hat</div><div class="sf-p">GHS 90.00</div></div>
+            </div>
+            <div class="card lk" id="share-link"><div class="lk-u"><span>Your shop link</span>selltns.com/amas-closet</div><div class="btn" id="share-copy">Copy link</div></div>
+          </div>
+          <div class="cursor" id="share-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="share-toast"><span class="ok">✓</span><span id="share-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="share"]');
+      const $ = (s) => root.querySelector(s);
+      const cam = $("#share-cam"), cur = $("#share-cur");
+      UI.words(root, "#share-title, #share-help");
+      const tl = gsap.timeline({ paused: true });
+
+      
+      tl.set(cur, { x: 520, y: 420 }, 0);
+      tl.fromTo($("#share-step") || {}, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#share-title", 0.15);
+      UI.wordsIn(tl, root, "#share-help", 0.75);
+      tl.to("#share-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 6.7);
+      UI.moveTo(tl, cur, $("#share-visit"), cam, 0.35);
+      UI.press(tl, cur, 1.05);
+      tl.to("#share-store", { clipPath: "circle(1400px at 115px 695px)", duration: 0.5, ease: "power2.in" }, 1.15);
+      tl.to("#share-u1", { opacity: 0, duration: 0.1 }, 1.3).to("#share-u2", { opacity: 1, duration: 0.1 }, 1.32);
+      UI.toast(tl, $("#share-link"), 2.0);
+      UI.moveTo(tl, cur, $("#share-copy"), cam, 2.4);
+      UI.press(tl, cur, 3.1);
+      $("#share-toast-t").textContent = "Link copied. Paste it in your bio and status.";
+      UI.toast(tl, $("#share-toast"), 3.25);
+      window.__timelines["share"] = tl;
+    })();
+  </script>
+</template>

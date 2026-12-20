@@ -5,6 +5,7 @@ import { getMe } from "@/lib/get-me";
 import { getSessionToken } from "@/lib/session";
 import { requireRole } from "@/lib/require-role";
 import { GalleryGrid } from "@/components/admin/gallery-grid";
+import { GuideLink } from "@/components/guides/guide-link";
 
 export const metadata = { title: "Gallery" };
 
@@ -38,7 +39,10 @@ export default async function AdminGalleryPage() {
     <div>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">Gallery</h1>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <h1 className="text-2xl font-semibold">Gallery</h1>
+            <GuideLink slug="add-products" />
+          </div>
           <p className="text-sm text-muted-foreground">
             Every photo uploaded anywhere in the admin lands here — this is the picker used for products and
             collections.

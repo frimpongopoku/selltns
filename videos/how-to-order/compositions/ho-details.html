@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .sh { height: 118px; background: var(--theme); color: #fff; padding: 66px 20px 0; display: flex; align-items: center; gap: 10px; font: 700 19px/1 "Manrope"; }
+    .sh img { width: 30px; height: 30px; border-radius: 8px; }
+    .pb { padding: 20px; }
+    .pb h3 { font: 700 26px/1.1 "Manrope"; letter-spacing: -0.02em; }
+    .ci { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font: 400 16px/1.25 "Inter"; }
+    .ci > div:first-child { width: 54px; height: 54px; flex: none; }
+    .ci .n { flex: 1; }
+    .ci .n b { display: block; font-weight: 500; }
+    .ci .n span { color: var(--muted); font-size: 14px; }
+    .ct { display: flex; justify-content: space-between; padding: 14px 0 4px; font: 600 17px/1 "Inter"; }
+    .pb .fld { margin-top: 14px; }
+    .note { margin-top: 14px; border-radius: 14px; padding: 14px 16px; font: 500 15px/1.4 "Inter"; }
+    .note.amber { background: #fef3c7; color: #78350f; }
+    .note.green { background: #dcfce7; color: #14532d; }
+    .note.violet { background: #ede9fe; color: #3b0764; }
+    .p16 { font: 400 16px/1.45 "Inter"; color: #3f3f46; }
+    .big { position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 14px; background: var(--ink); color: #fff; font: 600 18px/56px "Inter"; text-align: center; }
+    .big.o { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .big.wa { background: #16a34a; }
+    .pm2 { border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 14px; }
+    .pm2-h { display: flex; align-items: center; gap: 10px; font: 600 16px/1.2 "Inter"; }
+    .mo { width: 40px; height: 40px; border-radius: 10px; background: #facc15; font: 800 11px/40px "Inter"; text-align: center; }
+    .bk { width: 40px; height: 40px; border-radius: 10px; background: var(--soft); font: 700 12px/40px "Inter"; text-align: center; }
+    .num { font: 600 24px/1 "Inter"; margin-top: 14px; letter-spacing: 0.01em; }
+    .who { font: 400 15px/1.3 "Inter"; color: var(--muted); margin-top: 6px; }
+    .cp { margin-top: 12px; display: inline-block; font: 500 15px/1 "Inter"; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
+    .hist { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .hist div { display: flex; align-items: center; gap: 10px; font: 400 15px/1.2 "Inter"; color: #3f3f46; padding: 6px 0; }
+    .hist i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 24px 24px 0 0; box-shadow: 0 -10px 40px rgba(24,24,27,.18); padding: 26px 20px 34px; z-index: 20; }
+    .sheet h4 { font: 700 22px/1.2 "Manrope"; }
+    .scrim { position: absolute; inset: 0; background: rgba(24,24,27,.35); z-index: 19; opacity: 0; }
+    .hero { height: 330px; }
+    .pn { font: 600 22px/1.2 "Inter"; margin-top: 18px; }
+    .pp { font: 500 19px/1 "Inter"; margin-top: 10px; }
+    .sz { display: flex; gap: 10px; margin-top: 18px; }
+    .sz span { width: 54px; height: 44px; border: 1px solid var(--line); border-radius: 10px; font: 500 16px/42px "Inter"; text-align: center; position: relative; }
+    .cartn { margin-left: auto; position: relative; font: 500 15px/1 "Inter"; background: rgba(255,255,255,.2); border-radius: 999px; padding: 7px 12px; }
+    .done { position: absolute; inset: 0; background: #fff; padding: 190px 28px 0; text-align: center; opacity: 0; }
+    .done .ok3 { width: 76px; height: 76px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 36px/76px "Inter"; margin: 0 auto; }
+    .done h3 { font: 700 30px/1.1 "Manrope"; margin-top: 26px; }
+    .done p { font: 400 17px/1.45 "Inter"; color: #3f3f46; margin-top: 12px; }
+    .done .note { text-align: left; }
+  </style>
+  <div id="root" data-composition-id="ho-details" data-width="1920" data-height="1080">
+    <div id="ho-details-lt" class="lt clip" data-start="0" data-duration="8">
+      <p class="step" id="ho-details-step">Step <b>3</b> of 4</p>
+      <h2 class="title" id="ho-details-title">Add your details</h2>
+      <p class="help" id="ho-details-help">Your name, a phone or WhatsApp number and your email. No account.</p>
+    </div>
+    <div id="ho-details-win" class="phone clip" data-start="0" data-duration="8">
+      <div class="scr">
+        <div class="notch"></div>
+        <div class="cam" id="ho-details-cam" style="width: 392px; height: 872px">
+          <div id="ho-details-content">
+            <div class="sh"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+            <div class="pb">
+              <h3>Your details</h3>
+              <div class="fld"><div class="lbl">Full name</div><div class="inp" id="ho-details-nb"><span class="typed" id="ho-details-name">Kofi Boateng</span></div></div>
+              <div class="fld"><div class="lbl">Phone or WhatsApp number</div><div class="inp" id="ho-details-pb"><span class="typed" id="ho-details-phone">020 123 4567</span></div></div>
+              <div class="fld"><div class="lbl">Email</div><div class="inp" id="ho-details-eb"><span class="typed" id="ho-details-email">kofi@example.com</span></div></div>
+              <p class="p16" style="margin-top:12px">We'll email you a link to track your order. No account needed.</p>
+            </div>
+          </div>
+          
+          <div class="cursor touch" id="ho-details-cur"></div>
+        </div>
+        <div class="toast" id="ho-details-toast"><span class="ok">✓</span><span id="ho-details-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="ho-details"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#ho-details-cam"), cur = $("#ho-details-cur");
+      UI.words(root, "#ho-details-title, #ho-details-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 200, y: 760 }, 0);
+      UI.swapIn(tl, $("#ho-details-content"), 0);
+      tl.fromTo("#ho-details-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#ho-details-title", 0.15);
+      UI.wordsIn(tl, root, "#ho-details-help", 0.75);
+      const toastAt = (text, t) => { $("#ho-details-toast-t").textContent = text; UI.toast(tl, $("#ho-details-toast"), t); };
+
+      UI.moveTo(tl, cur, $("#ho-details-nb"), cam, 0.6, 0.5);
+      UI.press(tl, cur, 1.1);
+      UI.type(tl, $("#ho-details-name"), 1.25);
+      UI.moveTo(tl, cur, $("#ho-details-pb"), cam, 2.2, 0.4);
+      UI.press(tl, cur, 2.65);
+      UI.type(tl, $("#ho-details-phone"), 2.8);
+      UI.moveTo(tl, cur, $("#ho-details-eb"), cam, 3.7, 0.4);
+      UI.press(tl, cur, 4.15);
+      UI.type(tl, $("#ho-details-email"), 4.3);
+      tl.to("#ho-details-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 7.7);
+      window.__timelines["ho-details"] = tl;
+    })();
+  </script>
+</template>

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
-import { Ban, Check, Copy, ImagePlus, Layers, Link2, Loader2, RefreshCw, Trash2, X } from "lucide-react";
+import { Ban, Check, Copy, ImagePlus, Layers, Link2, Loader2, RefreshCw, Split, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -18,6 +18,7 @@ import { ConfirmDeleteDialog } from "@/components/admin/confirm-delete-dialog";
 import { ProductBulkCreateDialog, type BulkRowSeed } from "@/components/admin/product-bulk-create-dialog";
 import {
   adminRemoveDropItems,
+  adminSeparateDropItems,
   clearPhotoDrop,
   createProductFromDrop,
   dropItemsToGallery,
@@ -95,6 +96,7 @@ export function PhotoDropManager({ tenantId }: { tenantId: string }) {
           ? items.filter(needsDetails)
           : items.filter((i) => i.unavailable);
   const chosen = items.filter((i) => selected.has(i.id));
+  const splittable = chosen.filter((i) => i.photos.length > 1);
   const allVisibleSelected = visible.length > 0 && visible.every((i) => selected.has(i.id));
   const url = link?.token ? `${SITE_URL}/drop/${link.token}` : null;
 
@@ -174,6 +176,22 @@ export function PhotoDropManager({ tenantId }: { tenantId: string }) {
       await load();
     } catch {
       toast.error("Couldn't add those to the gallery");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Splits grouped items back into one item per photo. The new items aren't
+  // selected, so the admin can look before acting on them.
+  async function handleSeparate() {
+    setBusy(true);
+    try {
+      const { items: next, created } = await adminSeparateDropItems(splittable.map((i) => i.id));
+      setItems(next);
+      setSelected(new Set());
+      toast.success(`Separated into ${created + splittable.length} items`);
+    } catch (err) {
+      toast.error((err as Error).message || "Couldn't separate those photos");
     } finally {
       setBusy(false);
     }
@@ -424,6 +442,12 @@ export function PhotoDropManager({ tenantId }: { tenantId: string }) {
                 <Trash2 className="h-4 w-4" />
                 Remove
               </Button>
+              {splittable.length > 0 && (
+                <Button variant="outline" size="sm" onClick={handleSeparate} disabled={busy} className="gap-1.5">
+                  <Split className="h-4 w-4" />
+                  Split into single photos
+                </Button>
+              )}
               <Button variant="outline" size="sm" onClick={handleToGallery} disabled={busy} className="gap-1.5">
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
                 Add to gallery only

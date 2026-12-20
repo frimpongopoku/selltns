@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
-import { Ban, Camera, Check, ChevronLeft, Copy, Layers, Loader2, Plus, RotateCcw, Trash2, Undo2, X } from "lucide-react";
+import { Ban, Camera, Check, ChevronLeft, Copy, Layers, Loader2, Plus, RotateCcw, Split, Trash2, Undo2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -19,6 +19,7 @@ import {
   groupDropItems,
   removeDropItemPhoto,
   removeDropItems,
+  separateDropItems,
   setDropItemsUnavailable,
   updateDropItem,
 } from "@/lib/api";
@@ -92,6 +93,9 @@ export function PhotoDropApp({ token, initial }: { token: string; initial: Photo
   const allPickedUnavailable =
     selected.length > 0 && selected.every((id) => items.find((i) => i.id === id)?.unavailable);
   const uploadingCount = uploads.filter((u) => u.status !== "error").length;
+  // One grouped item picked: the main button splits it back into single photos.
+  const splittable =
+    selected.length === 1 ? items.find((i) => i.id === selected[0] && i.photos.length > 1) : undefined;
 
   const refresh = useCallback(async () => {
     try {
@@ -204,6 +208,21 @@ export function PhotoDropApp({ token, initial }: { token: string; initial: Photo
     }
   }
 
+  async function handleSeparate() {
+    if (!splittable) return;
+    setBusy(true);
+    try {
+      const { items: next, created } = await separateDropItems(token, [splittable.id]);
+      setItems(next);
+      toast.success(`Split into ${created + 1} items`);
+      exitSelect();
+    } catch (err) {
+      toast.error((err as Error).message || "Couldn't separate those photos");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function handleUnavailable() {
     const next = !allPickedUnavailable;
     setBusy(true);
@@ -298,7 +317,9 @@ export function PhotoDropApp({ token, initial }: { token: string; initial: Photo
             </Button>
             <div className="min-w-0 flex-1">
               <p className="font-semibold">{selected.length === 0 ? "Select photos" : `${selected.length} selected`}</p>
-              <p className="text-xs text-muted-foreground">Tap photos of the same product to group them</p>
+              <p className="text-xs text-muted-foreground">
+                {splittable ? "Split gives each photo its own item" : "Tap photos of the same product to group them"}
+              </p>
             </div>
           </div>
         </header>
@@ -507,10 +528,17 @@ export function PhotoDropApp({ token, initial }: { token: string; initial: Photo
                   {allPickedUnavailable ? <Undo2 className="size-4" /> : <Ban className="size-4" />}
                   {allPickedUnavailable ? "Available" : "Unavailable"}
                 </Button>
-                <Button className="h-12 flex-1 gap-1.5 text-base sm:flex-none sm:px-8" disabled={selected.length < 2 || busy} onClick={handleGroup}>
-                  {busy ? <Loader2 className="size-4 animate-spin" /> : <Layers className="size-4" />}
-                  {selected.length < 2 ? "Pick 2+ to group" : "Group"}
-                </Button>
+                {splittable ? (
+                  <Button className="h-12 flex-1 gap-1.5 text-base sm:flex-none sm:px-8" disabled={busy} onClick={handleSeparate}>
+                    {busy ? <Loader2 className="size-4 animate-spin" /> : <Split className="size-4" />}
+                    Split into {splittable.photos.length}
+                  </Button>
+                ) : (
+                  <Button className="h-12 flex-1 gap-1.5 text-base sm:flex-none sm:px-8" disabled={selected.length < 2 || busy} onClick={handleGroup}>
+                    {busy ? <Loader2 className="size-4 animate-spin" /> : <Layers className="size-4" />}
+                    {selected.length < 2 ? "Pick 2+ to group" : "Group"}
+                  </Button>
+                )}
               </>
             ) : (
               <>
@@ -535,6 +563,11 @@ export function PhotoDropApp({ token, initial }: { token: string; initial: Photo
           token={token}
           lastPrice={lastPrice}
           onItemChange={(updated) => setItems((prev) => prev.map((i) => (i.id === updated.id ? updated : i)))}
+          onSeparated={(next, created) => {
+            setItems(next);
+            setEditor(null);
+            toast.success(`Split into ${created + 1} items. Each one now needs its own details.`);
+          }}
           onSave={(input) => saveItem(editingItem.id, input)}
           onNext={advance}
           onClose={() => setEditor(null)}
@@ -571,6 +604,7 @@ function ItemEditor({
   token,
   lastPrice,
   onItemChange,
+  onSeparated,
   onSave,
   onNext,
   onClose,
@@ -581,6 +615,7 @@ function ItemEditor({
   token: string;
   lastPrice: number | null;
   onItemChange: (item: DropItem) => void;
+  onSeparated: (items: DropItem[], created: number) => void;
   onSave: (input: DropItemInput) => Promise<void>;
   onNext: () => void;
   onClose: () => void;
@@ -637,6 +672,19 @@ function ItemEditor({
   }
 
   const isLast = position >= total;
+  const [separating, setSeparating] = useState(false);
+
+  // The photos are really different products: give each one its own item.
+  async function separatePhotos() {
+    setSeparating(true);
+    try {
+      const { items: next, created } = await separateDropItems(token, [item.id]);
+      onSeparated(next, created);
+    } catch (err) {
+      toast.error((err as Error).message || "Couldn't separate these photos");
+      setSeparating(false);
+    }
+  }
 
   async function save() {
     const trimmed = price.trim();
@@ -733,7 +781,8 @@ function ItemEditor({
               e.target.value = "";
             }}
           />
-          <div className="flex gap-2 md:self-start">
+          <div className="flex flex-col gap-2 md:self-start">
+          <div className="flex gap-2">
             <div className="relative h-[34dvh] min-h-48 flex-1 overflow-hidden rounded-2xl bg-muted md:h-[min(560px,64dvh)]">
               {photo && <Image src={photo.url} alt={title} fill sizes="(min-width: 768px) 480px, 80vw" className="object-contain" />}
               {photo && item.photos.length > 1 && (
@@ -787,6 +836,18 @@ function ItemEditor({
                 {addingPhotos > 0 ? addingPhotos : "Add"}
               </button>
             </div>
+          </div>
+          {item.photos.length > 1 && (
+            <button
+              type="button"
+              onClick={separatePhotos}
+              disabled={separating || saving}
+              className="flex h-11 items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-medium hover:bg-muted active:bg-muted disabled:opacity-50"
+            >
+              {separating ? <Loader2 className="size-4 shrink-0 animate-spin" /> : <Split className="size-4 shrink-0" />}
+              Not the same product? Split into {item.photos.length} items
+            </button>
+          )}
           </div>
 
           <div className="mt-4 flex flex-col gap-5 md:mt-0">

@@ -1,0 +1,98 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .sh { height: 118px; background: var(--theme); color: #fff; padding: 66px 20px 0; display: flex; align-items: center; gap: 10px; font: 700 19px/1 "Manrope"; }
+    .sh img { width: 30px; height: 30px; border-radius: 8px; }
+    .pb { padding: 20px; }
+    .pb h3 { font: 700 26px/1.1 "Manrope"; letter-spacing: -0.02em; }
+    .ci { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font: 400 16px/1.25 "Inter"; }
+    .ci > div:first-child { width: 54px; height: 54px; flex: none; }
+    .ci .n { flex: 1; }
+    .ci .n b { display: block; font-weight: 500; }
+    .ci .n span { color: var(--muted); font-size: 14px; }
+    .ct { display: flex; justify-content: space-between; padding: 14px 0 4px; font: 600 17px/1 "Inter"; }
+    .pb .fld { margin-top: 14px; }
+    .note { margin-top: 14px; border-radius: 14px; padding: 14px 16px; font: 500 15px/1.4 "Inter"; }
+    .note.amber { background: #fef3c7; color: #78350f; }
+    .note.green { background: #dcfce7; color: #14532d; }
+    .note.violet { background: #ede9fe; color: #3b0764; }
+    .p16 { font: 400 16px/1.45 "Inter"; color: #3f3f46; }
+    .big { position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 14px; background: var(--ink); color: #fff; font: 600 18px/56px "Inter"; text-align: center; }
+    .big.o { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .big.wa { background: #16a34a; }
+    .pm2 { border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 14px; }
+    .pm2-h { display: flex; align-items: center; gap: 10px; font: 600 16px/1.2 "Inter"; }
+    .mo { width: 40px; height: 40px; border-radius: 10px; background: #facc15; font: 800 11px/40px "Inter"; text-align: center; }
+    .bk { width: 40px; height: 40px; border-radius: 10px; background: var(--soft); font: 700 12px/40px "Inter"; text-align: center; }
+    .num { font: 600 24px/1 "Inter"; margin-top: 14px; letter-spacing: 0.01em; }
+    .who { font: 400 15px/1.3 "Inter"; color: var(--muted); margin-top: 6px; }
+    .cp { margin-top: 12px; display: inline-block; font: 500 15px/1 "Inter"; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
+    .hist { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .hist div { display: flex; align-items: center; gap: 10px; font: 400 15px/1.2 "Inter"; color: #3f3f46; padding: 6px 0; }
+    .hist i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 24px 24px 0 0; box-shadow: 0 -10px 40px rgba(24,24,27,.18); padding: 26px 20px 34px; z-index: 20; }
+    .sheet h4 { font: 700 22px/1.2 "Manrope"; }
+    .scrim { position: absolute; inset: 0; background: rgba(24,24,27,.35); z-index: 19; opacity: 0; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .big.red { background: #b91c1c; position: static; margin-top: 18px; }
+    .wa-top { height: 118px; background: #075e54; color: #fff; padding: 66px 20px 0; font: 600 18px/1 "Inter"; }
+    .wa-bg { position: absolute; inset: 118px 0 0 0; background: #efeae2; }
+    .bub { position: absolute; right: 14px; max-width: 290px; background: #d9fdd3; border-radius: 14px 4px 14px 14px; padding: 12px 14px; font: 400 16px/1.4 "Inter"; box-shadow: 0 1px 1px rgba(0,0,0,.08); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="cc-change" data-width="1920" data-height="1080">
+    <div id="cc-change-lt" class="lt clip" data-start="0" data-duration="9">
+      <p class="step" id="cc-change-step">Step <b>3</b> of 3</p>
+      <h2 class="title" id="cc-change-title">Want a change instead?</h2>
+      <p class="help" id="cc-change-help">Message the shop on WhatsApp. Any new total shows on your tracking page.</p>
+    </div>
+    <div id="cc-change-win" class="phone clip" data-start="0" data-duration="9">
+      <div class="scr">
+        <div class="notch"></div>
+        <div class="cam" id="cc-change-cam" style="width: 392px; height: 872px">
+          <div id="cc-change-content">
+            <div class="sh"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+            <div class="pb">
+              <div class="row"><h3>Order #1042</h3><span class="pill blue">Confirmed</span></div>
+              <div class="ci"><div><div class="ph-img" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Linen shirt</b><span>Size M · × 2</span></div><div>GHS 360.00</div></div>
+              <div class="ci"><div><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Wrap dress</b><span>Size L · × 1</span></div><div>GHS 260.00</div></div>
+              <div class="ct"><span>Total</span><span>GHS 620.00</span></div>
+            </div>
+            <div class="big wa" id="cc-change-go">Message Ama's Closet on WhatsApp</div>
+          </div>
+          <div id="cc-change-wa" data-layout-allow-occlusion data-layout-allow-overlap style="position:absolute;inset:0;opacity:0;background:#fff">
+            <div class="wa-top">Ama's Closet</div><div class="wa-bg"></div>
+            <div class="bub" id="cc-change-b1" style="top:150px">Hi! Order #1042. Can I change the wrap dress to size M?</div>
+            <div class="bub" id="cc-change-b2" style="top:250px;right:auto;left:14px;background:#fff;border-radius:4px 14px 14px 14px">Sure, done ✓ Your tracking page has the update.</div>
+          </div>
+          <div class="cursor touch" id="cc-change-cur"></div>
+        </div>
+        <div class="toast" id="cc-change-toast"><span class="ok">✓</span><span id="cc-change-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="cc-change"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#cc-change-cam"), cur = $("#cc-change-cur");
+      UI.words(root, "#cc-change-title, #cc-change-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 200, y: 520 }, 0);
+      UI.swapIn(tl, $("#cc-change-content"), 0);
+      tl.fromTo("#cc-change-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#cc-change-title", 0.15);
+      UI.wordsIn(tl, root, "#cc-change-help", 0.75);
+      const toastAt = (text, t) => { $("#cc-change-toast-t").textContent = text; UI.toast(tl, $("#cc-change-toast"), t); };
+
+      UI.moveTo(tl, cur, $("#cc-change-go"), cam, 1.0, 0.6);
+      UI.press(tl, cur, 1.8);
+      tl.set(cur, { opacity: 0 }, 2.0);
+      tl.fromTo("#cc-change-wa", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 2.0);
+      UI.pop(tl, $("#cc-change-b1"), 2.6);
+      UI.pop(tl, $("#cc-change-b2"), 4.6);
+      tl.to("#cc-change-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 8.7);
+      window.__timelines["cc-change"] = tl;
+    })();
+  </script>
+</template>

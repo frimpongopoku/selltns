@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .fld { margin-top: 18px; }
+    .save { position: absolute; right: 40px; bottom: 32px; }
+    .tps { display: flex; gap: 18px; margin-top: 24px; }
+    .tp { flex: 1; position: relative; }
+    .tp-prev { height: 210px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+    .tc { height: 34px; background: #18181b; }
+    .tp-g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; }
+    .tp-g span { height: 64px; border-radius: 8px; background: #ececef; }
+    .tp-g.big { grid-template-columns: 1fr; }
+    .tp-g.big span:nth-child(n + 2) { display: none; }
+    .tp-g.big span { height: 140px; }
+    .tp-n { font: 500 17px/1 "Inter"; margin-top: 12px; }
+    .ring { position: absolute; left: -5px; top: -5px; right: -5px; height: 220px; border: 2px solid var(--ink); border-radius: 18px; opacity: 0; }
+    .tp.sel .ring { opacity: 1; }
+    .sws { display: flex; gap: 14px; margin-top: 12px; }
+    .sw { width: 40px; height: 40px; border-radius: 50%; position: relative; }
+    .sw .sr { position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--ink); opacity: 0; }
+    .sw.sel .sr { opacity: 1; }
+  </style>
+  <div id="root" data-composition-id="theme" data-width="1920" data-height="1080">
+    <div id="theme-lt" class="lt clip" data-start="0" data-duration="8">
+      <p class="step" id="theme-step">Step <b>2</b> of 5</p>
+      <h2 class="title" id="theme-title">Choose how your shop looks</h2>
+      <p class="help" id="theme-help">Settings → <b>Storefront theme</b></p>
+    </div>
+    <div id="theme-win" class="win clip" data-start="0" data-duration="8">
+      <div class="bar"><i></i><i></i><i></i><div class="url" id="theme-url">selltns.com/admin</div></div>
+      <div class="vp">
+        <div class="cam" id="theme-cam">
+          <div id="theme-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav on" id="theme-nav-settings">Settings</div>
+          <div class="visit" id="theme-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main">
+            <div class="h1">Storefront theme</div>
+            <div class="sub">Switch any time. Your products stay put.</div>
+            <div class="tps"><div class="tp sel" id="theme-tp0">
+                <div class="tp-prev">
+                  <div class="tc"></div>
+                  <div class="tp-g"><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="tp-n">Classic</div>
+                <div class="ring" id="theme-ring0"></div>
+              </div><div class="tp" id="theme-tp1">
+                <div class="tp-prev">
+                  <div class="tc"></div>
+                  <div class="tp-g big"><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="tp-n">Bold</div>
+                <div class="ring" id="theme-ring1"></div>
+              </div><div class="tp" id="theme-tp2">
+                <div class="tp-prev">
+                  <div class="tc"></div>
+                  <div class="tp-g"><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="tp-n">Minimal</div>
+                <div class="ring" id="theme-ring2"></div>
+              </div></div>
+            <div class="fld" style="margin-top: 32px"><div class="lbl">Colour</div>
+              <div class="sws"><div class="sw sel" id="theme-sw0" style="background:#18181b"><div class="sr" id="theme-sr0"></div></div><div class="sw" id="theme-sw1" style="background:#0f766e"><div class="sr" id="theme-sr1"></div></div><div class="sw" id="theme-sw2" style="background:#c2410c"><div class="sr" id="theme-sr2"></div></div><div class="sw" id="theme-sw3" style="background:#be185d"><div class="sr" id="theme-sr3"></div></div><div class="sw" id="theme-sw4" style="background:#4d7c0f"><div class="sr" id="theme-sr4"></div></div></div>
+            </div>
+            <div class="btn" id="theme-save" style="margin-top: 36px">Save theme</div>
+          </div>
+          </div>
+          
+          <div class="cursor" id="theme-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="theme-toast"><span class="ok">✓</span><span id="theme-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="theme"]');
+      const $ = (s) => root.querySelector(s);
+      const cam = $("#theme-cam"), cur = $("#theme-cur");
+      UI.words(root, "#theme-title, #theme-help");
+      const tl = gsap.timeline({ paused: true });
+
+      UI.swapIn(tl, $("#theme-content"), 0);
+      tl.set(cur, { x: 140, y: 560 }, 0);
+      tl.fromTo($("#theme-step") || {}, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#theme-title", 0.15);
+      UI.wordsIn(tl, root, "#theme-help", 0.75);
+      tl.to("#theme-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 7.7);
+      UI.moveTo(tl, cur, $("#theme-tp1 .tp-prev"), cam, 0.9);
+      UI.press(tl, cur, 1.6);
+      tl.to("#theme-ring0", { opacity: 0, duration: 0.15 }, 1.7).fromTo("#theme-ring1", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.7);
+      UI.moveTo(tl, cur, $("#theme-sw2"), cam, 2.4);
+      UI.press(tl, cur, 3.1);
+      tl.to("#theme-sr0", { opacity: 0, duration: 0.15 }, 3.2).fromTo("#theme-sr2", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 3.2);
+      tl.fromTo(root.querySelectorAll(".tc"), { backgroundColor: "#18181b" }, { backgroundColor: "#c2410c", duration: 0.4, ease: "power2.inOut", stagger: 0.06 }, 3.22);
+      UI.moveTo(tl, cur, $("#theme-save"), cam, 4.3);
+      UI.press(tl, cur, 5.0);
+      $("#theme-toast-t").textContent = "Theme saved";
+      UI.toast(tl, $("#theme-toast"), 5.15);
+      window.__timelines["theme"] = tl;
+    })();
+  </script>
+</template>

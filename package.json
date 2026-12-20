@@ -10,7 +10,9 @@
     "dev:web": "npm run dev --workspace=apps/web",
     "dev:api": "npm run dev --workspace=apps/api",
     "build": "npm run build --workspaces --if-present",
-    "clean": "npm run clean --workspace=apps/web"
+    "clean": "npm run clean --workspace=apps/web",
+    "docs:check": "node scripts/check-docs.mjs --all",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "engines": {
     "node": ">=18"

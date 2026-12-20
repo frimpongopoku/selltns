@@ -369,7 +369,7 @@ function newAsProduct(changes: SheetChanges): SheetProduct {
     price: changes.price ?? 0,
     discountPrice: changes.discountPrice ?? null,
     stock: changes.stock ?? 0,
-    trackStock: changes.trackStock ?? true,
+    trackStock: changes.trackStock ?? false,
     sizes: changes.sizes ?? [],
     colors: changes.colors ?? [],
     isActive: changes.isActive ?? true,

@@ -1,0 +1,83 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .fld { margin-top: 18px; }
+    .save { position: absolute; right: 40px; bottom: 32px; }
+    .pf-card { margin-top: 24px; padding: 24px; height: 570px; position: relative; }
+    .pf-row { display: flex; gap: 24px; align-items: center; }
+    .slot { width: 110px; height: 110px; border-radius: 18px; border: 1.5px dashed #d4d4d8; display: flex; align-items: center; justify-content: center; font: 400 15px/1.3 "Inter"; color: var(--muted); text-align: center; position: relative; flex: none; }
+    .slot img { position: absolute; inset: -1.5px; width: 110px; height: 110px; border-radius: 18px; opacity: 0; }
+    .pf-name { flex: 1; }
+  </style>
+  <div id="root" data-composition-id="profile" data-width="1920" data-height="1080">
+    <div id="profile-lt" class="lt clip" data-start="0" data-duration="8.5">
+      <p class="step" id="profile-step">Step <b>1</b> of 5</p>
+      <h2 class="title" id="profile-title">Add your logo and contact number</h2>
+      <p class="help" id="profile-help">Settings → <b>Store profile</b></p>
+    </div>
+    <div id="profile-win" class="win clip" data-start="0" data-duration="8.5">
+      <div class="bar"><i></i><i></i><i></i><div class="url" id="profile-url">selltns.com/admin</div></div>
+      <div class="vp">
+        <div class="cam" id="profile-cam">
+          <div id="profile-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav on" id="profile-nav-settings">Settings</div>
+          <div class="visit" id="profile-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main">
+            <div class="h1">Store profile</div>
+            <div class="sub">How customers see and reach you.</div>
+            <div class="card pf-card">
+              <div class="pf-row">
+                <div class="slot" id="profile-slot">Upload<br />logo<img id="profile-logo" src="assets/logo-mark.png" alt="" /></div>
+                <div class="pf-name"><div class="lbl">Shop name</div><div class="inp">Ama's Closet</div></div>
+              </div>
+              <div class="fld"><div class="lbl">WhatsApp number</div><div class="inp" id="profile-phone"><span class="typed" id="profile-phone-t">024 555 0182</span></div></div>
+              <div class="fld"><div class="lbl">About the shop</div><div class="inp ph" style="height: 96px">Who runs the shop, what you sell</div></div>
+              <div class="btn save" id="profile-save">Save changes</div>
+            </div>
+          </div>
+          </div>
+          
+          <div class="cursor" id="profile-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="profile-toast"><span class="ok">✓</span><span id="profile-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="profile"]');
+      const $ = (s) => root.querySelector(s);
+      const cam = $("#profile-cam"), cur = $("#profile-cur");
+      UI.words(root, "#profile-title, #profile-help");
+      const tl = gsap.timeline({ paused: true });
+
+      UI.swapIn(tl, $("#profile-content"), 0);
+      tl.set(cur, { x: 140, y: 560 }, 0);
+      tl.fromTo($("#profile-step") || {}, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#profile-title", 0.15);
+      UI.wordsIn(tl, root, "#profile-help", 0.75);
+      tl.to("#profile-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 8.2);
+      UI.moveTo(tl, cur, $("#profile-slot"), cam, 0.9);
+      UI.press(tl, cur, 1.6);
+      UI.pop(tl, $("#profile-logo"), 1.72);
+      UI.moveTo(tl, cur, $("#profile-phone"), cam, 2.2);
+      UI.press(tl, cur, 2.9);
+      tl.fromTo("#profile-phone", { borderColor: "#e4e4e7" }, { borderColor: "#18181b", duration: 0.15 }, 2.95);
+      UI.type(tl, $("#profile-phone-t"), 3.05);
+      UI.moveTo(tl, cur, $("#profile-save"), cam, 4.2);
+      UI.press(tl, cur, 4.9);
+      $("#profile-toast-t").textContent = "Store profile saved";
+      UI.toast(tl, $("#profile-toast"), 5.05);
+      window.__timelines["profile"] = tl;
+    })();
+  </script>
+</template>

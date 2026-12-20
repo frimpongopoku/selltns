@@ -1,0 +1,105 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .fld { margin-top: 18px; }
+    .save { position: absolute; right: 40px; bottom: 32px; }
+    .hd { display: flex; justify-content: space-between; align-items: flex-start; }
+    .empty { margin-top: 24px; height: 180px; display: flex; align-items: center; justify-content: center; font: 400 17px/1 "Inter"; color: var(--muted); border-style: dashed; }
+    .nf { position: absolute; left: 40px; right: 40px; top: 124px; padding: 24px; height: 520px; display: flex; gap: 26px; opacity: 0; }
+    .ph { width: 250px; height: 300px; border-radius: 14px; border: 1.5px dashed #d4d4d8; flex: none; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; font: 400 14px/1 "Inter"; color: var(--muted); }
+    .shirt { position: absolute; inset: 0; background: linear-gradient(160deg, #e7dccb, #cdb99c); opacity: 0; display: flex; align-items: center; justify-content: center; }
+    .nf-f { flex: 1; }
+    .nf-f .fld:first-child { margin-top: 0; }
+    .money { display: flex; align-items: center; gap: 8px; }
+    .money b { font-weight: 500; color: var(--muted); }
+    .tg { margin-top: 22px; display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+    .sw2 { width: 44px; height: 26px; border-radius: 13px; background: var(--accent); position: relative; flex: none; }
+    .sw2::after { content: ""; position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+    .tg-t { font: 500 17px/1.2 "Inter"; }
+    .tg-d { font: 400 15px/1.3 "Inter"; color: var(--muted); margin-top: 3px; }
+    .pc { position: absolute; left: 40px; top: 124px; width: 240px; padding: 10px; opacity: 0; }
+    .pc .pi { height: 240px; border-radius: 10px; background: linear-gradient(160deg, #e7dccb, #cdb99c); display: flex; align-items: center; justify-content: center; }
+    .pc-n { font: 500 17px/1.2 "Inter"; margin: 12px 4px 0; }
+    .pc-p { font: 400 16px/1.2 "Inter"; color: var(--muted); margin: 4px 4px 4px; display: flex; justify-content: space-between; }
+    .pc-p span { color: #047857; }
+  </style>
+  <div id="root" data-composition-id="product" data-width="1920" data-height="1080">
+    <div id="product-lt" class="lt clip" data-start="0" data-duration="8.5">
+      <p class="step" id="product-step">Step <b>4</b> of 5</p>
+      <h2 class="title" id="product-title">Add your products</h2>
+      <p class="help" id="product-help">Products → <b>New product</b></p>
+    </div>
+    <div id="product-win" class="win clip" data-start="0" data-duration="8.5">
+      <div class="bar"><i></i><i></i><i></i><div class="url" id="product-url">selltns.com/admin</div></div>
+      <div class="vp">
+        <div class="cam" id="product-cam">
+          <div id="product-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav on">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav" id="product-nav-settings">Settings</div>
+          <div class="visit" id="product-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main">
+            <div class="hd"><div><div class="h1">Products</div><div class="sub">Everything customers can order.</div></div><div class="btn" id="product-new">New product</div></div>
+            <div class="card empty" id="product-empty">No products yet</div>
+            <div class="card nf" id="product-form">
+              <div class="ph" id="product-ph">Add photos<div class="shirt" id="product-shirt"><svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div>
+              <div class="nf-f">
+                <div class="fld"><div class="lbl">Name</div><div class="inp"><span class="typed" id="product-name">Linen shirt</span></div></div>
+                <div class="fld"><div class="lbl">Price</div><div class="inp money"><b>GHS</b><span class="typed" id="product-price">180.00</span></div></div>
+                <div class="tg" id="product-tg"><div class="sw2"></div><div><div class="tg-t">Always in stock</div><div class="tg-d">On for every new product. Turn it off to count stock.</div></div></div>
+              </div>
+              <div class="btn save" id="product-save">Save product</div>
+            </div>
+            <div class="card pc" id="product-card"><div class="pi"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="pc-n">Linen shirt</div><div class="pc-p">GHS 180.00<span>In stock</span></div></div>
+          </div>
+          </div>
+          
+          <div class="cursor" id="product-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="product-toast"><span class="ok">✓</span><span id="product-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="product"]');
+      const $ = (s) => root.querySelector(s);
+      const cam = $("#product-cam"), cur = $("#product-cur");
+      UI.words(root, "#product-title, #product-help");
+      const tl = gsap.timeline({ paused: true });
+
+      UI.swapIn(tl, $("#product-content"), 0);
+      tl.set(cur, { x: 560, y: 520 }, 0);
+      tl.fromTo($("#product-step") || {}, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#product-title", 0.15);
+      UI.wordsIn(tl, root, "#product-help", 0.75);
+      tl.to("#product-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 8.2);
+      UI.moveTo(tl, cur, $("#product-new"), cam, 0.8);
+      UI.press(tl, cur, 1.5);
+      tl.to("#product-empty", { opacity: 0, duration: 0.15 }, 1.6);
+      UI.pop(tl, $("#product-form"), 1.65);
+      UI.moveTo(tl, cur, $("#product-ph"), cam, 1.75, 0.55);
+      UI.press(tl, cur, 2.35);
+      UI.pop(tl, $("#product-shirt"), 2.5);
+      UI.type(tl, $("#product-name"), 2.9);
+      UI.type(tl, $("#product-price"), 3.75);
+      const tg = UI.pos($("#product-tg"), cam), s = 1.4;
+      tl.fromTo(cam, { scale: 1, x: 0, y: 0, transformOrigin: "0px 0px" }, { scale: s, x: 560 - tg.x * s, y: 376 - tg.y * s, duration: 0.65, ease: "power2.inOut" }, 4.35);
+      tl.to(cam, { scale: 1, x: 0, y: 0, duration: 0.55, ease: "power2.inOut" }, 5.6);
+      UI.moveTo(tl, cur, $("#product-save"), cam, 6.0, 0.55);
+      UI.press(tl, cur, 6.6);
+      tl.to("#product-form", { opacity: 0, scale: 0.98, duration: 0.18, ease: "power3.in" }, 6.7);
+      UI.pop(tl, $("#product-card"), 6.85);
+      $("#product-toast-t").textContent = "Product saved";
+      UI.toast(tl, $("#product-toast"), 6.95);
+      window.__timelines["product"] = tl;
+    })();
+  </script>
+</template>

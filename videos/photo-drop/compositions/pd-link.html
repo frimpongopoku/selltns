@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .lc { margin-top: 22px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; }
+    .lc-l { flex: 1; min-width: 0; }
+    .lc-t { font: 600 17px/1.2 "Inter"; }
+    .lc-u { font: 400 16px/1.2 "Inter"; color: var(--muted); margin-top: 5px; }
+    .lc-on { display: flex; align-items: center; gap: 10px; font: 500 15px/1 "Inter"; position: relative; width: 150px; }
+    .lc-on span + span { position: absolute; left: 56px; opacity: 0; }
+    .flt { margin-top: 22px; display: flex; gap: 8px; }
+    .flt span { font: 500 15px/1 "Inter"; padding: 9px 13px; border-radius: 99px; border: 1px solid var(--line); }
+    .flt span:first-child { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .dg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .di { padding: 10px; position: relative; }
+    .di .pi { height: 128px; }
+    .di-n { font: 500 16px/1.2 "Inter"; margin: 10px 4px 0; }
+    .di-d { font: 400 14px/1.2 "Inter"; color: var(--muted); margin: 4px 4px 2px; }
+    .di .chk { position: absolute; right: 18px; top: 18px; }
+    .di .ring { position: absolute; right: 18px; top: 18px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: rgba(24, 24, 27, 0.15); }
+    .badge2 { position: absolute; left: 18px; top: 18px; font: 500 13px/1 "Inter"; background: #fff; padding: 6px 9px; border-radius: 99px; }
+    .badge2.red { background: #fee2e2; color: #991b1b; }
+    .selbar { position: absolute; left: 50%; bottom: 26px; width: 640px; margin-left: -320px; padding: 12px 12px 12px 22px; display: flex; align-items: center; gap: 10px; box-shadow: 0 14px 34px rgba(24, 24, 27, 0.16); }
+    .selbar b { flex: 1; font: 600 17px/1 "Inter"; }
+    .empty { margin-top: 22px; height: 220px; display: flex; align-items: center; justify-content: center; font: 400 17px/1.4 "Inter"; color: var(--muted); border-style: dashed; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="pd-link" data-width="1920" data-height="1080">
+    <div id="pd-link-lt" class="lt clip" data-start="0" data-duration="8">
+      <p class="step" id="pd-link-step">Step <b>1</b> of 5</p>
+      <h2 class="title" id="pd-link-title">Share the team link</h2>
+      <p class="help" id="pd-link-help">Gallery → <b>Photo drop</b></p>
+    </div>
+    <div id="pd-link-win" class="win clip" data-start="0" data-duration="8">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="pd-link-url">selltns.com/admin</div></div>
+      <div class="vp">
+        <div class="cam" id="pd-link-cam">
+          <div id="pd-link-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav on">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="pd-link-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main">
+            <div class="hd"><div><div class="h1">Photo drop</div><div class="sub">Photos and details from your team land here first.</div></div></div>
+            <div class="card lc" id="pd-link-lc">
+              <div class="lc-l"><div class="lc-t">Team link</div><div class="lc-u" id="pd-link-u">selltns.com/drop/amas-closet-7k2q</div></div>
+              <div class="btn o" id="pd-link-copy">Copy link</div>
+              <div class="lc-on"><div class="tgl on" id="pd-link-tg"><i></i></div><span id="pd-link-on">Link is on</span><span id="pd-link-off">Link is off</span></div>
+            </div>
+            <div class="card empty">Nothing new yet.<br />Paste the team link in your team chat.</div>
+          </div>
+          </div>
+          
+          <div class="cursor" id="pd-link-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="pd-link-toast"><span class="ok">✓</span><span id="pd-link-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="pd-link"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#pd-link-cam"), cur = $("#pd-link-cur");
+      UI.words(root, "#pd-link-title, #pd-link-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 640, y: 560 }, 0);
+      tl.fromTo("#pd-link-win", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0);
+      tl.fromTo("#pd-link-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#pd-link-title", 0.3);
+      UI.wordsIn(tl, root, "#pd-link-help", 0.9);
+      const toastAt = (text, t) => { $("#pd-link-toast-t").textContent = text; UI.toast(tl, $("#pd-link-toast"), t); };
+
+      const lc = UI.pos($("#pd-link-lc"), cam), s = 1.25;
+      tl.fromTo(cam, { scale: 1, x: 0, y: 0, transformOrigin: "0px 0px" }, { scale: s, x: 540 - lc.x * s, y: 300 - lc.y * s, duration: 0.8, ease: "power2.inOut" }, 1.2);
+      UI.moveTo(tl, cur, $("#pd-link-copy"), cam, 2.0);
+      UI.press(tl, cur, 2.8);
+      toastAt("Link copied. Anyone with it can add photos, no login.", 2.95);
+      tl.to("#pd-link-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 7.7);
+      window.__timelines["pd-link"] = tl;
+    })();
+  </script>
+</template>

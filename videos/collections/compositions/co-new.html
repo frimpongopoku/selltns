@@ -1,0 +1,115 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .fld { margin-top: 16px; }
+    .modal { left: 250px; top: 50px; width: 600px; padding: 26px; }
+    .modal .sub { margin-top: 6px; }
+    .modal .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    .seg { display: flex; gap: 10px; }
+    .seg span { flex: 1; text-align: center; font: 500 16px/1 "Inter"; padding: 14px 0; border: 1px solid var(--line); border-radius: 10px; position: relative; }
+    .seg span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .lr { display: flex; align-items: center; gap: 14px; padding: 18px 20px; font: 400 16px/1.3 "Inter"; }
+    .lr .ic { width: 44px; height: 44px; border-radius: 10px; flex: none; font: 800 12px/44px "Inter"; text-align: center; }
+    .lr .ic.mo { background: #facc15; }
+    .lr .ic.bk { background: var(--soft); }
+    .lr .t { flex: 1; }
+    .lr .t b { display: block; font-weight: 600; font-size: 17px; }
+    .lr .t span { color: var(--muted); font-size: 15px; }
+    .lr .btn { font-size: 15px; padding: 10px 14px; }
+    .star { color: #d97706; font-size: 18px; margin-left: 6px; }
+    .av { width: 44px; height: 44px; border-radius: 50%; background: var(--soft); font: 600 16px/44px "Inter"; text-align: center; flex: none; }
+    .x2 { font: 500 15px/1 "Inter"; color: #b91c1c; }
+    .cf { margin-top: 20px; padding: 22px 24px; display: flex; gap: 24px; }
+    .cf .fld:first-child { margin-top: 0; }
+    .cvr { width: 200px; height: 200px; flex: none; border-radius: 14px; border: 1.5px dashed #d4d4d8; position: relative; display: flex; align-items: center; justify-content: center; font: 400 15px/1 "Inter"; color: var(--muted); }
+    .cvr .ph-img { position: absolute; inset: -1.5px; width: auto; height: auto; border-radius: 14px; }
+    .cf .flds { flex: 1; }
+    .ta { height: 84px; line-height: 1.45; padding-top: 12px; white-space: normal; }
+    .modal { width: 640px; top: 60px; left: 230px; }
+    .pg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+    .pg > div { height: 120px; position: relative; border-radius: 12px; overflow: hidden; }
+    .pg .chk { position: absolute; right: 8px; top: 8px; }
+    .items { margin-top: 20px; padding: 6px 20px; }
+    .itm { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font: 500 16px/1.2 "Inter"; }
+    .itm:first-child { border-top: 0; }
+    .itm > div:first-child { width: 50px; height: 50px; flex: none; }
+    .itm .nm { flex: 1; }
+    .arr { display: flex; gap: 8px; color: var(--muted); }
+    .arr i { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; text-align: center; font: 400 16px/30px "Inter"; font-style: normal; }
+    .liv { margin-top: 20px; padding: 20px 24px; display: flex; align-items: center; gap: 16px; font: 400 16px/1.3 "Inter"; color: #3f3f46; }
+    .liv b { display: block; color: var(--ink); font: 600 17px/1.3 "Inter"; }
+    .liv > div:first-child { flex: 1; }
+  </style>
+  <div id="root" data-composition-id="co-new" data-width="1920" data-height="1080">
+    <div id="co-new-lt" class="lt clip" data-start="0" data-duration="10">
+      <p class="step" id="co-new-step">Step <b>1</b> of 3</p>
+      <h2 class="title" id="co-new-title">Create a collection</h2>
+      <p class="help" id="co-new-help">Give it a title, a cover photo and a short description.</p>
+    </div>
+    <div id="co-new-win" class="win clip" data-start="0" data-duration="10">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="co-new-url">selltns.com/admin/collections/new</div></div>
+      <div class="vp">
+        <div class="cam" id="co-new-cam">
+          <div id="co-new-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav on">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="co-new-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main"><div class="hd"><div><div class="h1">New collection</div><div class="sub">Themed sets, each with its own page.</div></div><div class="acts"><div class="btn" id="co-new-save">Create collection</div></div></div>
+            <div class="card cf">
+              <div class="cvr" id="co-new-cvr">Cover image<div id="co-new-img" style="position:absolute;inset:0;opacity:0"><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div></div>
+              <div class="flds">
+                <div class="fld"><div class="lbl">Title</div><div class="inp" id="co-new-tb"><span class="typed" id="co-new-title">Eid edit</span></div></div>
+                <div class="fld"><div class="lbl">Description</div><div class="inp ta" id="co-new-db"><span class="typed" id="co-new-desc">Flowing pieces for Eid, in soft colours.</span></div></div>
+              </div>
+            </div>
+          </div>
+          </div>
+          
+          <div class="cursor" id="co-new-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="co-new-toast"><span class="ok">✓</span><span id="co-new-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="co-new"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#co-new-cam"), cur = $("#co-new-cur");
+      UI.words(root, "#co-new-title, #co-new-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 600, y: 500 }, 0);
+      tl.fromTo("#co-new-win", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0);
+      tl.fromTo("#co-new-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#co-new-title", 0.3);
+      UI.wordsIn(tl, root, "#co-new-help", 0.9);
+      const toastAt = (text, t) => { $("#co-new-toast-t").textContent = text; UI.toast(tl, $("#co-new-toast"), t); };
+
+      UI.moveTo(tl, cur, $("#co-new-cvr"), cam, 0.9, 0.6);
+      UI.press(tl, cur, 1.6);
+      tl.set("#co-new-img", { opacity: 1 }, 1.75);
+      UI.pop(tl, $("#co-new-img"), 1.75);
+      UI.moveTo(tl, cur, $("#co-new-tb"), cam, 2.5, 0.5);
+      UI.press(tl, cur, 3.1);
+      UI.type(tl, $("#co-new-title"), 3.25);
+      UI.moveTo(tl, cur, $("#co-new-db"), cam, 4.2, 0.4);
+      UI.press(tl, cur, 4.7);
+      UI.type(tl, $("#co-new-desc"), 4.85);
+      UI.moveTo(tl, cur, $("#co-new-save"), cam, 6.2, 0.5);
+      UI.press(tl, cur, 6.9);
+      toastAt("Collection created", 7.05);
+      tl.to("#co-new-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 9.7);
+      window.__timelines["co-new"] = tl;
+    })();
+  </script>
+</template>

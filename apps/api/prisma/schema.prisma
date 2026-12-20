@@ -310,7 +310,7 @@ model Product {
   // stock number stops mattering (and stops being shown). For made-to-order
   // or otherwise never-runs-out items, same idea as a pre-order but for
   // anytime bespoke/unlimited items rather than a scheduled release.
-  trackStock              Boolean  @default(true) @map("track_stock")
+  trackStock              Boolean  @default(false) @map("track_stock")
   isActive                Boolean  @default(true) @map("is_active")
   images                  String[] @default([])
   videoUrls               String[] @default([]) @map("video_urls")

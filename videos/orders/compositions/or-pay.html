@@ -1,0 +1,79 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .sh { height: 118px; background: var(--theme); color: #fff; padding: 66px 20px 0; display: flex; align-items: center; gap: 10px; font: 700 19px/1 "Manrope"; }
+    .sh img { width: 30px; height: 30px; border-radius: 8px; }
+    .pb { padding: 20px; }
+    .pb h3 { font: 700 26px/1.1 "Manrope"; letter-spacing: -0.02em; }
+    .ci { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font: 400 16px/1.25 "Inter"; }
+    .ci > div:first-child { width: 54px; height: 54px; flex: none; }
+    .ci .n { flex: 1; }
+    .ci .n b { display: block; font-weight: 500; }
+    .ci .n span { color: var(--muted); font-size: 14px; }
+    .ct { display: flex; justify-content: space-between; padding: 14px 0 4px; font: 600 17px/1 "Inter"; }
+    .pb .fld { margin-top: 14px; }
+    .big { position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 14px; background: var(--ink); color: #fff; font: 600 18px/56px "Inter"; text-align: center; }
+    .pm2 { border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 14px; }
+    .pm2-h { display: flex; align-items: center; gap: 10px; font: 600 16px/1.2 "Inter"; }
+    .mo { width: 40px; height: 40px; border-radius: 10px; background: #facc15; font: 800 11px/40px "Inter"; text-align: center; }
+    .bk { width: 40px; height: 40px; border-radius: 10px; background: var(--soft); font: 700 12px/40px "Inter"; text-align: center; }
+    .num { font: 600 24px/1 "Inter"; margin-top: 14px; letter-spacing: 0.01em; }
+    .who { font: 400 15px/1.3 "Inter"; color: var(--muted); margin-top: 6px; }
+    .cp { margin-top: 12px; display: inline-block; font: 500 15px/1 "Inter"; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
+    .ref { font: 400 15px/1.4 "Inter"; color: #3f3f46; margin-top: 14px; }
+    .sms { position: absolute; left: 12px; right: 12px; top: 54px; background: rgba(250, 250, 250, 0.98); border-radius: 20px; box-shadow: 0 10px 30px rgba(24, 24, 27, 0.18); padding: 14px 16px; font: 400 15px/1.35 "Inter"; z-index: 30; }
+    .sms b { display: block; font: 600 14px/1.2 "Inter"; color: var(--muted); margin-bottom: 4px; }
+  </style>
+  <div id="root" data-composition-id="or-pay" data-width="1920" data-height="1080">
+    <div id="or-pay-lt" class="lt clip" data-start="0" data-duration="8.5">
+      <p class="step" id="or-pay-step">Step <b>4</b> of 5</p>
+      <h2 class="title" id="or-pay-title">The customer pays you directly</h2>
+      <p class="help" id="or-pay-help">Selltns never holds the money. Check it arrived before you send anything.</p>
+    </div>
+    <div id="or-pay-win" class="phone clip" data-start="0" data-duration="8.5">
+      <div class="scr">
+        <div class="notch"></div>
+        <div class="cam" id="or-pay-cam" style="width: 392px; height: 872px">
+          <div id="or-pay-content">
+            <div class="sh"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+            <div class="pb">
+              <div style="display:flex;justify-content:space-between;align-items:center"><h3>Order #1042</h3><span class="pill blue">Confirmed</span></div>
+              <div class="ref">Your order is confirmed. Pay GHS 620.00 with one of these, and use <b>1042</b> as the reference.</div>
+              <div class="pm2"><div class="pm2-h"><div class="mo">MoMo</div>MTN Mobile Money</div><div class="num">024 555 0182</div><div class="who">Ama Mensah</div><div class="cp" id="or-pay-copy">Copy number</div></div>
+              <div class="pm2"><div class="pm2-h"><div class="bk">GCB</div>Bank transfer</div><div class="who" style="margin-top:10px">GCB Bank · 1234 5678 90 · Ama Mensah</div></div>
+            </div>
+          </div>
+          <div class="sms" data-layout-allow-occlusion data-layout-allow-overlap id="or-pay-sms"><b>MOBILE MONEY · now</b>Payment of GHS 620.00 sent to AMA MENSAH. Ref: 1042.</div>
+          <div class="cursor touch" id="or-pay-cur"></div>
+        </div>
+        <div class="toast" id="or-pay-toast"><span class="ok">✓</span><span id="or-pay-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="or-pay"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#or-pay-cam"), cur = $("#or-pay-cur");
+      UI.words(root, "#or-pay-title, #or-pay-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 200, y: 760 }, 0);
+      tl.fromTo("#or-pay-win", { x: 200, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0);
+      tl.fromTo("#or-pay-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#or-pay-title", 0.3);
+      UI.wordsIn(tl, root, "#or-pay-help", 0.9);
+      const toastAt = (text, t) => { $("#or-pay-toast-t").textContent = text; UI.toast(tl, $("#or-pay-toast"), t); };
+
+      tl.set("#or-pay-sms", { yPercent: -160 }, 0);
+      UI.moveTo(tl, cur, $("#or-pay-copy"), cam, 1.0, 0.6);
+      UI.press(tl, cur, 1.8);
+      toastAt("Number copied", 1.95);
+      tl.to("#or-pay-toast", { opacity: 0, duration: 0.2 }, 3.4);
+      tl.set(cur, { opacity: 0 }, 3.5);
+      tl.to("#or-pay-sms", { yPercent: 0, duration: 0.6, ease: "expo.out" }, 3.9);
+      tl.to("#or-pay-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 8.2);
+      window.__timelines["or-pay"] = tl;
+    })();
+  </script>
+</template>

@@ -448,7 +448,8 @@ export class ProductsService {
       affiliatePrice: resolveAffiliatePrice(input.affiliatePrice, price, null),
       sku: input.sku ?? '',
       stock: input.stock ?? 0,
-      trackStock: input.trackStock ?? true,
+      // New products are always in stock unless stock tracking is turned on.
+      trackStock: input.trackStock ?? false,
       isActive: input.isActive ?? true,
       // Set at creation so a product meant to be hidden is never briefly
       // listed for affiliates (listings are reconciled lazily on read).

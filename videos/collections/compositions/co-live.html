@@ -1,0 +1,104 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .fld { margin-top: 16px; }
+    .modal { left: 250px; top: 50px; width: 600px; padding: 26px; }
+    .modal .sub { margin-top: 6px; }
+    .modal .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    .seg { display: flex; gap: 10px; }
+    .seg span { flex: 1; text-align: center; font: 500 16px/1 "Inter"; padding: 14px 0; border: 1px solid var(--line); border-radius: 10px; position: relative; }
+    .seg span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .lr { display: flex; align-items: center; gap: 14px; padding: 18px 20px; font: 400 16px/1.3 "Inter"; }
+    .lr .ic { width: 44px; height: 44px; border-radius: 10px; flex: none; font: 800 12px/44px "Inter"; text-align: center; }
+    .lr .ic.mo { background: #facc15; }
+    .lr .ic.bk { background: var(--soft); }
+    .lr .t { flex: 1; }
+    .lr .t b { display: block; font-weight: 600; font-size: 17px; }
+    .lr .t span { color: var(--muted); font-size: 15px; }
+    .lr .btn { font-size: 15px; padding: 10px 14px; }
+    .star { color: #d97706; font-size: 18px; margin-left: 6px; }
+    .av { width: 44px; height: 44px; border-radius: 50%; background: var(--soft); font: 600 16px/44px "Inter"; text-align: center; flex: none; }
+    .x2 { font: 500 15px/1 "Inter"; color: #b91c1c; }
+    .cf { margin-top: 20px; padding: 22px 24px; display: flex; gap: 24px; }
+    .cf .fld:first-child { margin-top: 0; }
+    .cvr { width: 200px; height: 200px; flex: none; border-radius: 14px; border: 1.5px dashed #d4d4d8; position: relative; display: flex; align-items: center; justify-content: center; font: 400 15px/1 "Inter"; color: var(--muted); }
+    .cvr .ph-img { position: absolute; inset: -1.5px; width: auto; height: auto; border-radius: 14px; }
+    .cf .flds { flex: 1; }
+    .ta { height: 84px; line-height: 1.45; padding-top: 12px; white-space: normal; }
+    .modal { width: 640px; top: 60px; left: 230px; }
+    .pg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+    .pg > div { height: 120px; position: relative; border-radius: 12px; overflow: hidden; }
+    .pg .chk { position: absolute; right: 8px; top: 8px; }
+    .items { margin-top: 20px; padding: 6px 20px; }
+    .itm { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font: 500 16px/1.2 "Inter"; }
+    .itm:first-child { border-top: 0; }
+    .itm > div:first-child { width: 50px; height: 50px; flex: none; }
+    .itm .nm { flex: 1; }
+    .arr { display: flex; gap: 8px; color: var(--muted); }
+    .arr i { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; text-align: center; font: 400 16px/30px "Inter"; font-style: normal; }
+    .liv { margin-top: 20px; padding: 20px 24px; display: flex; align-items: center; gap: 16px; font: 400 16px/1.3 "Inter"; color: #3f3f46; }
+    .liv b { display: block; color: var(--ink); font: 600 17px/1.3 "Inter"; }
+    .liv > div:first-child { flex: 1; }
+  </style>
+  <div id="root" data-composition-id="co-live" data-width="1920" data-height="1080">
+    <div id="co-live-lt" class="lt clip" data-start="0" data-duration="8.5">
+      <p class="step" id="co-live-step">Step <b>3</b> of 3</p>
+      <h2 class="title" id="co-live-title">Turn it on and share it</h2>
+      <p class="help" id="co-live-help">Every collection has its own link and flyer.</p>
+    </div>
+    <div id="co-live-win" class="win clip" data-start="0" data-duration="8.5">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="co-live-url">selltns.com/admin/collections</div></div>
+      <div class="vp">
+        <div class="cam" id="co-live-cam">
+          <div id="co-live-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav on">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="co-live-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main"><div class="hd"><div><div class="h1">Eid edit</div><div class="sub">Themed sets, each with its own page.</div></div></div>
+            <div class="card liv"><div><b>Live</b>Show this collection on your storefront.</div><div class="tgl" id="co-live-tgl"><i id="co-live-k"></i></div></div>
+            <div class="card liv"><div><b>Share</b>selltns.com/amas-closet/collections/eid-edit</div><div class="btn o" id="co-live-copy">Copy link</div></div>
+          </div>
+          </div>
+          
+          <div class="cursor" id="co-live-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="co-live-toast"><span class="ok">✓</span><span id="co-live-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="co-live"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#co-live-cam"), cur = $("#co-live-cur");
+      UI.words(root, "#co-live-title, #co-live-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 600, y: 500 }, 0);
+      UI.swapIn(tl, $("#co-live-content"), 0);
+      tl.fromTo("#co-live-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#co-live-title", 0.15);
+      UI.wordsIn(tl, root, "#co-live-help", 0.75);
+      const toastAt = (text, t) => { $("#co-live-toast-t").textContent = text; UI.toast(tl, $("#co-live-toast"), t); };
+
+      UI.moveTo(tl, cur, $("#co-live-tgl"), cam, 0.9, 0.6);
+      UI.press(tl, cur, 1.6);
+      tl.to("#co-live-tgl", { backgroundColor: "#0f9f6e", duration: 0.2 }, 1.65);
+      tl.fromTo("#co-live-k", { x: 0 }, { x: 18, duration: 0.2, ease: "power2.out" }, 1.65);
+      UI.moveTo(tl, cur, $("#co-live-copy"), cam, 2.6, 0.6);
+      UI.press(tl, cur, 3.4);
+      toastAt("Link copied", 3.55);
+      tl.to("#co-live-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 8.2);
+      window.__timelines["co-live"] = tl;
+    })();
+  </script>
+</template>

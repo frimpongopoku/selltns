@@ -1,0 +1,102 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .fld { margin-top: 16px; }
+    .modal { left: 250px; top: 50px; width: 600px; padding: 26px; }
+    .modal .sub { margin-top: 6px; }
+    .modal .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    .seg { display: flex; gap: 10px; }
+    .seg span { flex: 1; text-align: center; font: 500 16px/1 "Inter"; padding: 14px 0; border: 1px solid var(--line); border-radius: 10px; position: relative; }
+    .seg span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .lr { display: flex; align-items: center; gap: 14px; padding: 18px 20px; font: 400 16px/1.3 "Inter"; }
+    .lr .ic { width: 44px; height: 44px; border-radius: 10px; flex: none; font: 800 12px/44px "Inter"; text-align: center; }
+    .lr .ic.mo { background: #facc15; }
+    .lr .ic.bk { background: var(--soft); }
+    .lr .t { flex: 1; }
+    .lr .t b { display: block; font-weight: 600; font-size: 17px; }
+    .lr .t span { color: var(--muted); font-size: 15px; }
+    .lr .btn { font-size: 15px; padding: 10px 14px; }
+    .star { color: #d97706; font-size: 18px; margin-left: 6px; }
+    .av { width: 44px; height: 44px; border-radius: 50%; background: var(--soft); font: 600 16px/44px "Inter"; text-align: center; flex: none; }
+    .x2 { font: 500 15px/1 "Inter"; color: #b91c1c; }
+    .modal { top: 90px; }
+    .roles { display: flex; flex-direction: column; gap: 8px; }
+    .roles div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: 400 15px/1.3 "Inter"; color: #3f3f46; position: relative; }
+    .roles div b { color: var(--ink); font-weight: 600; }
+    .roles .on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .rc { padding: 18px 20px; font: 400 16px/1.4 "Inter"; color: #3f3f46; }
+    .rc b { display: block; font: 600 17px/1.3 "Inter"; color: var(--ink); }
+  </style>
+  <div id="root" data-composition-id="tm-invite" data-width="1920" data-height="1080">
+    <div id="tm-invite-lt" class="lt clip" data-start="0" data-duration="11">
+      <p class="step" id="tm-invite-step">Step <b>1</b> of 3</p>
+      <h2 class="title" id="tm-invite-title">Invite by email</h2>
+      <p class="help" id="tm-invite-help">Pick their role. They accept by signing in with Google.</p>
+    </div>
+    <div id="tm-invite-win" class="win clip" data-start="0" data-duration="11">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="tm-invite-url">selltns.com/admin/settings/team</div></div>
+      <div class="vp">
+        <div class="cam" id="tm-invite-cam">
+          <div id="tm-invite-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav on">Settings</div>
+          <div class="visit" id="tm-invite-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main"><div class="hd"><div><div class="h1">Team &amp; roles</div><div class="sub">Invite by email. They accept by signing in with Google.</div></div><div class="acts"><div class="btn" id="tm-invite-inv">Invite</div></div></div>
+            <div class="list"><div class="card lr"><div class="av">AM</div><div class="t"><b>Ama Mensah</b><span>Owner of Ama's Closet</span></div><span class="pill grey">Owner</span></div><div id="tm-invite-new" style="opacity:0"><div class="card lr"><div class="av">EA</div><div class="t"><b>Efua Asante</b><span>efua@example.com</span></div><span class="pill amber">Invite pending</span><span class="pill grey">Manager</span></div></div></div>
+          </div>
+          </div>
+          <div class="dim" data-layout-allow-occlusion data-layout-allow-overlap id="tm-invite-dim"></div>
+          <div class="modal" data-layout-allow-occlusion data-layout-allow-overlap id="tm-invite-modal" style=""><h4>Invite team member</h4>
+            <div class="fld"><div class="lbl">Email</div><div class="inp" id="tm-invite-eb"><span class="typed" id="tm-invite-email">efua@example.com</span></div></div>
+            <div class="fld"><div class="lbl">Role</div><div class="roles"><div><b>Owner</b> — full access, including team &amp; billing</div><div id="tm-invite-mgr"><b>Manager</b> — products, orders, collections, payments</div><div><b>Staff</b> — orders + product edits</div></div></div>
+            <div class="foot"><div class="btn" id="tm-invite-send">Send invite</div></div></div>
+          <div class="cursor" id="tm-invite-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="tm-invite-toast"><span class="ok">✓</span><span id="tm-invite-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="tm-invite"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#tm-invite-cam"), cur = $("#tm-invite-cur");
+      UI.words(root, "#tm-invite-title, #tm-invite-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 700, y: 300 }, 0);
+      tl.fromTo("#tm-invite-win", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0);
+      tl.fromTo("#tm-invite-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#tm-invite-title", 0.3);
+      UI.wordsIn(tl, root, "#tm-invite-help", 0.9);
+      const toastAt = (text, t) => { $("#tm-invite-toast-t").textContent = text; UI.toast(tl, $("#tm-invite-toast"), t); };
+
+      UI.moveTo(tl, cur, $("#tm-invite-inv"), cam, 0.9, 0.6);
+      UI.press(tl, cur, 1.6);
+      tl.fromTo("#tm-invite-dim", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.75);
+      UI.pop(tl, $("#tm-invite-modal"), 1.75);
+      UI.moveTo(tl, cur, $("#tm-invite-eb"), cam, 2.5, 0.5);
+      UI.press(tl, cur, 3.1);
+      UI.type(tl, $("#tm-invite-email"), 3.25);
+      UI.moveTo(tl, cur, $("#tm-invite-mgr"), cam, 4.3, 0.5);
+      UI.press(tl, cur, 4.9);
+      tl.to("#tm-invite-mgr", { borderColor: "#18181b", boxShadow: "inset 0 0 0 1px #18181b", duration: 0.15 }, 4.95);
+      UI.moveTo(tl, cur, $("#tm-invite-send"), cam, 5.6, 0.5);
+      UI.press(tl, cur, 6.3);
+      tl.to(["#tm-invite-modal", "#tm-invite-dim"], { opacity: 0, duration: 0.18, ease: "power3.in" }, 6.45);
+      UI.pop(tl, $("#tm-invite-new"), 6.7);
+      toastAt("Invite sent to efua@example.com", 6.8);
+      tl.to("#tm-invite-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 10.7);
+      window.__timelines["tm-invite"] = tl;
+    })();
+  </script>
+</template>

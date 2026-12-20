@@ -1,0 +1,106 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .fld { margin-top: 16px; }
+    .modal { left: 250px; top: 50px; width: 600px; padding: 26px; }
+    .modal .sub { margin-top: 6px; }
+    .modal .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    .seg { display: flex; gap: 10px; }
+    .seg span { flex: 1; text-align: center; font: 500 16px/1 "Inter"; padding: 14px 0; border: 1px solid var(--line); border-radius: 10px; position: relative; }
+    .seg span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .lr { display: flex; align-items: center; gap: 14px; padding: 18px 20px; font: 400 16px/1.3 "Inter"; }
+    .lr .ic { width: 44px; height: 44px; border-radius: 10px; flex: none; font: 800 12px/44px "Inter"; text-align: center; }
+    .lr .ic.mo { background: #facc15; }
+    .lr .ic.bk { background: var(--soft); }
+    .lr .t { flex: 1; }
+    .lr .t b { display: block; font-weight: 600; font-size: 17px; }
+    .lr .t span { color: var(--muted); font-size: 15px; }
+    .lr .btn { font-size: 15px; padding: 10px 14px; }
+    .star { color: #d97706; font-size: 18px; margin-left: 6px; }
+    .av { width: 44px; height: 44px; border-radius: 50%; background: var(--soft); font: 600 16px/44px "Inter"; text-align: center; flex: none; }
+    .x2 { font: 500 15px/1 "Inter"; color: #b91c1c; }
+    .frm { margin-top: 20px; padding: 22px 24px; }
+    .frm .fld:first-child { margin-top: 0; }
+    .pr { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font: 400 16px/1.2 "Inter"; }
+    .pr:first-of-type { border-top: 0; }
+    .pr > div:first-child { width: 52px; height: 52px; flex: none; }
+    .pr .n { flex: 1; }
+    .pr .n b { display: block; font-weight: 500; }
+    .pr .n span { color: var(--muted); font-size: 14px; }
+    .qty { display: flex; align-items: center; gap: 12px; font: 500 16px/1 "Inter"; }
+    .qty i { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; font: 400 18px/30px "Inter"; text-align: center; font-style: normal; }
+    .two { display: flex; gap: 14px; }
+    .two .fld { flex: 1; }
+    .seg span { font-size: 15px; }
+    .rs { position: absolute; right: 40px; bottom: 30px; }
+    .orw { display: grid; grid-template-columns: 1.6fr 0.8fr 1fr 1fr 0.8fr; align-items: center; padding: 16px 20px; border-top: 1px solid var(--line); font: 400 16px/1.2 "Inter"; color: #3f3f46; }
+    .orw b { font-weight: 500; color: var(--ink); }
+    .orw.h { border-top: 0; font: 500 14px/1 "Inter"; color: var(--muted); background: #fafafa; }
+  </style>
+  <div id="root" data-composition-id="ro-pick" data-width="1920" data-height="1080">
+    <div id="ro-pick-lt" class="lt clip" data-start="0" data-duration="10">
+      <p class="step" id="ro-pick-step">Step <b>2</b> of 3</p>
+      <h2 class="title" id="ro-pick-title">Pick the products and the customer</h2>
+      <p class="help" id="ro-pick-help">Set quantities, then add their name and number.</p>
+    </div>
+    <div id="ro-pick-win" class="win clip" data-start="0" data-duration="10">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="ro-pick-url">selltns.com/admin/orders/new</div></div>
+      <div class="vp">
+        <div class="cam" id="ro-pick-cam">
+          <div id="ro-pick-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav on">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="ro-pick-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div><div class="main"><div class="hd"><div><div class="h1">Record an order</div><div class="sub">For sales made in person, by phone or in DMs.</div></div></div><div class="card frm"><div class="lbl">Products</div>
+              <div class="pr"><div><div class="ph-img" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Linen shirt</b><span>Size M · GHS 180.00</span></div><div class="qty"><i>−</i><span style="position:relative">1<span id="ro-pick-q2" style="position:absolute;left:0;top:0;opacity:0;background:#fff">2</span></span><i id="ro-pick-plus">+</i></div></div>
+              <div class="pr" id="ro-pick-p2" style="opacity:0"><div><div class="ph-img" style="background:linear-gradient(160deg,#f5e3b5,#e2b95c)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Kente tote</b><span>GHS 80.00</span></div><div class="qty"><i>−</i><span>1</span><i>+</i></div></div>
+            </div>
+            <div class="two" style="margin-top:6px"><div class="fld"><div class="lbl">Customer name</div><div class="inp" id="ro-pick-nb"><span class="typed" id="ro-pick-name">Abena Owusu</span></div></div>
+            <div class="fld"><div class="lbl">Phone (optional)</div><div class="inp" id="ro-pick-pb"><span class="typed" id="ro-pick-phone">024 987 6543</span></div></div></div></div>
+          </div>
+          
+          <div class="cursor" id="ro-pick-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="ro-pick-toast"><span class="ok">✓</span><span id="ro-pick-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="ro-pick"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#ro-pick-cam"), cur = $("#ro-pick-cur");
+      UI.words(root, "#ro-pick-title, #ro-pick-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 600, y: 400 }, 0);
+      UI.swapIn(tl, $("#ro-pick-content"), 0);
+      tl.fromTo("#ro-pick-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#ro-pick-title", 0.15);
+      UI.wordsIn(tl, root, "#ro-pick-help", 0.75);
+      const toastAt = (text, t) => { $("#ro-pick-toast-t").textContent = text; UI.toast(tl, $("#ro-pick-toast"), t); };
+
+      UI.moveTo(tl, cur, $("#ro-pick-plus"), cam, 0.9, 0.6);
+      UI.press(tl, cur, 1.6);
+      tl.set("#ro-pick-q2", { opacity: 1 }, 1.65);
+      UI.pop(tl, $("#ro-pick-q2"), 1.65);
+      UI.pop(tl, $("#ro-pick-p2"), 2.5);
+      UI.moveTo(tl, cur, $("#ro-pick-nb"), cam, 3.4, 0.5);
+      UI.press(tl, cur, 4.0);
+      UI.type(tl, $("#ro-pick-name"), 4.15);
+      UI.moveTo(tl, cur, $("#ro-pick-pb"), cam, 5.1, 0.4);
+      UI.press(tl, cur, 5.6);
+      UI.type(tl, $("#ro-pick-phone"), 5.75);
+      tl.to("#ro-pick-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 9.7);
+      window.__timelines["ro-pick"] = tl;
+    })();
+  </script>
+</template>

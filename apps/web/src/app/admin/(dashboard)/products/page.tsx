@@ -9,6 +9,7 @@ import { ProductBulkCreateDialog } from "@/components/admin/product-bulk-create-
 import { ProductsExplorer } from "@/components/admin/products-explorer";
 import { FeedLinkButton } from "@/components/admin/feed-link-button";
 import { getSessionToken } from "@/lib/session";
+import { GuideLink } from "@/components/guides/guide-link";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4311";
 
@@ -44,7 +45,10 @@ export default async function AdminProductsPage() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">Products</h1>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <h1 className="text-2xl font-semibold">Products</h1>
+            <GuideLink slug="add-products" />
+          </div>
           <p className="text-sm text-muted-foreground">
             {products.length} products in your catalog.
           </p>

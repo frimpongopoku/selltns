@@ -1,0 +1,8 @@
+# HyperFrames working files: snapshots, check reports, renders, media cache
+*/.hyperframes/
+*/renders/
+*/.media/
+*/node_modules/
+# Background music: large, duplicated per project, from the HeyGen catalog
+*/assets/bgm/
+*/.thumbnails/

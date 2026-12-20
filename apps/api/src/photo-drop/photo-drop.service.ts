@@ -328,6 +328,56 @@ export class PhotoDropService {
     return toView(merged);
   }
 
+  // Undoes a mistaken group: each item keeps its cover photo (and its
+  // details), and every other photo becomes its own item with blank details —
+  // they're likely different products, so a price shouldn't carry over. New
+  // items share the original's timestamp so they stay next to it in the list.
+  async separate(
+    tenantId: string,
+    rawIds: unknown,
+  ): Promise<{ items: DropItemView[]; created: number }> {
+    const found = await this.prisma.dropItem.findMany({
+      where: { id: { in: normalizeIds(rawIds) }, tenantId },
+      include: itemInclude,
+    });
+    const items = found.filter((i) => i.photos.length > 1);
+    if (items.length === 0) {
+      throw new BadRequestException(
+        'Pick an item with more than one photo to separate.',
+      );
+    }
+    const created = items.reduce((n, i) => n + i.photos.length - 1, 0);
+    const count = await this.prisma.dropItem.count({ where: { tenantId } });
+    if (count + created > MAX_DROP_ITEMS) {
+      throw new BadRequestException(
+        `The photo drop can hold ${MAX_DROP_ITEMS} items — review some first.`,
+      );
+    }
+
+    await this.prisma.$transaction(
+      async (tx) => {
+        for (const item of items) {
+          for (const photo of item.photos.slice(1)) {
+            const single = await tx.dropItem.create({
+              data: { tenantId, createdAt: item.createdAt },
+            });
+            await tx.dropPhoto.update({
+              where: { id: photo.id },
+              data: { itemId: single.id, position: 0 },
+            });
+          }
+          await tx.dropPhoto.update({
+            where: { id: item.photos[0].id },
+            data: { position: 0 },
+          });
+        }
+      },
+      { timeout: 30_000 },
+    );
+
+    return { items: await this.listItems(tenantId), created };
+  }
+
   // Deletes items and their stored photos. A photo already used by a product
   // (created from the drop but not yet cleaned up) is moved to the gallery
   // instead, so that product never ends up with a broken image.

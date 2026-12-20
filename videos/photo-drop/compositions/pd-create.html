@@ -1,0 +1,115 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .lc { margin-top: 22px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; }
+    .lc-l { flex: 1; min-width: 0; }
+    .lc-t { font: 600 17px/1.2 "Inter"; }
+    .lc-u { font: 400 16px/1.2 "Inter"; color: var(--muted); margin-top: 5px; }
+    .lc-on { display: flex; align-items: center; gap: 10px; font: 500 15px/1 "Inter"; position: relative; width: 150px; }
+    .lc-on span + span { position: absolute; left: 56px; opacity: 0; }
+    .flt { margin-top: 22px; display: flex; gap: 8px; }
+    .flt span { font: 500 15px/1 "Inter"; padding: 9px 13px; border-radius: 99px; border: 1px solid var(--line); }
+    .flt span:first-child { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .dg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .di { padding: 10px; position: relative; }
+    .di .pi { height: 128px; }
+    .di-n { font: 500 16px/1.2 "Inter"; margin: 10px 4px 0; }
+    .di-d { font: 400 14px/1.2 "Inter"; color: var(--muted); margin: 4px 4px 2px; }
+    .di .chk { position: absolute; right: 18px; top: 18px; }
+    .di .ring { position: absolute; right: 18px; top: 18px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: rgba(24, 24, 27, 0.15); }
+    .badge2 { position: absolute; left: 18px; top: 18px; font: 500 13px/1 "Inter"; background: #fff; padding: 6px 9px; border-radius: 99px; }
+    .badge2.red { background: #fee2e2; color: #991b1b; }
+    .selbar { position: absolute; left: 50%; bottom: 26px; width: 640px; margin-left: -320px; padding: 12px 12px 12px 22px; display: flex; align-items: center; gap: 10px; box-shadow: 0 14px 34px rgba(24, 24, 27, 0.16); }
+    .selbar b { flex: 1; font: 600 17px/1 "Inter"; }
+    #pd-create-content .chk.on { opacity: 1; }
+    .modal { left: 110px; top: 60px; width: 860px; height: 600px; padding: 26px; }
+    .modal .sub { margin-top: 6px; }
+    .rw { display: grid; grid-template-columns: 64px 1fr 120px 110px 150px; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+    .rw:first-of-type { margin-top: 18px; }
+    .rw > div:first-child { height: 64px; }
+    .rh { font: 500 14px/1 "Inter"; color: var(--muted); border-top: 0; padding-bottom: 4px; }
+    .ok2 { font: 500 15px/1 "Inter"; color: #047857; }
+    .zz { font: 400 15px/1 "Inter"; color: #3f3f46; }
+    .modal .btn { position: absolute; right: 26px; bottom: 24px; }
+  </style>
+  <div id="root" data-composition-id="pd-create" data-width="1920" data-height="1080">
+    <div id="pd-create-lt" class="lt clip" data-start="0" data-duration="9">
+      <p class="step" id="pd-create-step">Step <b>4</b> of 5</p>
+      <h2 class="title" id="pd-create-title">Create products in one go</h2>
+      <p class="help" id="pd-create-help">They open in the <b>Add several</b> sheet, already filled in.</p>
+    </div>
+    <div id="pd-create-win" class="win clip" data-start="0" data-duration="9">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="pd-create-url">selltns.com/admin</div></div>
+      <div class="vp">
+        <div class="cam" id="pd-create-cam">
+          <div id="pd-create-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav on">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="pd-create-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main">
+            <div class="hd"><div><div class="h1">Photo drop</div><div class="sub">Photos and details from your team land here first.</div></div></div>
+            <div class="card lc" id="pd-create-lc">
+              <div class="lc-l"><div class="lc-t">Team link</div><div class="lc-u" id="pd-create-u">selltns.com/drop/amas-closet-7k2q</div></div>
+              <div class="btn o" id="pd-create-copy">Copy link</div>
+              <div class="lc-on"><div class="tgl on" id="pd-create-tg"><i></i></div><span id="pd-create-on">Link is on</span><span id="pd-create-off">Link is off</span></div>
+            </div>
+            <div class="flt"><span>New · 6</span><span>All</span></div>
+            <div class="dg" data-layout-allow-overlap><div class="card di" id="pd-create-i0"><div class="pi"><div class="ph-img" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="di-n">Linen shirt</div><div class="di-d">GHS 150 · S, M, L</div><span class="badge2">2 photos</span><div class="ring"></div><div class="chk on" id="pd-create-c0">✓</div></div><div class="card di" id="pd-create-i1"><div class="pi"><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="di-n">Wrap dress</div><div class="di-d">GHS 260 · M, L</div><div class="ring"></div><div class="chk on" id="pd-create-c1">✓</div></div><div class="card di" id="pd-create-i2"><div class="pi"><div class="ph-img" style="background:linear-gradient(160deg,#efe6d2,#d7c49c)"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="di-n">Straw hat</div><div class="di-d">GHS 90</div><div class="ring"></div><div class="chk" id="pd-create-c2">✓</div></div><div class="card di" id="pd-create-i3"><div class="pi"><div class="ph-img" style="background:linear-gradient(160deg,#f5e3b5,#e2b95c)"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="di-n">Kente tote</div><div class="di-d">GHS 120</div><div class="ring"></div><div class="chk on" id="pd-create-c3">✓</div></div><div class="card di" id="pd-create-i4"><div class="pi"><div class="ph-img" style="background:linear-gradient(160deg,#dfe3ee,#a7b2cf)"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="di-n">Silk scarf</div><div class="di-d">GHS 75</div><div class="ring"></div><div class="chk" id="pd-create-c4">✓</div></div><div class="card di" id="pd-create-i5"><div class="pi"><div class="ph-img" style="background:linear-gradient(160deg,#e4e4e7,#b9b9c0)"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="di-n">Denim jacket</div><div class="di-d">GHS 340 · L</div><span class="badge2 red">Unavailable</span><div class="ring"></div><div class="chk" id="pd-create-c5">✓</div></div></div>
+          </div>
+          </div>
+          <div class="card selbar" data-layout-allow-occlusion data-layout-allow-overlap id="pd-create-bar" style=""><b>3 selected</b><div class="btn o">Add to gallery only</div><div class="btn" id="pd-create-create">Create 3 products</div></div>
+          <div class="dim" data-layout-allow-occlusion data-layout-allow-overlap id="pd-create-dim"></div>
+          <div class="modal" data-layout-allow-occlusion data-layout-allow-overlap id="pd-create-modal">
+            <h4>Add several products</h4>
+            <div class="sub">Prices and sizes come from your team. Add names and check them over.</div>
+            <div class="rw rh"><div></div><div>Name</div><div>Price (GHS)</div><div>Sizes</div><div>Stock</div></div>
+            <div class="rw"><div><div class="ph-img" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="inp"><span class="typed" id="pd-create-n0">Linen shirt</span></div><div class="inp">150.00</div><div class="zz">S, M, L</div><div class="ok2">Always in stock</div></div><div class="rw"><div><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="inp"><span class="typed" id="pd-create-n1">Wrap dress</span></div><div class="inp">260.00</div><div class="zz">M, L</div><div class="ok2">Always in stock</div></div><div class="rw"><div><div class="ph-img" style="background:linear-gradient(160deg,#f5e3b5,#e2b95c)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="inp"><span class="typed" id="pd-create-n2">Kente tote</span></div><div class="inp">120.00</div><div class="zz">None</div><div class="ok2">Always in stock</div></div>
+            <div class="btn" id="pd-create-go">Create 3 products</div>
+          </div>
+          <div class="cursor" id="pd-create-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="pd-create-toast"><span class="ok">✓</span><span id="pd-create-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="pd-create"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#pd-create-cam"), cur = $("#pd-create-cur");
+      UI.words(root, "#pd-create-title, #pd-create-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 640, y: 600 }, 0);
+      UI.swapIn(tl, $("#pd-create-content"), 0);
+      tl.fromTo("#pd-create-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#pd-create-title", 0.15);
+      UI.wordsIn(tl, root, "#pd-create-help", 0.75);
+      const toastAt = (text, t) => { $("#pd-create-toast-t").textContent = text; UI.toast(tl, $("#pd-create-toast"), t); };
+
+      UI.moveTo(tl, cur, $("#pd-create-create"), cam, 0.4, 0.6);
+      UI.press(tl, cur, 1.1);
+      tl.fromTo("#pd-create-dim", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.2);
+      UI.pop(tl, $("#pd-create-modal"), 1.2);
+      [0, 1, 2].forEach((i) => UI.type(tl, $("#pd-create-n" + i), 1.8 + i * 0.65, 0.045));
+      UI.moveTo(tl, cur, $("#pd-create-go"), cam, 3.9, 0.6);
+      UI.press(tl, cur, 4.6);
+      tl.to(["#pd-create-modal", "#pd-create-dim", "#pd-create-bar"], { opacity: 0, duration: 0.18, ease: "power3.in" }, 4.7);
+      tl.to(["#pd-create-i0", "#pd-create-i1", "#pd-create-i3"], { opacity: 0, scale: 0.95, duration: 0.25, ease: "power3.in", stagger: 0.05 }, 4.9);
+      toastAt("3 products created. They're live in your shop.", 5.0);
+      // What's left closes the gaps.
+      const it = (i) => $("#pd-create-i" + i);
+      [[2, 0], [4, 1], [5, 2]].forEach(([from, to], k) => tl.to(it(from), { x: it(to).offsetLeft - it(from).offsetLeft, y: it(to).offsetTop - it(from).offsetTop, duration: 0.5, ease: "power2.inOut" }, 5.25 + k * 0.05));
+      tl.to("#pd-create-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 8.7);
+      window.__timelines["pd-create"] = tl;
+    })();
+  </script>
+</template>

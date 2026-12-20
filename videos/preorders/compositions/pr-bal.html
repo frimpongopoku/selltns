@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .fld { margin-top: 16px; }
+    .modal { left: 250px; top: 50px; width: 600px; padding: 26px; }
+    .modal .sub { margin-top: 6px; }
+    .modal .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    .seg { display: flex; gap: 10px; }
+    .seg span { flex: 1; text-align: center; font: 500 16px/1 "Inter"; padding: 14px 0; border: 1px solid var(--line); border-radius: 10px; position: relative; }
+    .seg span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .lr { display: flex; align-items: center; gap: 14px; padding: 18px 20px; font: 400 16px/1.3 "Inter"; }
+    .lr .ic { width: 44px; height: 44px; border-radius: 10px; flex: none; font: 800 12px/44px "Inter"; text-align: center; }
+    .lr .ic.mo { background: #facc15; }
+    .lr .ic.bk { background: var(--soft); }
+    .lr .t { flex: 1; }
+    .lr .t b { display: block; font-weight: 600; font-size: 17px; }
+    .lr .t span { color: var(--muted); font-size: 15px; }
+    .lr .btn { font-size: 15px; padding: 10px 14px; }
+    .star { color: #d97706; font-size: 18px; margin-left: 6px; }
+    .av { width: 44px; height: 44px; border-radius: 50%; background: var(--soft); font: 600 16px/44px "Inter"; text-align: center; flex: none; }
+    .x2 { font: 500 15px/1 "Inter"; color: #b91c1c; }
+    .cf { margin-top: 20px; padding: 22px 24px; }
+    .cf .fld:first-child { margin-top: 0; }
+    .tr { display: flex; align-items: center; gap: 16px; font: 400 15px/1.35 "Inter"; color: #3f3f46; }
+    .tr b { display: block; font: 600 17px/1.3 "Inter"; color: var(--ink); }
+    .tr > div:first-child { flex: 1; }
+    .two { display: flex; gap: 14px; }
+    .two .fld { flex: 1; }
+    .po { margin-top: 20px; padding: 20px 24px; }
+    .po .top { display: flex; align-items: center; gap: 14px; font: 400 16px/1.3 "Inter"; }
+    .po .top > div:first-child { width: 56px; height: 56px; flex: none; }
+    .po .top .n { flex: 1; }
+    .po .top b { display: block; font-weight: 600; font-size: 17px; }
+    .po .top span { color: var(--muted); font-size: 15px; }
+    .dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; font: 400 15px/1.3 "Inter"; color: var(--muted); }
+    .dl b { display: block; color: var(--ink); font: 600 18px/1.3 "Inter"; }
+    .upd { display: flex; gap: 10px; margin-top: 16px; }
+    .upd .inp { flex: 1; }
+    .feed { margin-top: 12px; }
+    .feed div { font: 400 15px/1.3 "Inter"; color: #3f3f46; padding: 8px 0; display: flex; gap: 10px; align-items: center; }
+    .feed i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .acts3 { display: flex; gap: 10px; margin-top: 16px; position: relative; }
+  </style>
+  <div id="root" data-composition-id="pr-bal" data-width="1920" data-height="1080">
+    <div id="pr-bal-lt" class="lt clip" data-start="0" data-duration="10">
+      <p class="step" id="pr-bal-step">Step <b>4</b> of 4</p>
+      <h2 class="title" id="pr-bal-title">Request the balance</h2>
+      <p class="help" id="pr-bal-help">When it's ready, request the rest. Mark it received once the money arrives.</p>
+    </div>
+    <div id="pr-bal-win" class="win clip" data-start="0" data-duration="10">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="pr-bal-url">selltns.com/admin/preorders</div></div>
+      <div class="vp">
+        <div class="cam" id="pr-bal-cam">
+          <div id="pr-bal-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav on">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="pr-bal-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div><div class="main"><div class="hd"><div><div class="h1">Pre-orders</div><div class="sub">Pre-order requests and their progress.</div></div></div><div class="card po">
+              <div class="top"><div><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Wrap dress, made to measure</b><span>Kofi Boateng · Ready in 4-6 weeks</span></div><span style="position:relative;display:inline-block;"><span class="pill blue" id="pr-bal-s1">Confirmed</span><span style="position:absolute;left:0;top:0;opacity:0;white-space:nowrap" id="pr-bal-s2"><span class="pill green">Completed</span></span></span></div>
+              <div class="dl"><div>Deposit due now<b>GHS 90.00 · Paid</b></div><div>Balance due later<b>GHS 210.00</b></div></div>
+              <div class="acts3" id="pr-bal-acts"><div class="btn" id="pr-bal-req">Request balance payment</div><div class="btn" id="pr-bal-got" style="position:absolute;left:0;top:0;opacity:0">Mark balance received</div></div>
+            </div></div>
+          </div>
+          
+          <div class="cursor" id="pr-bal-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="pr-bal-toast"><span class="ok">✓</span><span id="pr-bal-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="pr-bal"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#pr-bal-cam"), cur = $("#pr-bal-cur");
+      UI.words(root, "#pr-bal-title, #pr-bal-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 600, y: 500 }, 0);
+      UI.swapIn(tl, $("#pr-bal-content"), 0);
+      tl.fromTo("#pr-bal-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#pr-bal-title", 0.15);
+      UI.wordsIn(tl, root, "#pr-bal-help", 0.75);
+      const toastAt = (text, t) => { $("#pr-bal-toast-t").textContent = text; UI.toast(tl, $("#pr-bal-toast"), t); };
+
+      UI.moveTo(tl, cur, $("#pr-bal-req"), cam, 0.9, 0.6);
+      UI.press(tl, cur, 1.7);
+      tl.to("#pr-bal-req", { opacity: 0, duration: 0.15 }, 1.85).to("#pr-bal-got", { opacity: 1, duration: 0.2 }, 1.9);
+      toastAt("Balance requested. Kofi has been emailed.", 1.95);
+      tl.to("#pr-bal-toast", { opacity: 0, duration: 0.2 }, 4.2);
+      UI.moveTo(tl, cur, $("#pr-bal-got"), cam, 4.6, 0.5);
+      UI.press(tl, cur, 5.4);
+      tl.to("#pr-bal-got", { opacity: 0.35, duration: 0.2 }, 5.5);
+      tl.to("#pr-bal-s1", { opacity: 0, duration: 0.12 }, 5.6).to("#pr-bal-s2", { opacity: 1, duration: 0.12 }, 5.65);
+      UI.pop(tl, $("#pr-bal-s2"), 5.65);
+      tl.to("#pr-bal-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 9.7);
+      window.__timelines["pr-bal"] = tl;
+    })();
+  </script>
+</template>

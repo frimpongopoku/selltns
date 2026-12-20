@@ -1,0 +1,107 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .sh { height: 118px; background: var(--theme); color: #fff; padding: 66px 20px 0; display: flex; align-items: center; gap: 10px; font: 700 19px/1 "Manrope"; }
+    .sh img { width: 30px; height: 30px; border-radius: 8px; }
+    .pb { padding: 20px; }
+    .pb h3 { font: 700 26px/1.1 "Manrope"; letter-spacing: -0.02em; }
+    .ci { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font: 400 16px/1.25 "Inter"; }
+    .ci > div:first-child { width: 54px; height: 54px; flex: none; }
+    .ci .n { flex: 1; }
+    .ci .n b { display: block; font-weight: 500; }
+    .ci .n span { color: var(--muted); font-size: 14px; }
+    .ct { display: flex; justify-content: space-between; padding: 14px 0 4px; font: 600 17px/1 "Inter"; }
+    .pb .fld { margin-top: 14px; }
+    .note { margin-top: 14px; border-radius: 14px; padding: 14px 16px; font: 500 15px/1.4 "Inter"; }
+    .note.amber { background: #fef3c7; color: #78350f; }
+    .note.green { background: #dcfce7; color: #14532d; }
+    .note.violet { background: #ede9fe; color: #3b0764; }
+    .p16 { font: 400 16px/1.45 "Inter"; color: #3f3f46; }
+    .big { position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 14px; background: var(--ink); color: #fff; font: 600 18px/56px "Inter"; text-align: center; }
+    .big.o { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .big.wa { background: #16a34a; }
+    .pm2 { border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 14px; }
+    .pm2-h { display: flex; align-items: center; gap: 10px; font: 600 16px/1.2 "Inter"; }
+    .mo { width: 40px; height: 40px; border-radius: 10px; background: #facc15; font: 800 11px/40px "Inter"; text-align: center; }
+    .bk { width: 40px; height: 40px; border-radius: 10px; background: var(--soft); font: 700 12px/40px "Inter"; text-align: center; }
+    .num { font: 600 24px/1 "Inter"; margin-top: 14px; letter-spacing: 0.01em; }
+    .who { font: 400 15px/1.3 "Inter"; color: var(--muted); margin-top: 6px; }
+    .cp { margin-top: 12px; display: inline-block; font: 500 15px/1 "Inter"; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
+    .hist { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .hist div { display: flex; align-items: center; gap: 10px; font: 400 15px/1.2 "Inter"; color: #3f3f46; padding: 6px 0; }
+    .hist i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 24px 24px 0 0; box-shadow: 0 -10px 40px rgba(24,24,27,.18); padding: 26px 20px 34px; z-index: 20; }
+    .sheet h4 { font: 700 22px/1.2 "Manrope"; }
+    .scrim { position: absolute; inset: 0; background: rgba(24,24,27,.35); z-index: 19; opacity: 0; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .big.red { background: #b91c1c; position: static; margin-top: 18px; }
+    .wa-top { height: 118px; background: #075e54; color: #fff; padding: 66px 20px 0; font: 600 18px/1 "Inter"; }
+    .wa-bg { position: absolute; inset: 118px 0 0 0; background: #efeae2; }
+    .bub { position: absolute; right: 14px; max-width: 290px; background: #d9fdd3; border-radius: 14px 4px 14px 14px; padding: 12px 14px; font: 400 16px/1.4 "Inter"; box-shadow: 0 1px 1px rgba(0,0,0,.08); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="cc-ref" data-width="1920" data-height="1080">
+    <div id="cc-ref-lt" class="lt clip" data-start="0" data-duration="9">
+      <p class="step" id="cc-ref-step">Step <b>2</b> of 3</p>
+      <h2 class="title" id="cc-ref-title">Enter your order reference</h2>
+      <p class="help" id="cc-ref-help">It's in the email from the shop. Then tap <b>Yes, cancel it</b>.</p>
+    </div>
+    <div id="cc-ref-win" class="phone clip" data-start="0" data-duration="9">
+      <div class="scr">
+        <div class="notch"></div>
+        <div class="cam" id="cc-ref-cam" style="width: 392px; height: 872px">
+          <div id="cc-ref-content">
+            <div class="sh"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+            <div class="pb">
+              <div class="row"><h3>Order #1042</h3><span style="position:relative;display:inline-block;"><span class="pill blue" id="cc-ref-s1">Confirmed</span><span style="position:absolute;left:0;top:0;opacity:0;white-space:nowrap" id="cc-ref-s2"><span class="pill grey">Cancelled</span></span></span></div>
+              <div class="ci"><div><div class="ph-img" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Linen shirt</b><span>Size M · × 2</span></div><div>GHS 360.00</div></div>
+              <div class="ci"><div><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Wrap dress</b><span>Size L · × 1</span></div><div>GHS 260.00</div></div>
+              <div class="ct"><span>Total</span><span>GHS 620.00</span></div>
+            </div>
+            <div class="big o">Cancel my order</div>
+          </div>
+          <div class="scrim" data-layout-allow-occlusion data-layout-allow-overlap id="cc-ref-scrim"></div>
+          <div class="sheet" data-layout-allow-occlusion data-layout-allow-overlap id="cc-ref-sheet">
+            <h4>Cancel this order?</h4>
+            <p class="p16" style="margin-top:8px">Enter the order reference from your email to confirm it's you.</p>
+            <div class="fld" style="margin-top:16px"><div class="lbl">Order reference</div><div class="inp" id="cc-ref-box"><span class="typed" id="cc-ref-code">AB12-CD34</span></div></div>
+            <div class="big red" id="cc-ref-go">Yes, cancel it</div>
+          </div>
+          <div class="cursor touch" id="cc-ref-cur"></div>
+        </div>
+        <div class="toast" id="cc-ref-toast"><span class="ok">✓</span><span id="cc-ref-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="cc-ref"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#cc-ref-cam"), cur = $("#cc-ref-cur");
+      UI.words(root, "#cc-ref-title, #cc-ref-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 200, y: 520 }, 0);
+      
+      tl.fromTo("#cc-ref-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#cc-ref-title", 0.15);
+      UI.wordsIn(tl, root, "#cc-ref-help", 0.75);
+      const toastAt = (text, t) => { $("#cc-ref-toast-t").textContent = text; UI.toast(tl, $("#cc-ref-toast"), t); };
+
+      tl.fromTo("#cc-ref-scrim", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.2);
+      tl.fromTo("#cc-ref-sheet", { yPercent: 105 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 0.2);
+      UI.moveTo(tl, cur, $("#cc-ref-box"), cam, 1.4, 0.5);
+      UI.press(tl, cur, 2.0);
+      UI.type(tl, $("#cc-ref-code"), 2.15);
+      UI.moveTo(tl, cur, $("#cc-ref-go"), cam, 3.3, 0.5);
+      UI.press(tl, cur, 4.0);
+      tl.to("#cc-ref-sheet", { yPercent: 105, duration: 0.35, ease: "power3.in" }, 4.15);
+      tl.to("#cc-ref-scrim", { opacity: 0, duration: 0.25 }, 4.3);
+      tl.set(cur, { opacity: 0 }, 4.2);
+      tl.to("#cc-ref-s1", { opacity: 0, duration: 0.15 }, 4.6).to("#cc-ref-s2", { opacity: 1, duration: 0.15 }, 4.65);
+      UI.pop(tl, $("#cc-ref-s2"), 4.65);
+      toastAt("Order cancelled", 4.8);
+      tl.to("#cc-ref-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 8.7);
+      window.__timelines["cc-ref"] = tl;
+    })();
+  </script>
+</template>

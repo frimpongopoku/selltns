@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .sh { height: 118px; background: var(--theme); color: #fff; padding: 66px 20px 0; display: flex; align-items: center; gap: 10px; font: 700 19px/1 "Manrope"; }
+    .sh img { width: 30px; height: 30px; border-radius: 8px; }
+    .pb { padding: 20px; }
+    .pb h3 { font: 700 26px/1.1 "Manrope"; letter-spacing: -0.02em; }
+    .ci { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font: 400 16px/1.25 "Inter"; }
+    .ci > div:first-child { width: 54px; height: 54px; flex: none; }
+    .ci .n { flex: 1; }
+    .ci .n b { display: block; font-weight: 500; }
+    .ci .n span { color: var(--muted); font-size: 14px; }
+    .ct { display: flex; justify-content: space-between; padding: 14px 0 4px; font: 600 17px/1 "Inter"; }
+    .pb .fld { margin-top: 14px; }
+    .note { margin-top: 14px; border-radius: 14px; padding: 14px 16px; font: 500 15px/1.4 "Inter"; }
+    .note.amber { background: #fef3c7; color: #78350f; }
+    .note.green { background: #dcfce7; color: #14532d; }
+    .note.violet { background: #ede9fe; color: #3b0764; }
+    .p16 { font: 400 16px/1.45 "Inter"; color: #3f3f46; }
+    .big { position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 14px; background: var(--ink); color: #fff; font: 600 18px/56px "Inter"; text-align: center; }
+    .big.o { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .big.wa { background: #16a34a; }
+    .pm2 { border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 14px; }
+    .pm2-h { display: flex; align-items: center; gap: 10px; font: 600 16px/1.2 "Inter"; }
+    .mo { width: 40px; height: 40px; border-radius: 10px; background: #facc15; font: 800 11px/40px "Inter"; text-align: center; }
+    .bk { width: 40px; height: 40px; border-radius: 10px; background: var(--soft); font: 700 12px/40px "Inter"; text-align: center; }
+    .num { font: 600 24px/1 "Inter"; margin-top: 14px; letter-spacing: 0.01em; }
+    .who { font: 400 15px/1.3 "Inter"; color: var(--muted); margin-top: 6px; }
+    .cp { margin-top: 12px; display: inline-block; font: 500 15px/1 "Inter"; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
+    .hist { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .hist div { display: flex; align-items: center; gap: 10px; font: 400 15px/1.2 "Inter"; color: #3f3f46; padding: 6px 0; }
+    .hist i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 24px 24px 0 0; box-shadow: 0 -10px 40px rgba(24,24,27,.18); padding: 26px 20px 34px; z-index: 20; }
+    .sheet h4 { font: 700 22px/1.2 "Manrope"; }
+    .scrim { position: absolute; inset: 0; background: rgba(24,24,27,.35); z-index: 19; opacity: 0; }
+    .hero { height: 330px; }
+    .pn { font: 600 22px/1.2 "Inter"; margin-top: 18px; }
+    .pp { font: 500 19px/1 "Inter"; margin-top: 10px; }
+    .sz { display: flex; gap: 10px; margin-top: 18px; }
+    .sz span { width: 54px; height: 44px; border: 1px solid var(--line); border-radius: 10px; font: 500 16px/42px "Inter"; text-align: center; position: relative; }
+    .cartn { margin-left: auto; position: relative; font: 500 15px/1 "Inter"; background: rgba(255,255,255,.2); border-radius: 999px; padding: 7px 12px; }
+    .done { position: absolute; inset: 0; background: #fff; padding: 190px 28px 0; text-align: center; opacity: 0; }
+    .done .ok3 { width: 76px; height: 76px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 36px/76px "Inter"; margin: 0 auto; }
+    .done h3 { font: 700 30px/1.1 "Manrope"; margin-top: 26px; }
+    .done p { font: 400 17px/1.45 "Inter"; color: #3f3f46; margin-top: 12px; }
+    .done .note { text-align: left; }
+  </style>
+  <div id="root" data-composition-id="ho-send" data-width="1920" data-height="1080">
+    <div id="ho-send-lt" class="lt clip" data-start="0" data-duration="9">
+      <p class="step" id="ho-send-step">Step <b>4</b> of 4</p>
+      <h2 class="title" id="ho-send-title">Send it, and don't pay yet</h2>
+      <p class="help" id="ho-send-help">The shop checks everything first. Then your tracking link shows how to pay.</p>
+    </div>
+    <div id="ho-send-win" class="phone clip" data-start="0" data-duration="9">
+      <div class="scr">
+        <div class="notch"></div>
+        <div class="cam" id="ho-send-cam" style="width: 392px; height: 872px">
+          <div id="ho-send-content">
+            <div class="sh"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+            <div class="pb">
+              <h3>Review your order request</h3>
+              <div class="ci"><div><div class="ph-img" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Linen shirt</b><span>Size M · × 2</span></div><div>GHS 360.00</div></div>
+              <div class="ci"><div><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Wrap dress</b><span>Size L · × 1</span></div><div>GHS 260.00</div></div>
+              <div class="ct"><span>Total</span><span>GHS 620.00</span></div>
+              <div class="note amber">This is a request, not a final order. Don't pay anything until the shop confirms it.</div>
+            </div>
+            <div class="big" id="ho-send-go">Send order request</div>
+          </div>
+          <div class="done" data-layout-allow-occlusion data-layout-allow-overlap id="ho-send-done"><div class="ok3" id="ho-send-ok">✓</div><h3>Request sent</h3><p>Ama's Closet will check everything is available, then confirm your order.</p><div class="note amber">Don't pay yet. We've emailed you a tracking link that shows how to pay once it's confirmed.</div></div>
+          <div class="cursor touch" id="ho-send-cur"></div>
+        </div>
+        <div class="toast" id="ho-send-toast"><span class="ok">✓</span><span id="ho-send-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="ho-send"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#ho-send-cam"), cur = $("#ho-send-cur");
+      UI.words(root, "#ho-send-title, #ho-send-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 200, y: 600 }, 0);
+      UI.swapIn(tl, $("#ho-send-content"), 0);
+      tl.fromTo("#ho-send-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#ho-send-title", 0.15);
+      UI.wordsIn(tl, root, "#ho-send-help", 0.75);
+      const toastAt = (text, t) => { $("#ho-send-toast-t").textContent = text; UI.toast(tl, $("#ho-send-toast"), t); };
+
+      UI.moveTo(tl, cur, $("#ho-send-go"), cam, 1.4, 0.6);
+      UI.press(tl, cur, 2.4);
+      tl.fromTo("#ho-send-done", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 2.55);
+      tl.set(cur, { opacity: 0 }, 2.6);
+      UI.pop(tl, $("#ho-send-ok"), 2.7);
+      tl.to("#ho-send-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 8.7);
+      window.__timelines["ho-send"] = tl;
+    })();
+  </script>
+</template>

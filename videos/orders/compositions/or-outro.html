@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .ol { margin-top: 24px; overflow: hidden; }
+    .orw { display: grid; grid-template-columns: 1.6fr 0.8fr 1fr 1fr 0.8fr; align-items: center; padding: 16px 20px; border-top: 1px solid var(--line); font: 400 16px/1.2 "Inter"; color: #3f3f46; }
+    .orw b { font-weight: 500; color: var(--ink); }
+    .orw.h { border-top: 0; font: 500 14px/1 "Inter"; color: var(--muted); background: #fafafa; }
+    .orw .t { color: var(--muted); font-size: 15px; }
+    .det { position: absolute; left: 40px; right: 40px; top: 32px; }
+    .det .hd .h1 span { margin-left: 12px; vertical-align: 4px; position: relative; }
+    .cols { display: flex; gap: 18px; margin-top: 22px; }
+    .its { flex: 1; padding: 6px 20px; }
+    .it { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); font: 400 16px/1.2 "Inter"; }
+    .it:first-child { border-top: 0; }
+    .it > div:first-child { width: 58px; height: 58px; flex: none; }
+    .it .n { flex: 1; }
+    .it .n b { display: block; font-weight: 500; }
+    .it .n span { color: var(--muted); font-size: 15px; }
+    .tot { display: flex; justify-content: space-between; padding: 16px 0; border-top: 1px solid var(--line); font: 600 17px/1 "Inter"; }
+    .cu { width: 260px; padding: 20px; font: 400 16px/1.5 "Inter"; color: #3f3f46; }
+    .cu b { display: block; font: 600 17px/1.3 "Inter"; color: var(--ink); margin-bottom: 4px; }
+    .cu .lbl { margin-bottom: 12px; }
+    .acts2 { display: flex; gap: 10px; margin-top: 18px; align-items: center; position: relative; }
+    .acts2 .x { font: 500 16px/1 "Inter"; color: #b91c1c; padding: 0 10px; }
+    .stk { margin-top: 14px; font: 400 15px/1.3 "Inter"; color: var(--muted); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="or-outro" data-width="1920" data-height="1080">
+    <div id="or-outro-lt" class="lt clip" data-start="0" data-duration="4">
+      
+      <h2 class="title" id="or-outro-title">Request, confirm, get paid, complete.</h2>
+      <p class="help" id="or-outro-help">Every guide lives at <b>selltns.com/help/guides</b></p>
+    </div>
+    <div id="or-outro-win" class="win clip" data-start="0" data-duration="4">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="or-outro-url">selltns.com/admin</div></div>
+      <div class="vp">
+        <div class="cam" id="or-outro-cam">
+          <div id="or-outro-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav on">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="or-outro-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main"><div class="hd"><div><div class="h1">Orders</div><div class="sub">Requests from customers, newest first.</div></div></div>
+            <div class="card ol">
+              <div class="orw h"><div>Customer</div><div>Items</div><div>Total</div><div>Status</div><div>When</div></div>
+              <div class="orw" id="or-outro-kofi" style=""><b>Kofi Boateng</b><div>3 items</div><div>GHS 620.00</div><div><span class="pill green">Completed</span></div><div class="t">Just now</div></div>
+              <div class="orw"><b>Efua Mensah</b><div>1 item</div><div>GHS 180.00</div><div><span class="pill green">Completed</span></div><div class="t">Yesterday</div></div><div class="orw"><b>Yaw Darko</b><div>3 items</div><div>GHS 270.00</div><div><span class="pill blue">Confirmed</span></div><div class="t">Yesterday</div></div><div class="orw"><b>Abena Owusu</b><div>1 item</div><div>GHS 90.00</div><div><span class="pill grey">Cancelled</span></div><div class="t">Mon</div></div>
+            </div></div>
+          </div>
+          
+          <div class="cursor" id="or-outro-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="or-outro-toast"><span class="ok">✓</span><span id="or-outro-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="or-outro"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#or-outro-cam"), cur = $("#or-outro-cur");
+      UI.words(root, "#or-outro-title, #or-outro-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 520, y: 420 }, 0);
+      UI.swapIn(tl, $("#or-outro-content"), 0);
+      
+      UI.wordsIn(tl, root, "#or-outro-title", 0.15);
+      UI.wordsIn(tl, root, "#or-outro-help", 0.75);
+      const toastAt = (text, t) => { $("#or-outro-toast-t").textContent = text; UI.toast(tl, $("#or-outro-toast"), t); };
+tl.set(cur, { opacity: 0 }, 0);
+      tl.to("#or-outro-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 3.7);
+      window.__timelines["or-outro"] = tl;
+    })();
+  </script>
+</template>

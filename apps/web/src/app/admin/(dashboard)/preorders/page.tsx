@@ -6,6 +6,7 @@ import { getCollections } from "@/lib/api";
 import { getOrders } from "@/lib/api-server";
 import { OrdersTable } from "@/components/admin/orders-table";
 import { CollectionQuickCreateDialog } from "@/components/admin/collection-quick-create-dialog";
+import { GuideLink } from "@/components/guides/guide-link";
 
 export const metadata = { title: "Pre-orders" };
 
@@ -24,7 +25,10 @@ export default async function AdminPreordersPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold">Pre-orders</h1>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <h1 className="text-2xl font-semibold">Pre-orders</h1>
+        <GuideLink slug="preorders" />
+      </div>
       <p className="text-sm text-muted-foreground">
         Manage pre-order collections and track deposits, updates, and balances in one place.
       </p>

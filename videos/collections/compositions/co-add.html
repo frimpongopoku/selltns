@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .fld { margin-top: 16px; }
+    .modal { left: 250px; top: 50px; width: 600px; padding: 26px; }
+    .modal .sub { margin-top: 6px; }
+    .modal .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    .seg { display: flex; gap: 10px; }
+    .seg span { flex: 1; text-align: center; font: 500 16px/1 "Inter"; padding: 14px 0; border: 1px solid var(--line); border-radius: 10px; position: relative; }
+    .seg span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .lr { display: flex; align-items: center; gap: 14px; padding: 18px 20px; font: 400 16px/1.3 "Inter"; }
+    .lr .ic { width: 44px; height: 44px; border-radius: 10px; flex: none; font: 800 12px/44px "Inter"; text-align: center; }
+    .lr .ic.mo { background: #facc15; }
+    .lr .ic.bk { background: var(--soft); }
+    .lr .t { flex: 1; }
+    .lr .t b { display: block; font-weight: 600; font-size: 17px; }
+    .lr .t span { color: var(--muted); font-size: 15px; }
+    .lr .btn { font-size: 15px; padding: 10px 14px; }
+    .star { color: #d97706; font-size: 18px; margin-left: 6px; }
+    .av { width: 44px; height: 44px; border-radius: 50%; background: var(--soft); font: 600 16px/44px "Inter"; text-align: center; flex: none; }
+    .x2 { font: 500 15px/1 "Inter"; color: #b91c1c; }
+    .cf { margin-top: 20px; padding: 22px 24px; display: flex; gap: 24px; }
+    .cf .fld:first-child { margin-top: 0; }
+    .cvr { width: 200px; height: 200px; flex: none; border-radius: 14px; border: 1.5px dashed #d4d4d8; position: relative; display: flex; align-items: center; justify-content: center; font: 400 15px/1 "Inter"; color: var(--muted); }
+    .cvr .ph-img { position: absolute; inset: -1.5px; width: auto; height: auto; border-radius: 14px; }
+    .cf .flds { flex: 1; }
+    .ta { height: 84px; line-height: 1.45; padding-top: 12px; white-space: normal; }
+    .modal { width: 640px; top: 60px; left: 230px; }
+    .pg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+    .pg > div { height: 120px; position: relative; border-radius: 12px; overflow: hidden; }
+    .pg .chk { position: absolute; right: 8px; top: 8px; }
+    .items { margin-top: 20px; padding: 6px 20px; }
+    .itm { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font: 500 16px/1.2 "Inter"; }
+    .itm:first-child { border-top: 0; }
+    .itm > div:first-child { width: 50px; height: 50px; flex: none; }
+    .itm .nm { flex: 1; }
+    .arr { display: flex; gap: 8px; color: var(--muted); }
+    .arr i { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; text-align: center; font: 400 16px/30px "Inter"; font-style: normal; }
+    .liv { margin-top: 20px; padding: 20px 24px; display: flex; align-items: center; gap: 16px; font: 400 16px/1.3 "Inter"; color: #3f3f46; }
+    .liv b { display: block; color: var(--ink); font: 600 17px/1.3 "Inter"; }
+    .liv > div:first-child { flex: 1; }
+  </style>
+  <div id="root" data-composition-id="co-add" data-width="1920" data-height="1080">
+    <div id="co-add-lt" class="lt clip" data-start="0" data-duration="11">
+      <p class="step" id="co-add-step">Step <b>2</b> of 3</p>
+      <h2 class="title" id="co-add-title">Add products and set their order</h2>
+      <p class="help" id="co-add-help">Pick from your catalog, then use the arrows to arrange them.</p>
+    </div>
+    <div id="co-add-win" class="win clip" data-start="0" data-duration="11">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="co-add-url">selltns.com/admin/collections</div></div>
+      <div class="vp">
+        <div class="cam" id="co-add-cam">
+          <div id="co-add-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav on">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="co-add-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main"><div class="hd"><div><div class="h1">Eid edit</div><div class="sub">Themed sets, each with its own page.</div></div></div>
+            <div class="hd" style="margin-top:22px"><div class="lbl" style="margin:12px 0 0">Products in this collection</div><div class="btn o" id="co-add-btn">Add products</div></div>
+            <div class="card items" id="co-add-items" style="opacity:0">
+              <div id="co-add-a"><div class="itm"><div><div class="ph-img" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="nm">Linen shirt</div><div class="arr"><i id="-up">↑</i><i>↓</i></div></div></div><div id="co-add-b"><div class="itm"><div><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="nm">Wrap dress</div><div class="arr"><i id="-up">↑</i><i>↓</i></div></div></div><div id="co-add-c"><div class="itm" id="co-add-c2"><div><div class="ph-img" style="background:linear-gradient(160deg,#f5e3b5,#e2b95c)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="nm">Kente tote</div><div class="arr"><i id="co-add-c2-up">↑</i><i>↓</i></div></div></div>
+            </div>
+          </div>
+          </div>
+          <div class="dim" data-layout-allow-occlusion data-layout-allow-overlap id="co-add-dim"></div>
+          <div class="modal" data-layout-allow-occlusion data-layout-allow-overlap id="co-add-modal" style=""><h4>Add products</h4><div class="sub">Tap the ones you want in this collection.</div>
+            <div class="pg"><div id="co-add-p0"><div class="ph-img" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="chk" id="co-add-k0">✓</div></div><div id="co-add-p1"><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="chk" id="co-add-k1">✓</div></div><div id="co-add-p2"><div class="ph-img" style="background:linear-gradient(160deg,#f5e3b5,#e2b95c)"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="chk" id="co-add-k2">✓</div></div><div id="co-add-p3"><div class="ph-img" style="background:linear-gradient(160deg,#d9e2d3,#a9bd9c)"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div></div>
+            <div class="foot"><div class="btn" id="co-add-go">Add 3 products</div></div></div>
+          <div class="cursor" id="co-add-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="co-add-toast"><span class="ok">✓</span><span id="co-add-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="co-add"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#co-add-cam"), cur = $("#co-add-cur");
+      UI.words(root, "#co-add-title, #co-add-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 600, y: 500 }, 0);
+      UI.swapIn(tl, $("#co-add-content"), 0);
+      tl.fromTo("#co-add-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#co-add-title", 0.15);
+      UI.wordsIn(tl, root, "#co-add-help", 0.75);
+      const toastAt = (text, t) => { $("#co-add-toast-t").textContent = text; UI.toast(tl, $("#co-add-toast"), t); };
+
+      UI.moveTo(tl, cur, $("#co-add-btn"), cam, 0.8, 0.6);
+      UI.press(tl, cur, 1.5);
+      tl.fromTo("#co-add-dim", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.65);
+      UI.pop(tl, $("#co-add-modal"), 1.65);
+      UI.moveTo(tl, cur, $("#co-add-p0"), cam, 2.3, 0.4);
+      UI.press(tl, cur, 2.75);
+      UI.pop(tl, $("#co-add-k0"), 2.8);
+      UI.moveTo(tl, cur, $("#co-add-p1"), cam, 3, 0.4);
+      UI.press(tl, cur, 3.45);
+      UI.pop(tl, $("#co-add-k1"), 3.5);
+      UI.moveTo(tl, cur, $("#co-add-p2"), cam, 3.6999999999999997, 0.4);
+      UI.press(tl, cur, 4.15);
+      UI.pop(tl, $("#co-add-k2"), 4.199999999999999);
+      UI.moveTo(tl, cur, $("#co-add-go"), cam, 4.7, 0.5);
+      UI.press(tl, cur, 5.3);
+      tl.to(["#co-add-modal", "#co-add-dim"], { opacity: 0, duration: 0.18, ease: "power3.in" }, 5.45);
+      tl.to("#co-add-items", { opacity: 1, duration: 0.25 }, 5.6);
+      UI.moveTo(tl, cur, $("#co-add-c2-up"), cam, 6.4, 0.6);
+      UI.press(tl, cur, 7.2);
+      tl.to("#co-add-c", { y: -75, duration: 0.35, ease: "power2.inOut" }, 7.3);
+      tl.to("#co-add-b", { y: 75, duration: 0.35, ease: "power2.inOut" }, 7.3);
+      tl.to("#co-add-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 10.7);
+      window.__timelines["co-add"] = tl;
+    })();
+  </script>
+</template>

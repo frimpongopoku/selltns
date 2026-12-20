@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .sh { height: 118px; background: var(--theme); color: #fff; padding: 66px 20px 0; display: flex; align-items: center; gap: 10px; font: 700 19px/1 "Manrope"; }
+    .sh img { width: 30px; height: 30px; border-radius: 8px; }
+    .pb { padding: 20px; }
+    .pb h3 { font: 700 26px/1.1 "Manrope"; letter-spacing: -0.02em; }
+    .ci { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font: 400 16px/1.25 "Inter"; }
+    .ci > div:first-child { width: 54px; height: 54px; flex: none; }
+    .ci .n { flex: 1; }
+    .ci .n b { display: block; font-weight: 500; }
+    .ci .n span { color: var(--muted); font-size: 14px; }
+    .ct { display: flex; justify-content: space-between; padding: 14px 0 4px; font: 600 17px/1 "Inter"; }
+    .pb .fld { margin-top: 14px; }
+    .big { position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 14px; background: var(--ink); color: #fff; font: 600 18px/56px "Inter"; text-align: center; }
+    .done { position: absolute; inset: 0; background: #fff; padding: 190px 28px 0; text-align: center; opacity: 0; }
+    .done .ok3 { width: 76px; height: 76px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 36px/76px "Inter"; margin: 0 auto; }
+    .done h3 { font: 700 30px/1.1 "Manrope"; margin-top: 26px; }
+    .done p { font: 400 17px/1.45 "Inter"; color: #3f3f46; margin-top: 12px; }
+    .done .warn { margin-top: 22px; background: #fef3c7; color: #78350f; border-radius: 14px; padding: 14px 16px; font: 500 16px/1.4 "Inter"; text-align: left; }
+  </style>
+  <div id="root" data-composition-id="or-req" data-width="1920" data-height="1080">
+    <div id="or-req-lt" class="lt clip" data-start="0" data-duration="8.5">
+      <p class="step" id="or-req-step">Step <b>1</b> of 5</p>
+      <h2 class="title" id="or-req-title">A customer sends an order request</h2>
+      <p class="help" id="or-req-help">It lands in your Orders as <b>Pending</b>.</p>
+    </div>
+    <div id="or-req-win" class="phone clip" data-start="0" data-duration="8.5">
+      <div class="scr">
+        <div class="notch"></div>
+        <div class="cam" id="or-req-cam" style="width: 392px; height: 872px">
+          <div id="or-req-content">
+            <div class="sh"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+            <div class="pb">
+              <h3>Your order</h3>
+              <div class="ci"><div><div class="ph-img" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Linen shirt</b><span>Size M · × 2</span></div><div>GHS 360.00</div></div>
+              <div class="ci"><div><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Wrap dress</b><span>Size L · × 1</span></div><div>GHS 260.00</div></div>
+              <div class="ct"><span>Total</span><span>GHS 620.00</span></div>
+              <div class="fld"><div class="lbl">Your name</div><div class="inp" id="or-req-nb"><span class="typed" id="or-req-name">Kofi Boateng</span></div></div>
+              <div class="fld"><div class="lbl">Phone or WhatsApp</div><div class="inp" id="or-req-pb"><span class="typed" id="or-req-phone">020 123 4567</span></div></div>
+              <div class="fld"><div class="lbl">Delivery address</div><div class="inp">East Legon, Accra</div></div>
+            </div>
+            <div class="big" id="or-req-send">Send order request</div>
+          </div>
+          <div class="done" data-layout-allow-occlusion data-layout-allow-overlap id="or-req-done"><div class="ok3" id="or-req-ok">✓</div><h3>Request sent</h3><p>Ama's Closet will check everything is available, then confirm your order.</p><div class="warn">Don't pay yet. Your tracking link will show how to pay once it's confirmed.</div></div>
+          <div class="cursor touch" id="or-req-cur"></div>
+        </div>
+        <div class="toast" id="or-req-toast"><span class="ok">✓</span><span id="or-req-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="or-req"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#or-req-cam"), cur = $("#or-req-cur");
+      UI.words(root, "#or-req-title, #or-req-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 200, y: 760 }, 0);
+      tl.fromTo("#or-req-win", { x: 200, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0);
+      tl.fromTo("#or-req-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#or-req-title", 0.3);
+      UI.wordsIn(tl, root, "#or-req-help", 0.9);
+      const toastAt = (text, t) => { $("#or-req-toast-t").textContent = text; UI.toast(tl, $("#or-req-toast"), t); };
+
+      UI.moveTo(tl, cur, $("#or-req-nb"), cam, 0.5, 0.5);
+      UI.press(tl, cur, 1.0);
+      UI.type(tl, $("#or-req-name"), 1.15);
+      UI.moveTo(tl, cur, $("#or-req-pb"), cam, 1.9, 0.4);
+      UI.press(tl, cur, 2.35);
+      UI.type(tl, $("#or-req-phone"), 2.5);
+      UI.moveTo(tl, cur, $("#or-req-send"), cam, 3.3, 0.5);
+      UI.press(tl, cur, 3.9);
+      tl.fromTo("#or-req-done", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 4.05);
+      tl.set(cur, { opacity: 0 }, 4.1);
+      UI.pop(tl, $("#or-req-ok"), 4.2);
+      tl.to("#or-req-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 8.2);
+      window.__timelines["or-req"] = tl;
+    })();
+  </script>
+</template>

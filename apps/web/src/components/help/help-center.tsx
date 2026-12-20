@@ -1,33 +1,24 @@
-import { MessageCircle, ListChecks } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, MessageCircle, ListChecks } from "lucide-react";
 import { waLink } from "@/lib/phone";
+import { faqsFor } from "@/lib/faqs";
+import { guidesForAudience } from "@/lib/guides";
 import { SupportContactForm } from "./support-contact-form";
+import { FaqList } from "./faq-list";
 
 const SUPPORT_WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP_NUMBER;
 
-const FAQS = [
-  {
-    q: "Where's my order?",
-    a: "Every order gets a tracking link when it's placed — check your email or texts for it. It shows the current status and updates automatically as the vendor moves it along.",
-  },
-  {
-    q: "How do I pay for my order?",
-    a: "Once a vendor confirms your order, your tracking link unlocks a payment page showing their accepted Mobile Money and bank options — no separate app or account needed.",
-  },
-  {
-    q: "Can I change or cancel an order?",
-    a: "Message the vendor directly — most stores show a WhatsApp or contact option on their storefront. If they've already confirmed changes, you'll see them reflected on your tracking link.",
-  },
-  {
-    q: "I'm a vendor and something's broken in my dashboard.",
-    a: "Tell us exactly what you were doing when it happened, and include a screenshot if you can — that's the single most useful thing you can send us.",
-  },
-  {
-    q: "Is my payment information safe?",
-    a: "Not yet — Selltns doesn't process or store payment details today. You pay vendors directly via their own Mobile Money or bank details, shown on their payment page. Only send money if you're confident you know who you're dealing with, and always confirm the recipient name matches the store first — look for a Verified badge as an extra signal of trust.",
-  },
-];
 
-export function HelpCenter({ tenantId, tenantName }: { tenantId?: string; tenantName?: string }) {
+export function HelpCenter({
+  tenantId,
+  tenantName,
+  guidesOrigin = "",
+}: {
+  tenantId?: string;
+  tenantName?: string;
+  /** Prefix for guide links, set when this page is served on a shop's own domain. */
+  guidesOrigin?: string;
+}) {
   const whatsappHref = SUPPORT_WHATSAPP_NUMBER
     ? waLink(
         SUPPORT_WHATSAPP_NUMBER,
@@ -61,19 +52,39 @@ export function HelpCenter({ tenantId, tenantName }: { tenantId?: string; tenant
         </ul>
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-lg font-semibold">Frequently asked</h2>
-        <div className="mt-4 flex flex-col divide-y rounded-xl border">
-          {FAQS.map((item) => (
-            <details key={item.q} className="group p-4 open:bg-muted/30">
-              <summary className="cursor-pointer list-none text-sm font-medium marker:content-none">
-                {item.q}
-              </summary>
-              <p className="mt-2 text-sm text-muted-foreground">{item.a}</p>
-            </details>
+      {/* A shop's help page is for its customers; the platform page serves both. */}
+      <section className="mt-10" id="customers">
+        <h2 className="text-lg font-semibold">{tenantName ? "Frequently asked" : "Questions from customers"}</h2>
+        <div className="mt-4">
+          <FaqList faqs={faqsFor("customer")} guidesOrigin={guidesOrigin} />
+        </div>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          {guidesForAudience("customer").map((g) => (
+            <Link
+              key={g.slug}
+              href={`${guidesOrigin}/help/guides/${g.slug}`}
+              className="group flex items-center gap-3 rounded-xl border p-3 text-sm transition-colors hover:bg-muted/40"
+            >
+              <BookOpen className="size-4 shrink-0 text-muted-foreground" />
+              <span className="flex-1 font-medium">{g.title}</span>
+              <ArrowRight className="size-3.5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
           ))}
         </div>
       </section>
+
+      {!tenantName && (
+        <section className="mt-12" id="owners">
+          <h2 className="text-lg font-semibold">Questions from shop owners</h2>
+          <div className="mt-4">
+            <FaqList faqs={faqsFor("owner")} />
+          </div>
+          <Link href="/help/guides" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium hover:underline">
+            Step-by-step guides for running your shop
+            <ArrowRight className="size-3.5" />
+          </Link>
+        </section>
+      )}
 
       {whatsappHref && (
         <section className="mt-10 flex items-center justify-between gap-4 rounded-xl border bg-muted/30 p-5">

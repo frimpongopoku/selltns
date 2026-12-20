@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .sh { height: 118px; background: var(--theme); color: #fff; padding: 66px 20px 0; display: flex; align-items: center; gap: 10px; font: 700 19px/1 "Manrope"; }
+    .sh img { width: 30px; height: 30px; border-radius: 8px; }
+    .pb { padding: 20px; }
+    .pb h3 { font: 700 26px/1.1 "Manrope"; letter-spacing: -0.02em; }
+    .ci { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font: 400 16px/1.25 "Inter"; }
+    .ci > div:first-child { width: 54px; height: 54px; flex: none; }
+    .ci .n { flex: 1; }
+    .ci .n b { display: block; font-weight: 500; }
+    .ci .n span { color: var(--muted); font-size: 14px; }
+    .ct { display: flex; justify-content: space-between; padding: 14px 0 4px; font: 600 17px/1 "Inter"; }
+    .pb .fld { margin-top: 14px; }
+    .note { margin-top: 14px; border-radius: 14px; padding: 14px 16px; font: 500 15px/1.4 "Inter"; }
+    .note.amber { background: #fef3c7; color: #78350f; }
+    .note.green { background: #dcfce7; color: #14532d; }
+    .note.violet { background: #ede9fe; color: #3b0764; }
+    .p16 { font: 400 16px/1.45 "Inter"; color: #3f3f46; }
+    .big { position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 14px; background: var(--ink); color: #fff; font: 600 18px/56px "Inter"; text-align: center; }
+    .big.o { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .big.wa { background: #16a34a; }
+    .pm2 { border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 14px; }
+    .pm2-h { display: flex; align-items: center; gap: 10px; font: 600 16px/1.2 "Inter"; }
+    .mo { width: 40px; height: 40px; border-radius: 10px; background: #facc15; font: 800 11px/40px "Inter"; text-align: center; }
+    .bk { width: 40px; height: 40px; border-radius: 10px; background: var(--soft); font: 700 12px/40px "Inter"; text-align: center; }
+    .num { font: 600 24px/1 "Inter"; margin-top: 14px; letter-spacing: 0.01em; }
+    .who { font: 400 15px/1.3 "Inter"; color: var(--muted); margin-top: 6px; }
+    .cp { margin-top: 12px; display: inline-block; font: 500 15px/1 "Inter"; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
+    .hist { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .hist div { display: flex; align-items: center; gap: 10px; font: 400 15px/1.2 "Inter"; color: #3f3f46; padding: 6px 0; }
+    .hist i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 24px 24px 0 0; box-shadow: 0 -10px 40px rgba(24,24,27,.18); padding: 26px 20px 34px; z-index: 20; }
+    .sheet h4 { font: 700 22px/1.2 "Manrope"; }
+    .scrim { position: absolute; inset: 0; background: rgba(24,24,27,.35); z-index: 19; opacity: 0; }
+    .mail { padding: 80px 22px 0; }
+    .mail .from { display: flex; align-items: center; gap: 12px; font: 600 17px/1.2 "Inter"; }
+    .mail .from img { width: 40px; height: 40px; border-radius: 10px; }
+    .mail .from span { display: block; font: 400 14px/1.2 "Inter"; color: var(--muted); }
+    .mail h3 { font: 700 26px/1.15 "Manrope"; margin-top: 28px; }
+    .mail .btn { display: block; text-align: center; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .warn2 { margin-top: 14px; border: 1px solid #fde68a; background: #fffbeb; border-radius: 14px; padding: 12px 14px; font: 400 14px/1.4 "Inter"; color: #78350f; }
+  </style>
+  <div id="root" data-composition-id="tp-wait" data-width="1920" data-height="1080">
+    <div id="tp-wait-lt" class="lt clip" data-start="0" data-duration="8">
+      <p class="step" id="tp-wait-step">Step <b>2</b> of 4</p>
+      <h2 class="title" id="tp-wait-title">Wait for the shop to confirm</h2>
+      <p class="help" id="tp-wait-help">While it says <b>Not confirmed yet</b>, don't pay anything.</p>
+    </div>
+    <div id="tp-wait-win" class="phone clip" data-start="0" data-duration="8">
+      <div class="scr">
+        <div class="notch"></div>
+        <div class="cam" id="tp-wait-cam" style="width: 392px; height: 872px">
+          <div id="tp-wait-content">
+            <div class="sh"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+            <div class="pb">
+              <div class="row"><h3>Order #1042</h3><span style="position:relative;display:inline-block;"><span class="pill amber" id="tp-wait-s1">Not confirmed yet</span><span style="position:absolute;left:0;top:0;opacity:0;white-space:nowrap" id="tp-wait-s2"><span class="pill blue">Confirmed</span></span></span></div>
+              <div style="position:relative">
+                <div class="note amber" id="tp-wait-n1">Order request sent, but it's not confirmed yet. Please don't pay before then.</div>
+                <div class="note green" id="tp-wait-n2" style="position:absolute;left:0;right:0;top:0;opacity:0">Your order is confirmed. Pay using one of the options below.</div>
+              </div>
+              <div class="ci"><div><div class="ph-img" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Linen shirt</b><span>Size M · × 2</span></div><div>GHS 360.00</div></div>
+              <div class="ci"><div><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Wrap dress</b><span>Size L · × 1</span></div><div>GHS 260.00</div></div>
+              <div class="ct"><span>Total</span><span>GHS 620.00</span></div>
+              <div class="hist"><div><i></i>Request sent · 10:42</div><div id="tp-wait-h2" style="opacity:0"><i></i>Confirmed · 11:05</div></div>
+            </div>
+          </div>
+          
+          <div class="cursor touch" id="tp-wait-cur"></div>
+        </div>
+        <div class="toast" id="tp-wait-toast"><span class="ok">✓</span><span id="tp-wait-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="tp-wait"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#tp-wait-cam"), cur = $("#tp-wait-cur");
+      UI.words(root, "#tp-wait-title, #tp-wait-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 520, y: 420 }, 0);
+      UI.swapIn(tl, $("#tp-wait-content"), 0);
+      tl.fromTo("#tp-wait-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#tp-wait-title", 0.15);
+      UI.wordsIn(tl, root, "#tp-wait-help", 0.75);
+      const toastAt = (text, t) => { $("#tp-wait-toast-t").textContent = text; UI.toast(tl, $("#tp-wait-toast"), t); };
+
+      tl.set(cur, { opacity: 0 }, 0);
+      tl.to("#tp-wait-s1", { opacity: 0, duration: 0.15 }, 3.6).to("#tp-wait-s2", { opacity: 1, duration: 0.15 }, 3.65);
+      UI.pop(tl, $("#tp-wait-s2"), 3.65);
+      tl.to("#tp-wait-n1", { opacity: 0, duration: 0.2 }, 3.7).to("#tp-wait-n2", { opacity: 1, duration: 0.25 }, 3.75);
+      UI.pop(tl, $("#tp-wait-h2"), 3.9);
+      tl.to("#tp-wait-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 7.7);
+      window.__timelines["tp-wait"] = tl;
+    })();
+  </script>
+</template>

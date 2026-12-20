@@ -38,7 +38,7 @@ export function ProductForm({
   const [affiliatePrice, setAffiliatePrice] = useState(priceInput(product?.affiliatePrice));
   const [sku, setSku] = useState(product?.sku ?? "");
   const [stock, setStock] = useState(String(product?.stock ?? ""));
-  const [alwaysInStock, setAlwaysInStock] = useState(!(product?.trackStock ?? true));
+  const [alwaysInStock, setAlwaysInStock] = useState(!(product?.trackStock ?? false));
   const [isActive, setIsActive] = useState(product?.isActive ?? true);
   const [images, setImages] = useState<string[]>(product?.images ?? []);
   const [videoUrls, setVideoUrls] = useState<string[]>(product?.videoUrls ?? []);

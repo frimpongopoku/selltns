@@ -5,6 +5,7 @@ import { getMe } from "@/lib/get-me";
 import { requireRole } from "@/lib/require-role";
 import { PhotoDropManager } from "@/components/admin/photo-drop-manager";
 import { PhotoDropHelp } from "@/components/photo-drop/photo-drop-help";
+import { GuideLink } from "@/components/guides/guide-link";
 
 export const metadata = { title: "Photo drop" };
 
@@ -24,7 +25,10 @@ export default async function AdminPhotoDropPage() {
       </Link>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold">Photo drop</h1>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <h1 className="text-2xl font-semibold">Photo drop</h1>
+            <GuideLink slug="photo-drop" />
+          </div>
           <p className="text-sm text-muted-foreground">
             Photos your team drops land here first. They only join your gallery or become products when you send them.
           </p>

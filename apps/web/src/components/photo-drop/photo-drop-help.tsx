@@ -114,7 +114,8 @@ function TeamHelp({ shopName }: { shopName: string }) {
             </>,
             <>
               Several photos of the same product? Tap <b className="text-foreground">Select</b>, tap them, then{" "}
-              <b className="text-foreground">Group</b>.
+              <b className="text-foreground">Group</b>. Photos in one item that aren&apos;t the same product? Open the item and tap{" "}
+              <b className="text-foreground">Split into items</b> under the photos.
             </>,
             "Tap an item to add its price. Tap Add sizes or Add colors only if it comes in them. A name is optional. You can also add or remove photos there.",
             <>

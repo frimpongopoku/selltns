@@ -1,0 +1,4 @@
+#!/bin/sh
+# Asks for the help docs to be updated when the code they describe changes.
+# See scripts/check-docs.mjs.
+exec node scripts/check-docs.mjs

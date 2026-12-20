@@ -1,0 +1,97 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .fld { margin-top: 16px; }
+    .modal { left: 250px; top: 50px; width: 600px; padding: 26px; }
+    .modal .sub { margin-top: 6px; }
+    .modal .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    .seg { display: flex; gap: 10px; }
+    .seg span { flex: 1; text-align: center; font: 500 16px/1 "Inter"; padding: 14px 0; border: 1px solid var(--line); border-radius: 10px; position: relative; }
+    .seg span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .lr { display: flex; align-items: center; gap: 14px; padding: 18px 20px; font: 400 16px/1.3 "Inter"; }
+    .lr .ic { width: 44px; height: 44px; border-radius: 10px; flex: none; font: 800 12px/44px "Inter"; text-align: center; }
+    .lr .ic.mo { background: #facc15; }
+    .lr .ic.bk { background: var(--soft); }
+    .lr .t { flex: 1; }
+    .lr .t b { display: block; font-weight: 600; font-size: 17px; }
+    .lr .t span { color: var(--muted); font-size: 15px; }
+    .lr .btn { font-size: 15px; padding: 10px 14px; }
+    .star { color: #d97706; font-size: 18px; margin-left: 6px; }
+    .av { width: 44px; height: 44px; border-radius: 50%; background: var(--soft); font: 600 16px/44px "Inter"; text-align: center; flex: none; }
+    .x2 { font: 500 15px/1 "Inter"; color: #b91c1c; }
+    .frm { margin-top: 20px; padding: 22px 24px; }
+    .frm .fld:first-child { margin-top: 0; }
+    .pr { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font: 400 16px/1.2 "Inter"; }
+    .pr:first-of-type { border-top: 0; }
+    .pr > div:first-child { width: 52px; height: 52px; flex: none; }
+    .pr .n { flex: 1; }
+    .pr .n b { display: block; font-weight: 500; }
+    .pr .n span { color: var(--muted); font-size: 14px; }
+    .qty { display: flex; align-items: center; gap: 12px; font: 500 16px/1 "Inter"; }
+    .qty i { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; font: 400 18px/30px "Inter"; text-align: center; font-style: normal; }
+    .two { display: flex; gap: 14px; }
+    .two .fld { flex: 1; }
+    .seg span { font-size: 15px; }
+    .rs { position: absolute; right: 40px; bottom: 30px; }
+    .orw { display: grid; grid-template-columns: 1.6fr 0.8fr 1fr 1fr 0.8fr; align-items: center; padding: 16px 20px; border-top: 1px solid var(--line); font: 400 16px/1.2 "Inter"; color: #3f3f46; }
+    .orw b { font-weight: 500; color: var(--ink); }
+    .orw.h { border-top: 0; font: 500 14px/1 "Inter"; color: var(--muted); background: #fafafa; }
+  </style>
+  <div id="root" data-composition-id="ro-open" data-width="1920" data-height="1080">
+    <div id="ro-open-lt" class="lt clip" data-start="0" data-duration="6.5">
+      <p class="step" id="ro-open-step">Step <b>1</b> of 3</p>
+      <h2 class="title" id="ro-open-title">Open Record an order</h2>
+      <p class="help" id="ro-open-help">For anything sold outside your storefront.</p>
+    </div>
+    <div id="ro-open-win" class="win clip" data-start="0" data-duration="6.5">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="ro-open-url">selltns.com/admin/orders</div></div>
+      <div class="vp">
+        <div class="cam" id="ro-open-cam">
+          <div id="ro-open-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav on">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="ro-open-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div><div class="main"><div class="hd"><div><div class="h1">Orders</div><div class="sub">Requests from customers, newest first.</div></div><div class="acts"><div class="btn o" id="ro-open-rec">Record an order</div></div></div><div class="card" style="margin-top:24px;overflow:hidden">
+              <div class="orw h"><div>Customer</div><div>Items</div><div>Total</div><div>Status</div><div>When</div></div>
+              
+              <div class="orw"><b>Kofi Boateng</b><div>3 items</div><div>GHS 620.00</div><div><span class="pill blue">Confirmed</span></div><div>Today</div></div>
+              <div class="orw"><b>Efua Mensah</b><div>1 item</div><div>GHS 180.00</div><div><span class="pill green">Completed</span></div><div>Yesterday</div></div>
+            </div></div>
+          </div>
+          
+          <div class="cursor" id="ro-open-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="ro-open-toast"><span class="ok">✓</span><span id="ro-open-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="ro-open"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#ro-open-cam"), cur = $("#ro-open-cur");
+      UI.words(root, "#ro-open-title, #ro-open-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 500, y: 500 }, 0);
+      tl.fromTo("#ro-open-win", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0);
+      tl.fromTo("#ro-open-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#ro-open-title", 0.3);
+      UI.wordsIn(tl, root, "#ro-open-help", 0.9);
+      const toastAt = (text, t) => { $("#ro-open-toast-t").textContent = text; UI.toast(tl, $("#ro-open-toast"), t); };
+
+      UI.moveTo(tl, cur, $("#ro-open-rec"), cam, 1.2, 0.6);
+      UI.press(tl, cur, 2.1);
+      tl.to("#ro-open-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 6.2);
+      window.__timelines["ro-open"] = tl;
+    })();
+  </script>
+</template>

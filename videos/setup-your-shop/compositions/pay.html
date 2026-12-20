@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .fld { margin-top: 18px; }
+    .save { position: absolute; right: 40px; bottom: 32px; }
+    .hd { display: flex; justify-content: space-between; align-items: flex-start; }
+    .empty { margin-top: 24px; height: 180px; display: flex; align-items: center; justify-content: center; font: 400 17px/1 "Inter"; color: var(--muted); border-style: dashed; }
+    .pf { position: absolute; left: 40px; right: 40px; top: 124px; padding: 24px; height: 470px; opacity: 0; }
+    .chips { display: flex; gap: 10px; }
+    .chip { font: 500 16px/1 "Inter"; padding: 12px 16px; border: 1px solid var(--line); border-radius: 9px; }
+    .chip.on { border-color: var(--ink); background: var(--soft); }
+    .two { display: flex; gap: 16px; }
+    .two > div { flex: 1; }
+    .pm { position: absolute; left: 40px; right: 40px; top: 124px; padding: 22px 24px; display: flex; align-items: center; gap: 16px; opacity: 0; }
+    .mo { width: 48px; height: 48px; border-radius: 12px; background: #facc15; font: 800 13px/48px "Inter"; text-align: center; color: #18181b; }
+    .pm-t { font: 600 18px/1.2 "Inter"; }
+    .pm-d { font: 400 16px/1.3 "Inter"; color: var(--muted); margin-top: 3px; }
+    .badge { margin-left: auto; font: 500 15px/1 "Inter"; color: #047857; background: #d1fae5; padding: 7px 11px; border-radius: 99px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="pay" data-width="1920" data-height="1080">
+    <div id="pay-lt" class="lt clip" data-start="0" data-duration="8">
+      <p class="step" id="pay-step">Step <b>3</b> of 5</p>
+      <h2 class="title" id="pay-title">Add a way to get paid</h2>
+      <p class="help" id="pay-help">Payment methods → <b>Add method</b></p>
+    </div>
+    <div id="pay-win" class="win clip" data-start="0" data-duration="8">
+      <div class="bar"><i></i><i></i><i></i><div class="url" id="pay-url">selltns.com/admin</div></div>
+      <div class="vp">
+        <div class="cam" id="pay-cam">
+          <div id="pay-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav on">Payment methods</div>
+          <div class="nav" id="pay-nav-settings">Settings</div>
+          <div class="visit" id="pay-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main">
+            <div class="hd"><div><div class="h1">Payment methods</div><div class="sub">Where customers send money once you confirm.</div></div><div class="btn" id="pay-add">Add method</div></div>
+            <div class="card empty" id="pay-empty">No payment methods yet</div>
+            <div class="card pf" id="pay-form">
+              <div class="lbl">Type</div>
+              <div class="chips"><div class="chip on">Mobile Money</div><div class="chip">Bank transfer</div></div>
+              <div class="two fld"><div><div class="lbl">Network</div><div class="inp">MTN</div></div><div><div class="lbl">Number</div><div class="inp"><span class="typed" id="pay-num">024 555 0182</span></div></div></div>
+              <div class="fld"><div class="lbl">Account name</div><div class="inp"><span class="typed" id="pay-name">Ama Mensah</span></div></div>
+              <div class="btn save" id="pay-save">Save method</div>
+            </div>
+            <div class="card pm" id="pay-card"><div class="mo">MoMo</div><div><div class="pm-t">MTN Mobile Money</div><div class="pm-d">024 555 0182 · Ama Mensah</div></div><div class="badge" id="pay-badge">Preferred</div></div>
+          </div>
+          </div>
+          
+          <div class="cursor" id="pay-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="pay-toast"><span class="ok">✓</span><span id="pay-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="pay"]');
+      const $ = (s) => root.querySelector(s);
+      const cam = $("#pay-cam"), cur = $("#pay-cur");
+      UI.words(root, "#pay-title, #pay-help");
+      const tl = gsap.timeline({ paused: true });
+
+      UI.swapIn(tl, $("#pay-content"), 0);
+      tl.set(cur, { x: 560, y: 520 }, 0);
+      tl.fromTo($("#pay-step") || {}, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#pay-title", 0.15);
+      UI.wordsIn(tl, root, "#pay-help", 0.75);
+      tl.to("#pay-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 7.7);
+      UI.moveTo(tl, cur, $("#pay-add"), cam, 0.8);
+      UI.press(tl, cur, 1.5);
+      tl.to("#pay-empty", { opacity: 0, duration: 0.15 }, 1.6);
+      UI.pop(tl, $("#pay-form"), 1.65);
+      UI.type(tl, $("#pay-num"), 2.1);
+      UI.type(tl, $("#pay-name"), 3.0);
+      UI.moveTo(tl, cur, $("#pay-save"), cam, 3.4);
+      UI.press(tl, cur, 4.3);
+      tl.to("#pay-form", { opacity: 0, scale: 0.98, duration: 0.18, ease: "power3.in" }, 4.4);
+      UI.pop(tl, $("#pay-card"), 4.55);
+      UI.pop(tl, $("#pay-badge"), 4.95);
+      $("#pay-toast-t").textContent = "Payment method added";
+      UI.toast(tl, $("#pay-toast"), 4.7);
+      window.__timelines["pay"] = tl;
+    })();
+  </script>
+</template>

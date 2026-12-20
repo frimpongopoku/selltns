@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .lc { margin-top: 22px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; }
+    .lc-l { flex: 1; min-width: 0; }
+    .lc-t { font: 600 17px/1.2 "Inter"; }
+    .lc-u { font: 400 16px/1.2 "Inter"; color: var(--muted); margin-top: 5px; }
+    .lc-on { display: flex; align-items: center; gap: 10px; font: 500 15px/1 "Inter"; position: relative; width: 150px; }
+    .lc-on span + span { position: absolute; left: 56px; opacity: 0; }
+    .flt { margin-top: 22px; display: flex; gap: 8px; }
+    .flt span { font: 500 15px/1 "Inter"; padding: 9px 13px; border-radius: 99px; border: 1px solid var(--line); }
+    .flt span:first-child { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .dg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .di { padding: 10px; position: relative; }
+    .di .pi { height: 128px; }
+    .di-n { font: 500 16px/1.2 "Inter"; margin: 10px 4px 0; }
+    .di-d { font: 400 14px/1.2 "Inter"; color: var(--muted); margin: 4px 4px 2px; }
+    .di .chk { position: absolute; right: 18px; top: 18px; }
+    .di .ring { position: absolute; right: 18px; top: 18px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: rgba(24, 24, 27, 0.15); }
+    .badge2 { position: absolute; left: 18px; top: 18px; font: 500 13px/1 "Inter"; background: #fff; padding: 6px 9px; border-radius: 99px; }
+    .badge2.red { background: #fee2e2; color: #991b1b; }
+    .selbar { position: absolute; left: 50%; bottom: 26px; width: 640px; margin-left: -320px; padding: 12px 12px 12px 22px; display: flex; align-items: center; gap: 10px; box-shadow: 0 14px 34px rgba(24, 24, 27, 0.16); }
+    .selbar b { flex: 1; font: 600 17px/1 "Inter"; }
+  </style>
+  <div id="root" data-composition-id="pd-off" data-width="1920" data-height="1080">
+    <div id="pd-off-lt" class="lt clip" data-start="0" data-duration="6.5">
+      <p class="step" id="pd-off-step">Step <b>5</b> of 5</p>
+      <h2 class="title" id="pd-off-title">Switch the link off when you're done</h2>
+      <p class="help" id="pd-off-help">Turn it back on any time.</p>
+    </div>
+    <div id="pd-off-win" class="win clip" data-start="0" data-duration="6.5">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="pd-off-url">selltns.com/admin</div></div>
+      <div class="vp">
+        <div class="cam" id="pd-off-cam">
+          <div id="pd-off-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav on">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="pd-off-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main">
+            <div class="hd"><div><div class="h1">Photo drop</div><div class="sub">Photos and details from your team land here first.</div></div></div>
+            <div class="card lc" id="pd-off-lc">
+              <div class="lc-l"><div class="lc-t">Team link</div><div class="lc-u" id="pd-off-u">selltns.com/drop/amas-closet-7k2q</div></div>
+              <div class="btn o" id="pd-off-copy">Copy link</div>
+              <div class="lc-on"><div class="tgl on" id="pd-off-tg"><i></i></div><span id="pd-off-on">Link is on</span><span id="pd-off-off">Link is off</span></div>
+            </div>
+            <div class="flt"><span>New · 3</span><span>All</span></div>
+            <div class="dg" data-layout-allow-overlap><div class="card di" id="pd-off-i2"><div class="pi"><div class="ph-img" style="background:linear-gradient(160deg,#efe6d2,#d7c49c)"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="di-n">Straw hat</div><div class="di-d">GHS 90</div><div class="ring"></div><div class="chk" id="pd-off-c2">✓</div></div><div class="card di" id="pd-off-i4"><div class="pi"><div class="ph-img" style="background:linear-gradient(160deg,#dfe3ee,#a7b2cf)"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="di-n">Silk scarf</div><div class="di-d">GHS 75</div><div class="ring"></div><div class="chk" id="pd-off-c4">✓</div></div><div class="card di" id="pd-off-i5"><div class="pi"><div class="ph-img" style="background:linear-gradient(160deg,#e4e4e7,#b9b9c0)"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="di-n">Denim jacket</div><div class="di-d">GHS 340 · L</div><span class="badge2 red">Unavailable</span><div class="ring"></div><div class="chk" id="pd-off-c5">✓</div></div></div>
+          </div>
+          </div>
+          
+          <div class="cursor" id="pd-off-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="pd-off-toast"><span class="ok">✓</span><span id="pd-off-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="pd-off"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#pd-off-cam"), cur = $("#pd-off-cur");
+      UI.words(root, "#pd-off-title, #pd-off-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 640, y: 600 }, 0);
+      UI.swapIn(tl, $("#pd-off-content"), 0);
+      tl.fromTo("#pd-off-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#pd-off-title", 0.15);
+      UI.wordsIn(tl, root, "#pd-off-help", 0.75);
+      const toastAt = (text, t) => { $("#pd-off-toast-t").textContent = text; UI.toast(tl, $("#pd-off-toast"), t); };
+
+      const lc = UI.pos($("#pd-off-lc"), cam), s = 1.25;
+      tl.fromTo(cam, { scale: 1, x: 0, y: 0, transformOrigin: "0px 0px" }, { scale: s, x: 540 - lc.x * s, y: 300 - lc.y * s, duration: 0.8, ease: "power2.inOut" }, 0.3);
+      UI.moveTo(tl, cur, $("#pd-off-tg"), cam, 1.0, 0.6);
+      UI.press(tl, cur, 1.8);
+      tl.to("#pd-off-tg", { backgroundColor: "#d4d4d8", duration: 0.2 }, 1.85).to("#pd-off-tg i", { x: -18, duration: 0.2, ease: "power2.out" }, 1.85);
+      tl.to("#pd-off-on", { opacity: 0, duration: 0.12 }, 1.9).to("#pd-off-off", { opacity: 1, duration: 0.12 }, 1.95);
+      tl.to("#pd-off-u", { opacity: 0.4, duration: 0.2 }, 1.9);
+      toastAt("Team link is off. It won't open until you turn it back on.", 2.0);
+      tl.to("#pd-off-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 6.2);
+      window.__timelines["pd-off"] = tl;
+    })();
+  </script>
+</template>

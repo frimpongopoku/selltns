@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .fld { margin-top: 16px; }
+    .modal { left: 250px; top: 50px; width: 600px; padding: 26px; }
+    .modal .sub { margin-top: 6px; }
+    .modal .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    .seg { display: flex; gap: 10px; }
+    .seg span { flex: 1; text-align: center; font: 500 16px/1 "Inter"; padding: 14px 0; border: 1px solid var(--line); border-radius: 10px; position: relative; }
+    .seg span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .lr { display: flex; align-items: center; gap: 14px; padding: 18px 20px; font: 400 16px/1.3 "Inter"; }
+    .lr .ic { width: 44px; height: 44px; border-radius: 10px; flex: none; font: 800 12px/44px "Inter"; text-align: center; }
+    .lr .ic.mo { background: #facc15; }
+    .lr .ic.bk { background: var(--soft); }
+    .lr .t { flex: 1; }
+    .lr .t b { display: block; font-weight: 600; font-size: 17px; }
+    .lr .t span { color: var(--muted); font-size: 15px; }
+    .lr .btn { font-size: 15px; padding: 10px 14px; }
+    .star { color: #d97706; font-size: 18px; margin-left: 6px; }
+    .av { width: 44px; height: 44px; border-radius: 50%; background: var(--soft); font: 600 16px/44px "Inter"; text-align: center; flex: none; }
+    .x2 { font: 500 15px/1 "Inter"; color: #b91c1c; }
+    .modal { top: 90px; }
+    .roles { display: flex; flex-direction: column; gap: 8px; }
+    .roles div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: 400 15px/1.3 "Inter"; color: #3f3f46; position: relative; }
+    .roles div b { color: var(--ink); font-weight: 600; }
+    .roles .on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .rc { padding: 18px 20px; font: 400 16px/1.4 "Inter"; color: #3f3f46; }
+    .rc b { display: block; font: 600 17px/1.3 "Inter"; color: var(--ink); }
+  </style>
+  <div id="root" data-composition-id="tm-roles" data-width="1920" data-height="1080">
+    <div id="tm-roles-lt" class="lt clip" data-start="0" data-duration="9">
+      <p class="step" id="tm-roles-step">Step <b>2</b> of 3</p>
+      <h2 class="title" id="tm-roles-title">Pick the right role</h2>
+      <p class="help" id="tm-roles-help">Only Owners can manage the team, billing and your domain.</p>
+    </div>
+    <div id="tm-roles-win" class="win clip" data-start="0" data-duration="9">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="tm-roles-url">selltns.com/admin/settings/team</div></div>
+      <div class="vp">
+        <div class="cam" id="tm-roles-cam">
+          <div id="tm-roles-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav on">Settings</div>
+          <div class="visit" id="tm-roles-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main"><div class="hd"><div><div class="h1">Team &amp; roles</div><div class="sub">Invite by email. They accept by signing in with Google.</div></div><div class="acts"><div class="btn" id="tm-roles-inv">Invite</div></div></div>
+            <div class="list">
+              <div class="card rc" id="tm-roles-o"><b>Owner</b>Everything, including team, billing and domain.</div>
+              <div class="card rc" id="tm-roles-m"><b>Manager</b>Products, orders, collections and payments.</div>
+              <div class="card rc" id="tm-roles-s"><b>Staff</b>Orders and product edits.</div>
+            </div>
+          </div>
+          </div>
+          
+          <div class="cursor" id="tm-roles-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="tm-roles-toast"><span class="ok">✓</span><span id="tm-roles-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="tm-roles"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#tm-roles-cam"), cur = $("#tm-roles-cur");
+      UI.words(root, "#tm-roles-title, #tm-roles-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 520, y: 420 }, 0);
+      UI.swapIn(tl, $("#tm-roles-content"), 0);
+      tl.fromTo("#tm-roles-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#tm-roles-title", 0.15);
+      UI.wordsIn(tl, root, "#tm-roles-help", 0.75);
+      const toastAt = (text, t) => { $("#tm-roles-toast-t").textContent = text; UI.toast(tl, $("#tm-roles-toast"), t); };
+
+      tl.set(cur, { opacity: 0 }, 0);
+      UI.pop(tl, $("#tm-roles-o"), 0.9);
+      UI.pop(tl, $("#tm-roles-m"), 1.5);
+      UI.pop(tl, $("#tm-roles-s"), 2.1);
+      tl.to("#tm-roles-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 8.7);
+      window.__timelines["tm-roles"] = tl;
+    })();
+  </script>
+</template>

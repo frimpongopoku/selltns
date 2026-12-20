@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .fld { margin-top: 16px; }
+    .modal { left: 250px; top: 50px; width: 600px; padding: 26px; }
+    .modal .sub { margin-top: 6px; }
+    .modal .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    .seg { display: flex; gap: 10px; }
+    .seg span { flex: 1; text-align: center; font: 500 16px/1 "Inter"; padding: 14px 0; border: 1px solid var(--line); border-radius: 10px; position: relative; }
+    .seg span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .lr { display: flex; align-items: center; gap: 14px; padding: 18px 20px; font: 400 16px/1.3 "Inter"; }
+    .lr .ic { width: 44px; height: 44px; border-radius: 10px; flex: none; font: 800 12px/44px "Inter"; text-align: center; }
+    .lr .ic.mo { background: #facc15; }
+    .lr .ic.bk { background: var(--soft); }
+    .lr .t { flex: 1; }
+    .lr .t b { display: block; font-weight: 600; font-size: 17px; }
+    .lr .t span { color: var(--muted); font-size: 15px; }
+    .lr .btn { font-size: 15px; padding: 10px 14px; }
+    .star { color: #d97706; font-size: 18px; margin-left: 6px; }
+    .av { width: 44px; height: 44px; border-radius: 50%; background: var(--soft); font: 600 16px/44px "Inter"; text-align: center; flex: none; }
+    .x2 { font: 500 15px/1 "Inter"; color: #b91c1c; }
+  </style>
+  <div id="root" data-composition-id="pa-outro" data-width="1920" data-height="1080">
+    <div id="pa-outro-lt" class="lt clip" data-start="0" data-duration="4.5">
+      
+      <h2 class="title" id="pa-outro-title">Customers pay you directly.</h2>
+      <p class="help" id="pa-outro-help">Selltns never holds the money. Every guide lives at <b>selltns.com/help/guides</b></p>
+    </div>
+    <div id="pa-outro-win" class="win clip" data-start="0" data-duration="4.5">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="pa-outro-url">selltns.com/admin/payments</div></div>
+      <div class="vp">
+        <div class="cam" id="pa-outro-cam">
+          <div id="pa-outro-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav on">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="pa-outro-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main"><div class="hd"><div><div class="h1">Payment methods</div><div class="sub">Add MoMo or Bank options. Mark one preferred to highlight it.</div></div><div class="acts"><div class="btn" id="pa-outro-add">Add method</div></div></div><div class="list"><div class="card lr" id="pa-outro-momo"><div class="ic mo">MoMo</div><div class="t"><b>MTN MoMo<span class="star" id="pa-outro-star" style="">★</span></b><span>024 555 0182 · Ama Mensah</span></div><div class="tgl on"><i></i></div></div><div class="card lr"><div class="ic bk">GCB</div><div class="t"><b>GCB Bank</b><span>1234 5678 90 · Ama Mensah</span></div><div class="btn o">Set preferred</div><div class="tgl on"><i></i></div></div></div></div>
+          </div>
+          
+          <div class="cursor" id="pa-outro-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="pa-outro-toast"><span class="ok">✓</span><span id="pa-outro-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="pa-outro"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#pa-outro-cam"), cur = $("#pa-outro-cur");
+      UI.words(root, "#pa-outro-title, #pa-outro-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 520, y: 420 }, 0);
+      tl.fromTo("#pa-outro-win", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0);
+      
+      UI.wordsIn(tl, root, "#pa-outro-title", 0.3);
+      UI.wordsIn(tl, root, "#pa-outro-help", 0.9);
+      const toastAt = (text, t) => { $("#pa-outro-toast-t").textContent = text; UI.toast(tl, $("#pa-outro-toast"), t); };
+tl.set(cur, { opacity: 0 }, 0);
+      tl.to("#pa-outro-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 4.2);
+      window.__timelines["pa-outro"] = tl;
+    })();
+  </script>
+</template>

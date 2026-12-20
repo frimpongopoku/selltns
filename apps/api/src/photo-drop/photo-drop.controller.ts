@@ -86,6 +86,15 @@ export class PhotoDropController {
     return this.photoDrop.group(tenantId, ids);
   }
 
+  @Post('public/:token/items/separate')
+  async publicSeparate(
+    @Param('token') token: string,
+    @Body('ids') ids: unknown,
+  ) {
+    const tenantId = await this.photoDrop.resolveToken(token);
+    return this.photoDrop.separate(tenantId, ids);
+  }
+
   @Post('public/:token/items/unavailable')
   async publicUnavailable(
     @Param('token') token: string,
@@ -137,6 +146,13 @@ export class PhotoDropController {
     @Body() body: DropItemInput,
   ) {
     return this.photoDrop.updateItem(user.tenantId, id, body);
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('OWNER', 'MANAGER')
+  @Post('items/separate')
+  separate(@CurrentUser() user: SessionPayload, @Body('ids') ids: unknown) {
+    return this.photoDrop.separate(user.tenantId, ids);
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)

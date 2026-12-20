@@ -43,7 +43,13 @@ export function AdminNavLinks({ role, onNavigate }: { role: Role; onNavigate?: (
       {navItems.map((item) => {
         const active = isActive(item.href, "exact" in item && item.exact);
         return (
-          <Link key={item.href} href={item.href} onClick={onNavigate} className={linkClass(active)}>
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={onNavigate}
+            data-tour={`nav:${item.href}`}
+            className={linkClass(active)}
+          >
             <item.icon className="h-4 w-4" />
             {item.label}
           </Link>
@@ -56,6 +62,7 @@ export function AdminNavLinks({ role, onNavigate }: { role: Role; onNavigate?: (
             type="button"
             onClick={() => setSettingsToggledOpen((v) => !v)}
             aria-expanded={isSettingsOpen}
+            data-tour="nav:settings"
             className={cn(linkClass(settingsActive), "w-full justify-between")}
           >
             <span className="flex items-center gap-3">

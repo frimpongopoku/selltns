@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #pd-intro-col { position: absolute; left: 160px; top: 0; bottom: 0; width: 1500px; display: flex; flex-direction: column; justify-content: center; }
+    #pd-intro-logo { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 44px; }
+    #pd-intro-title { font: 700 136px/1 "Manrope"; letter-spacing: -0.035em; }
+    #pd-intro-help { font: 400 44px/1.3 "Inter"; color: var(--muted); margin-top: 32px; }
+  </style>
+  <div id="root" data-composition-id="pd-intro" data-width="1920" data-height="1080">
+    <div id="pd-intro-col" class="clip" data-start="0" data-duration="4">
+      <img id="pd-intro-logo" src="assets/logo-mark.png" alt="" />
+      <h1 id="pd-intro-title">Photo Drop</h1>
+      <p id="pd-intro-help">Your team sends photos. You decide what goes live.</p>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="pd-intro"]');
+      UI.words(root, "#pd-intro-help");
+      const tl = gsap.timeline({ paused: true });
+      // Logo and title are on screen from frame 0 (the thumbnail); the promise arrives after.
+      UI.wordsIn(tl, root, "#pd-intro-help", 0.6, 0.08);
+      tl.to("#pd-intro-col", { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 3.65);
+      window.__timelines["pd-intro"] = tl;
+    })();
+  </script>
+</template>

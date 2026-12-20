@@ -417,6 +417,11 @@ export const groupDropItems = (token: string, ids: string[]) =>
     method: "POST",
     body: JSON.stringify({ ids }),
   });
+export const separateDropItems = (token: string, ids: string[]) =>
+  request<{ items: DropItem[]; created: number }>(
+    `/photo-drop/public/${encodeURIComponent(token)}/items/separate`,
+    { method: "POST", body: JSON.stringify({ ids }) },
+  );
 export const removeDropItems = (token: string, ids: string[]) =>
   request<{ removed: number }>(`/photo-drop/public/${encodeURIComponent(token)}/items/delete`, {
     method: "POST",
@@ -444,6 +449,11 @@ export const setPhotoDropEnabled = (enabled: boolean) =>
   });
 export const regeneratePhotoDropLink = () =>
   adminRequest<PhotoDropLink>("/photo-drop/link/regenerate", { method: "POST" });
+export const adminSeparateDropItems = (ids: string[]) =>
+  adminRequest<{ items: DropItem[]; created: number }>("/photo-drop/items/separate", {
+    method: "POST",
+    body: JSON.stringify({ ids }),
+  });
 export const adminRemoveDropItems = (ids: string[]) =>
   adminRequest<{ removed: number }>("/photo-drop/items/delete", {
     method: "POST",

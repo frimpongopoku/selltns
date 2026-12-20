@@ -1,0 +1,97 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .ol { margin-top: 24px; overflow: hidden; }
+    .orw { display: grid; grid-template-columns: 1.6fr 0.8fr 1fr 1fr 0.8fr; align-items: center; padding: 16px 20px; border-top: 1px solid var(--line); font: 400 16px/1.2 "Inter"; color: #3f3f46; }
+    .orw b { font-weight: 500; color: var(--ink); }
+    .orw.h { border-top: 0; font: 500 14px/1 "Inter"; color: var(--muted); background: #fafafa; }
+    .orw .t { color: var(--muted); font-size: 15px; }
+    .det { position: absolute; left: 40px; right: 40px; top: 32px; }
+    .det .hd .h1 span { margin-left: 12px; vertical-align: 4px; position: relative; }
+    .cols { display: flex; gap: 18px; margin-top: 22px; }
+    .its { flex: 1; padding: 6px 20px; }
+    .it { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); font: 400 16px/1.2 "Inter"; }
+    .it:first-child { border-top: 0; }
+    .it > div:first-child { width: 58px; height: 58px; flex: none; }
+    .it .n { flex: 1; }
+    .it .n b { display: block; font-weight: 500; }
+    .it .n span { color: var(--muted); font-size: 15px; }
+    .tot { display: flex; justify-content: space-between; padding: 16px 0; border-top: 1px solid var(--line); font: 600 17px/1 "Inter"; }
+    .cu { width: 260px; padding: 20px; font: 400 16px/1.5 "Inter"; color: #3f3f46; }
+    .cu b { display: block; font: 600 17px/1.3 "Inter"; color: var(--ink); margin-bottom: 4px; }
+    .cu .lbl { margin-bottom: 12px; }
+    .acts2 { display: flex; gap: 10px; margin-top: 18px; align-items: center; position: relative; }
+    .acts2 .x { font: 500 16px/1 "Inter"; color: #b91c1c; padding: 0 10px; }
+    .stk { margin-top: 14px; font: 400 15px/1.3 "Inter"; color: var(--muted); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="or-done" data-width="1920" data-height="1080">
+    <div id="or-done-lt" class="lt clip" data-start="0" data-duration="8">
+      <p class="step" id="or-done-step">Step <b>5</b> of 5</p>
+      <h2 class="title" id="or-done-title">Complete it, or cancel</h2>
+      <p class="help" id="or-done-help">Completed orders count toward your revenue.</p>
+    </div>
+    <div id="or-done-win" class="win clip" data-start="0" data-duration="8">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="or-done-url">selltns.com/admin</div></div>
+      <div class="vp">
+        <div class="cam" id="or-done-cam">
+          <div id="or-done-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav on">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="or-done-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main">
+            <div class="det" id="or-done-det">
+              <div class="hd"><div><div class="h1">Order #1042<span style="position:relative;display:inline-block;margin-left:12px;vertical-align:4px"><span class="pill blue" id="or-done-s1">Confirmed</span><span style="position:absolute;left:0;top:0;opacity:0;white-space:nowrap" id="or-done-s2"><span class="pill green">Completed</span></span></span></div><div class="sub">Today, 10:42 · Kofi sent this from your shop</div></div></div>
+              <div class="cols">
+                <div class="card its" id="or-done-its">
+                  <div class="it"><div><div class="ph-img" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Linen shirt</b><span>Size M</span></div><div>× 2</div><div style="width:110px;text-align:right">GHS 360.00</div></div>
+                  <div class="it"><div><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Wrap dress</b><span>Size L</span></div><div>× 1</div><div style="width:110px;text-align:right">GHS 260.00</div></div>
+                  <div class="tot"><span>Total</span><span>GHS 620.00</span></div>
+                </div>
+                <div class="card cu"><div class="lbl">Customer</div><b>Kofi Boateng</b>020 123 4567<br />East Legon, Accra</div>
+              </div>
+              <div class="acts2" id="or-done-acts"><div class="btn" id="or-done-go">Mark completed</div><div class="btn o">Modify order quantities</div><div class="x">Cancel order</div></div>
+              <div class="stk" id="or-done-stk">Any counted stock comes off now. Cancelling later puts it back.</div>
+            </div>
+          </div>
+          </div>
+          
+          <div class="cursor" id="or-done-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="or-done-toast"><span class="ok">✓</span><span id="or-done-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="or-done"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#or-done-cam"), cur = $("#or-done-cur");
+      UI.words(root, "#or-done-title, #or-done-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 700, y: 620 }, 0);
+      tl.fromTo("#or-done-win", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0);
+      tl.fromTo("#or-done-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#or-done-title", 0.3);
+      UI.wordsIn(tl, root, "#or-done-help", 0.9);
+      const toastAt = (text, t) => { $("#or-done-toast-t").textContent = text; UI.toast(tl, $("#or-done-toast"), t); };
+
+      UI.moveTo(tl, cur, $("#or-done-go"), cam, 1.0, 0.6);
+      UI.press(tl, cur, 1.8);
+      tl.to("#or-done-s1", { opacity: 0, duration: 0.12 }, 1.9).to("#or-done-s2", { opacity: 1, duration: 0.12 }, 1.95);
+      UI.pop(tl, $("#or-done-s2"), 1.95);
+      tl.to("#or-done-go", { opacity: 0.35, duration: 0.2 }, 1.9);
+      toastAt("Order completed", 2.1);
+      tl.to("#or-done-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 7.7);
+      window.__timelines["or-done"] = tl;
+    })();
+  </script>
+</template>

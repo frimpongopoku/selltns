@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ClipboardList, Package, Wallet, TrendingUp, ShieldCheck, ArrowRight } from "lucide-react";
-import { getProducts } from "@/lib/api";
+import { getPaymentMethods, getProducts } from "@/lib/api";
+import { getCanonicalUrl } from "@/lib/canonical";
+import { GettingStarted, type ChecklistItem } from "@/components/admin/getting-started";
+import { GuideLink } from "@/components/guides/guide-link";
 import { getOrders } from "@/lib/api-server";
 import { getMe } from "@/lib/get-me";
 import { StatCard } from "@/components/admin/stat-card";
@@ -26,10 +29,59 @@ export async function generateMetadata() {
 export default async function AdminDashboardPage() {
   const me = await getMe();
   if (!me) redirect("/admin/login");
-  const [orders, products] = await Promise.all([
+  const canSetUp = me.role === "OWNER" || me.role === "MANAGER";
+  const [orders, products, paymentMethods] = await Promise.all([
     getOrders(me.tenant.id),
     getProducts(me.tenant.id),
+    canSetUp ? getPaymentMethods(me.tenant.id).catch(() => []) : Promise.resolve([]),
   ]);
+
+  const tenant = me.tenant;
+  const checklist: ChecklistItem[] = [
+    ...(me.role === "OWNER"
+      ? [
+          {
+            id: "profile",
+            title: "Add your logo and contact number",
+            description: "Customers see them at checkout and on their order page.",
+            done: !!tenant.logoUrl && !!(tenant.phoneNumber || tenant.whatsappNumber),
+            href: "/admin/settings/store",
+            guide: "getting-started",
+          },
+        ]
+      : []),
+    {
+      id: "payments",
+      title: "Add a way to get paid",
+      description: "Mobile Money or bank details, shown once you confirm an order.",
+      done: paymentMethods.length > 0,
+      href: "/admin/payments",
+      guide: "payments",
+    },
+    {
+      id: "products",
+      title: "Add your first product",
+      description: "Photos, a name and a price is all it takes.",
+      done: products.length > 0,
+      href: "/admin/products/new",
+      guide: "add-products",
+    },
+    {
+      id: "share",
+      title: "Share your shop link",
+      description: "Put it in your bio, WhatsApp status and group chats.",
+      done: false,
+      guide: "share",
+    },
+    {
+      id: "order",
+      title: "Get your first order",
+      description: "Order requests show up in Orders. Confirm one to unlock payment.",
+      done: orders.length > 0,
+      href: "/admin/orders",
+      guide: "orders",
+    },
+  ];
 
   const pending = orders.filter((o) => o.status === "PENDING").length;
   const confirmed = orders.filter((o) => ["CONFIRMED", "MODIFIED"].includes(o.status)).length;
@@ -47,7 +99,12 @@ export default async function AdminDashboardPage() {
             Here&apos;s what&apos;s happening with your store.
           </p>
         </div>
+        <GuideLink slug="getting-started" label="Guides" />
       </div>
+
+      {canSetUp && (
+        <GettingStarted items={checklist} userId={me.user.id} shopUrl={getCanonicalUrl(tenant)} />
+      )}
 
       {me.role === "OWNER" && me.tenant.verificationStatus === "NONE" && (
         <Link

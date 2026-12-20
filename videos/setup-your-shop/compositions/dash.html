@@ -1,0 +1,83 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .ck { margin-top: 24px; overflow: hidden; }
+    .ck-head { display: flex; justify-content: space-between; padding: 20px 22px 14px; }
+    .ck-t { font: 600 19px/1.2 "Inter"; }
+    .ck-c { font: 400 16px/1.2 "Inter"; color: var(--muted); margin-top: 5px; }
+    .ck-tour { font: 400 15px/1 "Inter"; color: var(--muted); padding-top: 4px; }
+    .ck-bar { margin: 0 22px; height: 5px; border-radius: 3px; background: var(--soft); overflow: hidden; }
+    .ck-fill { height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+    .ck-row { display: flex; align-items: center; gap: 14px; padding: 13px 22px; border-top: 1px solid var(--line); }
+    .ck-row:first-of-type { margin-top: 12px; }
+    .ck-row.next { background: #fafafa; }
+    .ck-row.next .tick { border-color: var(--ink); }
+    .ck-txt { flex: 1; }
+    .ck-rt { font: 500 17px/1.2 "Inter"; }
+    .ck-rd { font: 400 15px/1.3 "Inter"; color: var(--muted); margin-top: 3px; }
+    .ck-how { font: 400 14px/1 "Inter"; color: var(--muted); }
+    .tick .dn { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="dash" data-width="1920" data-height="1080">
+    <div id="dash-lt" class="lt clip" data-start="0" data-duration="5.5">
+      
+      <h2 class="title" id="dash-title">Start on your dashboard</h2>
+      <p class="help" id="dash-help">The checklist ticks itself off as you go.</p>
+    </div>
+    <div id="dash-win" class="win clip" data-start="0" data-duration="5.5">
+      <div class="bar"><i></i><i></i><i></i><div class="url" id="dash-url">selltns.com/admin</div></div>
+      <div class="vp">
+        <div class="cam" id="dash-cam">
+          <div id="dash-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav on">Dashboard</div>
+          <div class="nav">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav" id="dash-nav-settings">Settings</div>
+          <div class="visit" id="dash-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main">
+            <div class="h1">Welcome back, Ama</div>
+            <div class="sub">Here's how Ama's Closet is doing.</div>
+            <div class="card ck" id="dash-ck">
+            <div class="ck-head"><div><div class="ck-t" id="dash-ck-t">Get your shop ready</div><div class="ck-c" id="dash-ck-c">0 of 5 done</div></div><div class="ck-tour">Take the tour</div></div>
+            <div class="ck-bar"><div class="ck-fill" id="dash-fill"></div></div>
+            <div class="ck-row next" id="dash-row0"><div class="tick"><div class="dn" id="dash-dn0">✓</div></div><div class="ck-txt"><div class="ck-rt">Add your logo and contact number</div><div class="ck-rd">Customers see them at checkout and on their order page.</div></div><div class="ck-how">How?</div></div>
+            <div class="ck-row" id="dash-row1"><div class="tick"><div class="dn" id="dash-dn1">✓</div></div><div class="ck-txt"><div class="ck-rt">Add a way to get paid</div><div class="ck-rd">Mobile Money or bank details, shown once you confirm an order.</div></div><div class="ck-how">How?</div></div>
+            <div class="ck-row" id="dash-row2"><div class="tick"><div class="dn" id="dash-dn2">✓</div></div><div class="ck-txt"><div class="ck-rt">Add your first product</div><div class="ck-rd">Photos, a name and a price is all it takes.</div></div><div class="ck-how">How?</div></div>
+            <div class="ck-row" id="dash-row3"><div class="tick"><div class="dn" id="dash-dn3">✓</div></div><div class="ck-txt"><div class="ck-rt">Share your shop link</div><div class="ck-rd">Put it in your bio, WhatsApp status and group chats.</div></div><div class="ck-how">How?</div></div>
+            <div class="ck-row" id="dash-row4"><div class="tick"><div class="dn" id="dash-dn4">✓</div></div><div class="ck-txt"><div class="ck-rt">Get your first order</div><div class="ck-rd">Order requests show up in Orders. Confirm one to unlock payment.</div></div><div class="ck-how">How?</div></div>
+          </div>
+          </div>
+          </div>
+          
+          <div class="cursor" id="dash-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="dash-toast"><span class="ok">✓</span><span id="dash-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="dash"]');
+      const $ = (s) => root.querySelector(s);
+      const cam = $("#dash-cam"), cur = $("#dash-cur");
+      UI.words(root, "#dash-title, #dash-help");
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set(cur, { x: 900, y: 700, opacity: 0 }, 0);
+      tl.fromTo("#dash-win", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0);
+      UI.wordsIn(tl, root, "#dash-title", 0.3);
+      UI.wordsIn(tl, root, "#dash-help", 0.9);
+      // Frame the heading and the whole checklist, nothing of the sidebar.
+      const ck = UI.pos($("#dash-ck"), cam), mid = (32 + ck.y + $("#dash-ck").offsetHeight / 2) / 2, s = 1.25;
+      tl.fromTo(cam, { scale: 1, x: 0, y: 0, transformOrigin: "0px 0px" }, { scale: s, x: 540 - ck.x * s, y: 376 - mid * s, duration: 2.8, ease: "power2.inOut" }, 1.6);
+      tl.to("#dash-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 5.2);
+      window.__timelines["dash"] = tl;
+    })();
+  </script>
+</template>

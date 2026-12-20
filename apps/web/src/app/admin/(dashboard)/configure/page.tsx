@@ -5,6 +5,7 @@ import { requireRole } from "@/lib/require-role";
 import { StoryEditor } from "@/components/admin/story-editor";
 import { StorefrontCopyEditor } from "@/components/admin/storefront-copy-editor";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { GuideLink } from "@/components/guides/guide-link";
 
 export const metadata = { title: "Configure pages" };
 
@@ -16,7 +17,10 @@ export default async function AdminConfigurePage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold">Configure pages</h1>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <h1 className="text-2xl font-semibold">Configure pages</h1>
+        <GuideLink slug="storefront" />
+      </div>
       <p className="text-sm text-muted-foreground">
         Edit the copy and content that appears across your storefront.
       </p>

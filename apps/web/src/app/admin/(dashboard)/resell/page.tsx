@@ -4,6 +4,7 @@ import { getIncomingAffiliates } from "@/lib/api-server";
 import { getMe } from "@/lib/get-me";
 import { requireRole } from "@/lib/require-role";
 import { MyAffiliateListingsManager } from "@/components/admin/my-affiliate-listings-manager";
+import { GuideLink } from "@/components/guides/guide-link";
 
 export const metadata = { title: "Products I resell" };
 
@@ -17,7 +18,10 @@ export default async function ResellPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold">Products I resell</h1>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <h1 className="text-2xl font-semibold">Products I resell</h1>
+        <GuideLink slug="affiliates" />
+      </div>
       <p className="text-sm text-muted-foreground">
         Everything you resell across every shop you&apos;re an affiliate for, in one place —
         set your own price (within the agreed cap) and choose what shows on your storefront.

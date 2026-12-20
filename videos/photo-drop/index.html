@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script>
+      // Shared helpers for every scene: where an element sits inside the
+      // camera layer, the cursor press, per-word titles and typed text.
+      window.UI = {
+        pos(el, cam) {
+          let x = el.offsetWidth / 2, y = el.offsetHeight / 2, n = el;
+          while (n && n !== cam) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+          return { x, y };
+        },
+        // Move the cursor so its tip lands on an element's centre.
+        moveTo(tl, cur, el, cam, t, d = 0.7) {
+          const p = UI.pos(el, cam);
+          const off = cur.classList.contains("touch") ? [23, 23] : [7, 5];
+          tl.to(cur, { x: p.x - off[0], y: p.y - off[1], duration: d, ease: "power2.inOut" }, t);
+        },
+        press(tl, cur, t) {
+          tl.to(cur, { scale: 0.86, duration: 0.1, ease: "power2.out" }, t)
+            .to(cur, { scale: 1, duration: 0.17, ease: "power2.out" }, t + 0.1);
+        },
+        words(root, sel) {
+          root.querySelectorAll(sel).forEach((el) => {
+            el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(" ");
+          });
+        },
+        wordsIn(tl, root, sel, t, gap = 0.07) {
+          tl.fromTo(root.querySelectorAll(sel + " .w"),
+            { opacity: 0, filter: "blur(6px)" },
+            { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out", stagger: gap }, t);
+        },
+        type(tl, el, t, perChar = 2 / 30) {
+          const n = el.textContent.length;
+          tl.fromTo(el, { clipPath: "inset(0 100% 0 0)" },
+            { clipPath: "inset(0 0% 0 0)", duration: n * perChar, ease: `steps(${n})` }, t);
+        },
+        pop(tl, el, t) {
+          tl.fromTo(el, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, t);
+        },
+        toast(tl, el, t) {
+          tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, t);
+        },
+        swapIn(tl, el, t = 0) {
+          tl.fromTo(el, { opacity: 0.25, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, t);
+        },
+      };
+    </script>
+    <style>
+      @font-face {
+        font-family: "Manrope";
+        src: url("assets/fonts/manrope.woff2") format("woff2");
+        font-weight: 200 800;
+      }
+      :root {
+        --ground: #efefec;
+        --ink: #18181b;
+        --muted: #71717a;
+        --line: #e4e4e7;
+        --soft: #f4f4f5;
+        --accent: #0f9f6e;
+        --theme: #c2410c;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--ground); color: var(--ink);
+        font-family: "Inter", sans-serif;
+      }
+      #bg { position: absolute; inset: 0; background: var(--ground); }
+
+      /* Left column: the step and what to do */
+      .lt { position: absolute; left: 120px; top: 0; bottom: 0; width: 540px; display: flex; flex-direction: column; justify-content: center; }
+      .lt .step { font: 500 28px/1 "Inter"; color: var(--muted); margin-bottom: 26px; }
+      .lt .step b { color: #087a54; font-weight: 700; }
+      .lt .title { font: 700 76px/1.05 "Manrope"; letter-spacing: -0.025em; }
+      .lt .help { font: 400 30px/1.35 "Inter"; color: var(--muted); margin-top: 28px; }
+      .lt .help b { color: var(--ink); font-weight: 500; }
+      .w { display: inline-block; }
+
+      /* Browser window */
+      .win { position: absolute; left: 720px; top: 140px; width: 1080px; height: 800px; background: #fff; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(24, 24, 27, 0.12), 0 2px 6px rgba(24, 24, 27, 0.05); overflow: hidden; }
+      .bar { position: absolute; left: 0; right: 0; top: 0; height: 48px; border-bottom: 1px solid var(--line); background: #fafafa; display: flex; align-items: center; padding: 0 18px; gap: 8px; }
+      .bar i { width: 12px; height: 12px; border-radius: 50%; background: #e4e4e7; display: block; }
+      .url { position: relative; margin-left: 150px; width: 520px; height: 30px; border-radius: 8px; background: #fff; border: 1px solid var(--line); font: 400 14px/28px "Inter"; color: var(--muted); padding: 0 14px; }
+      .vp { position: absolute; left: 0; right: 0; top: 48px; bottom: 0; overflow: hidden; }
+      .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 752px; }
+      .cam > [id$="-content"] { position: absolute; inset: 0; }
+
+      /* Admin layout */
+      .side { position: absolute; left: 0; top: 0; bottom: 0; width: 230px; background: #fafafa; border-right: 1px solid var(--line); padding: 18px 12px; }
+      .brand { display: flex; align-items: center; gap: 10px; padding: 0 6px 18px; font: 700 18px/1 "Manrope"; }
+      .brand img { width: 32px; height: 32px; border-radius: 7px; }
+      .nav { font: 400 17px/1 "Inter"; color: #3f3f46; padding: 11px 10px; border-radius: 8px; margin-bottom: 2px; }
+      .nav.on { background: #ececef; color: var(--ink); font-weight: 600; }
+      .side .visit { position: absolute; left: 12px; right: 12px; bottom: 18px; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 12px; font: 500 16px/1.2 "Inter"; }
+      .side .visit span { display: block; color: var(--muted); font-weight: 400; font-size: 13px; margin-top: 4px; }
+      .main { position: absolute; left: 230px; right: 0; top: 0; bottom: 0; padding: 32px 40px; }
+      .h1 { font: 700 30px/1.2 "Manrope"; letter-spacing: -0.01em; }
+      .sub { font: 400 17px/1.4 "Inter"; color: var(--muted); margin-top: 4px; }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+      .btn { display: inline-block; background: var(--ink); color: #fff; font: 500 17px/1 "Inter"; padding: 13px 18px; border-radius: 10px; }
+      .btn.o { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+      .lbl { font: 500 15px/1 "Inter"; color: #3f3f46; margin-bottom: 9px; }
+      .inp { height: 48px; border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; font: 400 17px/46px "Inter"; color: var(--ink); background: #fff; position: relative; }
+      .inp.ph { color: #a1a1aa; }
+      .inp .typed { display: inline-block; white-space: nowrap; }
+
+      .toast { position: absolute; right: 24px; bottom: 24px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(24, 24, 27, 0.12); padding: 16px 20px; font: 500 17px/1 "Inter"; display: flex; align-items: center; gap: 10px; opacity: 0; }
+      .toast .ok { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 12px/20px "Inter"; text-align: center; }
+      .cursor { position: absolute; left: 0; top: 0; width: 36px; height: 36px; z-index: 50; transform-origin: 7px 5px; }
+      .tick { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #d4d4d8; flex: none; position: relative; }
+      .tick .dn { position: absolute; inset: -1.5px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 12px/22px "Inter"; text-align: center; }
+
+      .phone { position: absolute; left: 1040px; top: 84px; width: 420px; height: 912px; border-radius: 60px; background: #18181b; box-shadow: 0 30px 60px rgba(24, 24, 27, 0.18); }
+      .phone .scr { position: absolute; left: 14px; top: 14px; width: 392px; height: 884px; border-radius: 47px; background: #fff; overflow: hidden; }
+      .phone .notch { position: absolute; left: 50%; top: 12px; width: 110px; height: 32px; margin-left: -55px; border-radius: 16px; background: #18181b; z-index: 40; }
+      .phone .toast { left: 18px; right: 18px; bottom: 30px; justify-content: center; }
+      .touch { width: 46px; height: 46px; border-radius: 50%; background: rgba(24, 24, 27, 0.18); border: 2px solid rgba(255, 255, 255, 0.85); box-shadow: 0 2px 8px rgba(24, 24, 27, 0.2); transform-origin: 50% 50%; }
+      .ph-img { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 10px; }
+      .tgl { width: 46px; height: 28px; border-radius: 14px; background: #d4d4d8; position: relative; flex: none; }
+      .tgl.on { background: var(--accent); }
+      .tgl i { position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
+      .tgl.on i { left: 21px; }
+      .hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+      .hd .acts { display: flex; gap: 10px; }
+      .pill { display: inline-block; font: 500 14px/1 "Inter"; padding: 6px 10px; border-radius: 99px; }
+      .pill.amber { background: #fef3c7; color: #92400e; }
+      .pill.green { background: #d1fae5; color: #065f46; }
+      .pill.blue { background: #dbeafe; color: #1e40af; }
+      .pill.grey { background: var(--soft); color: #3f3f46; }
+      .dim { position: absolute; inset: 0; background: rgba(24, 24, 27, 0.32); opacity: 0; }
+      .modal { position: absolute; background: #fff; border-radius: 16px; box-shadow: 0 30px 60px rgba(24, 24, 27, 0.25); opacity: 0; }
+      .modal h4 { font: 700 22px/1.2 "Manrope"; }
+      .chk { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 13px/26px "Inter"; text-align: center; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="50" data-width="1920" data-height="1080">
+      <div id="bg"></div>
+      <div id="pd-intro" data-composition-id="pd-intro" data-composition-src="compositions/pd-intro.html" data-start="0" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="pd-link" data-composition-id="pd-link" data-composition-src="compositions/pd-link.html" data-start="4" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="pd-team" data-composition-id="pd-team" data-composition-src="compositions/pd-team.html" data-start="12" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="pd-review" data-composition-id="pd-review" data-composition-src="compositions/pd-review.html" data-start="22" data-duration="8.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="pd-create" data-composition-id="pd-create" data-composition-src="compositions/pd-create.html" data-start="30.5" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="pd-off" data-composition-id="pd-off" data-composition-src="compositions/pd-off.html" data-start="39.5" data-duration="6.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="pd-outro" data-composition-id="pd-outro" data-composition-src="compositions/pd-outro.html" data-start="46" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="music" class="clip" src="assets/bgm/4-tutorial-pop.mp3" data-start="0" data-duration="50" data-track-index="2" data-volume="0.5" data-fade-in="0.8" data-fade-out="1.8"></audio>
+      <!-- Sound: every effect has a cause on screen -->
+      <audio id="sfx-whoosh-0" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="4" data-duration="0.57" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="sfx-click-0" class="clip" src="assets/sfx/click.mp3" data-start="6.83" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-whoosh-1" class="clip" src="assets/sfx/whoosh.mp3" data-start="12" data-duration="0.57" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="sfx-click-1" class="clip" src="assets/sfx/click-soft.mp3" data-start="13.33" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-pop-0" class="clip" src="assets/sfx/pop.mp3" data-start="13.45" data-duration="0.5" data-track-index="4" data-volume="0.45"></audio>
+      <audio id="sfx-click-2" class="clip" src="assets/sfx/click.mp3" data-start="14.33" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-click-3" class="clip" src="assets/sfx/click-soft.mp3" data-start="14.93" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-click-4" class="clip" src="assets/sfx/click.mp3" data-start="15.78" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-pop-1" class="clip" src="assets/sfx/pop.mp3" data-start="16" data-duration="0.5" data-track-index="4" data-volume="0.45"></audio>
+      <audio id="sfx-click-5" class="clip" src="assets/sfx/click-soft.mp3" data-start="17.23" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-whoosh-2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="17.3" data-duration="0.57" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="sfx-type-0" class="clip" src="assets/sfx/typing.mp3" data-start="18" data-duration="0.2" data-track-index="5" data-volume="0.3" data-media-start="0.44" data-fade-out="0.08"></audio>
+      <audio id="sfx-click-6" class="clip" src="assets/sfx/click.mp3" data-start="18.63" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-click-7" class="clip" src="assets/sfx/click-soft.mp3" data-start="19.08" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-click-8" class="clip" src="assets/sfx/click.mp3" data-start="19.53" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-click-9" class="clip" src="assets/sfx/click-soft.mp3" data-start="20.33" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-pop-2" class="clip" src="assets/sfx/pop.mp3" data-start="20.8" data-duration="0.5" data-track-index="4" data-volume="0.45"></audio>
+      <audio id="sfx-whoosh-3" class="clip" src="assets/sfx/whoosh.mp3" data-start="22" data-duration="0.57" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="sfx-click-10" class="clip" src="assets/sfx/click.mp3" data-start="23.63" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-click-11" class="clip" src="assets/sfx/click-soft.mp3" data-start="24.23" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-click-12" class="clip" src="assets/sfx/click.mp3" data-start="24.83" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-pop-3" class="clip" src="assets/sfx/pop.mp3" data-start="24.95" data-duration="0.5" data-track-index="4" data-volume="0.45"></audio>
+      <audio id="sfx-click-13" class="clip" src="assets/sfx/click-soft.mp3" data-start="31.63" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-type-1" class="clip" src="assets/sfx/typing.mp3" data-start="32.3" data-duration="1" data-track-index="5" data-volume="0.3" data-media-start="0.44" data-fade-out="0.08"></audio>
+      <audio id="sfx-click-14" class="clip" src="assets/sfx/click.mp3" data-start="35.13" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-click-15" class="clip" src="assets/sfx/click-soft.mp3" data-start="41.33" data-duration="0.37" data-track-index="3" data-volume="0.7"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

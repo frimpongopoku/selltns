@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { OrdersTable } from "@/components/admin/orders-table";
 import { buttonVariants } from "@/components/ui/button";
+import { GuideLink } from "@/components/guides/guide-link";
 
 export const metadata = { title: "Orders" };
 
@@ -17,7 +18,10 @@ export default async function AdminOrdersPage() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">Orders</h1>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <h1 className="text-2xl font-semibold">Orders</h1>
+            <GuideLink slug="orders" />
+          </div>
           <p className="text-sm text-muted-foreground">
             Order requests come in as Pending — confirm them to unlock payment for the customer.
           </p>

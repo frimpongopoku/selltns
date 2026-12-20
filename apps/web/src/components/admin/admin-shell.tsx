@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu, ExternalLink, LogOut, Store, LifeBuoy } from "lucide-react";
+import { Menu, ExternalLink, LogOut, Store, LifeBuoy, BookOpen, Compass } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,7 @@ import { signOut } from "@/lib/auth-actions";
 import { BUILD_LABEL } from "@/lib/build-info";
 import type { Space, Tenant, TeamMember } from "@/lib/types";
 import { APP_DOMAIN } from "@/lib/app-domain";
+import { TourProvider, useTour } from "./tour/product-tour";
 
 function initials(name: string) {
   return name
@@ -43,6 +44,7 @@ function StorefrontLink({ tenant }: { tenant: Tenant }) {
       href={href}
       target="_blank"
       rel="noreferrer"
+      data-tour="storefront"
       className="group flex items-center gap-3 rounded-lg border bg-muted/30 p-3 transition-colors hover:border-primary/40 hover:bg-accent"
     >
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
@@ -63,16 +65,32 @@ function StorefrontLink({ tenant }: { tenant: Tenant }) {
   );
 }
 
-function HelpLink() {
+function HelpLinks({ onNavigate }: { onNavigate?: () => void }) {
+  const tour = useTour();
+  const item =
+    "flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground";
   return (
-    <Link
-      href="/help"
-      target="_blank"
-      className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-    >
-      <LifeBuoy className="h-3.5 w-3.5" />
-      Help & support
-    </Link>
+    <div data-tour="help" className="-my-2 flex flex-col">
+      <Link href="/help/guides" target="_blank" className={item}>
+        <BookOpen className="h-3.5 w-3.5" />
+        Guides
+      </Link>
+      <button
+        type="button"
+        className={`${item} text-left`}
+        onClick={() => {
+          onNavigate?.();
+          tour?.start();
+        }}
+      >
+        <Compass className="h-3.5 w-3.5" />
+        Take the tour
+      </button>
+      <Link href="/help" target="_blank" className={item}>
+        <LifeBuoy className="h-3.5 w-3.5" />
+        Help & support
+      </Link>
+    </div>
   );
 }
 
@@ -138,6 +156,7 @@ export function AdminShell({
   const [open, setOpen] = useState(false);
 
   return (
+    <TourProvider role={user.role} userId={user.id} shopName={tenant.name}>
     <div className="flex min-h-screen">
       {/* Desktop sidebar — pinned to the viewport height so the nav list
           scrolls internally and the sign-out/footer block at the bottom
@@ -148,7 +167,7 @@ export function AdminShell({
           <AdminNavLinks role={user.role} />
         </div>
         <StorefrontLink tenant={tenant} />
-        <HelpLink />
+        <HelpLinks />
         <UserBlock user={user} />
         <BiibisoftCredit />
       </aside>
@@ -157,7 +176,7 @@ export function AdminShell({
         {/* Mobile topbar */}
         <header className="flex items-center justify-between border-b bg-background px-4 py-3 md:hidden">
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger render={<Button variant="ghost" size="icon" />}>
+            <SheetTrigger render={<Button variant="ghost" size="icon" data-tour="menu" aria-label="Open menu" />}>
               <Menu className="h-5 w-5" />
             </SheetTrigger>
             <SheetContent side="left" className="flex w-72 flex-col gap-6 p-5">
@@ -167,7 +186,7 @@ export function AdminShell({
                 <AdminNavLinks role={user.role} onNavigate={() => setOpen(false)} />
               </div>
               <StorefrontLink tenant={tenant} />
-              <HelpLink />
+              <HelpLinks onNavigate={() => setOpen(false)} />
               <UserBlock user={user} />
               <BiibisoftCredit />
             </SheetContent>
@@ -186,5 +205,6 @@ export function AdminShell({
         </main>
       </div>
     </div>
+    </TourProvider>
   );
 }

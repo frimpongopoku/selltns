@@ -1,0 +1,106 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .ol { margin-top: 24px; overflow: hidden; }
+    .orw { display: grid; grid-template-columns: 1.6fr 0.8fr 1fr 1fr 0.8fr; align-items: center; padding: 16px 20px; border-top: 1px solid var(--line); font: 400 16px/1.2 "Inter"; color: #3f3f46; }
+    .orw b { font-weight: 500; color: var(--ink); }
+    .orw.h { border-top: 0; font: 500 14px/1 "Inter"; color: var(--muted); background: #fafafa; }
+    .orw .t { color: var(--muted); font-size: 15px; }
+    .det { position: absolute; left: 40px; right: 40px; top: 32px; }
+    .det .hd .h1 span { margin-left: 12px; vertical-align: 4px; position: relative; }
+    .cols { display: flex; gap: 18px; margin-top: 22px; }
+    .its { flex: 1; padding: 6px 20px; }
+    .it { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); font: 400 16px/1.2 "Inter"; }
+    .it:first-child { border-top: 0; }
+    .it > div:first-child { width: 58px; height: 58px; flex: none; }
+    .it .n { flex: 1; }
+    .it .n b { display: block; font-weight: 500; }
+    .it .n span { color: var(--muted); font-size: 15px; }
+    .tot { display: flex; justify-content: space-between; padding: 16px 0; border-top: 1px solid var(--line); font: 600 17px/1 "Inter"; }
+    .cu { width: 260px; padding: 20px; font: 400 16px/1.5 "Inter"; color: #3f3f46; }
+    .cu b { display: block; font: 600 17px/1.3 "Inter"; color: var(--ink); margin-bottom: 4px; }
+    .cu .lbl { margin-bottom: 12px; }
+    .acts2 { display: flex; gap: 10px; margin-top: 18px; align-items: center; position: relative; }
+    .acts2 .x { font: 500 16px/1 "Inter"; color: #b91c1c; padding: 0 10px; }
+    .stk { margin-top: 14px; font: 400 15px/1.3 "Inter"; color: var(--muted); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="or-check" data-width="1920" data-height="1080">
+    <div id="or-check-lt" class="lt clip" data-start="0" data-duration="9">
+      <p class="step" id="or-check-step">Step <b>2</b> of 5</p>
+      <h2 class="title" id="or-check-title">Check it, and adjust if needed</h2>
+      <p class="help" id="or-check-help">Something's out? Tap <b>Modify order quantities</b>.</p>
+    </div>
+    <div id="or-check-win" class="win clip" data-start="0" data-duration="9">
+      <div class="bar" data-layout-allow-occlusion><i></i><i></i><i></i><div class="url" id="or-check-url">selltns.com/admin</div></div>
+      <div class="vp">
+        <div class="cam" id="or-check-cam">
+          <div id="or-check-content">
+            <div class="side">
+          <div class="brand"><img src="assets/logo-mark.png" alt="" />Ama's Closet</div>
+          <div class="nav">Dashboard</div>
+          <div class="nav on">Orders</div>
+          <div class="nav">Products</div>
+          <div class="nav">Collections</div>
+          <div class="nav">Gallery</div>
+          <div class="nav">Payment methods</div>
+          <div class="nav">Settings</div>
+          <div class="visit" id="or-check-visit">Visit storefront<span>selltns.com/amas-closet</span></div>
+        </div>
+          <div class="main">
+            <div id="or-check-list"><div class="hd"><div><div class="h1">Orders</div><div class="sub">Requests from customers, newest first.</div></div></div>
+            <div class="card ol">
+              <div class="orw h"><div>Customer</div><div>Items</div><div>Total</div><div>Status</div><div>When</div></div>
+              <div class="orw" id="or-check-kofi" style=""><b>Kofi Boateng</b><div>3 items</div><div>GHS 620.00</div><div><span class="pill amber">Pending</span></div><div class="t">Just now</div></div>
+              <div class="orw"><b>Efua Mensah</b><div>1 item</div><div>GHS 180.00</div><div><span class="pill green">Completed</span></div><div class="t">Yesterday</div></div><div class="orw"><b>Yaw Darko</b><div>3 items</div><div>GHS 270.00</div><div><span class="pill blue">Confirmed</span></div><div class="t">Yesterday</div></div><div class="orw"><b>Abena Owusu</b><div>1 item</div><div>GHS 90.00</div><div><span class="pill grey">Cancelled</span></div><div class="t">Mon</div></div>
+            </div></div>
+            <div class="det" id="or-check-det">
+              <div class="hd"><div><div class="h1">Order #1042<span style="position:relative;display:inline-block;margin-left:12px;vertical-align:4px"><span class="pill amber" id="or-check-s1">Pending</span><span style="position:absolute;left:0;top:0;opacity:0;white-space:nowrap" id="or-check-s2"><span class="pill blue">Confirmed</span></span></span></div><div class="sub">Today, 10:42 · Kofi sent this from your shop</div></div></div>
+              <div class="cols">
+                <div class="card its" id="or-check-its">
+                  <div class="it"><div><div class="ph-img" style="background:linear-gradient(160deg,#e7dccb,#cdb99c)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Linen shirt</b><span>Size M</span></div><div>× 2</div><div style="width:110px;text-align:right">GHS 360.00</div></div>
+                  <div class="it"><div><div class="ph-img" style="background:linear-gradient(160deg,#f3d9cf,#e0a990)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(24,24,27,.55)" stroke-width="1.3" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="n"><b>Wrap dress</b><span>Size L</span></div><div>× 1</div><div style="width:110px;text-align:right">GHS 260.00</div></div>
+                  <div class="tot"><span>Total</span><span>GHS 620.00</span></div>
+                </div>
+                <div class="card cu"><div class="lbl">Customer</div><b>Kofi Boateng</b>020 123 4567<br />East Legon, Accra</div>
+              </div>
+              <div class="acts2" id="or-check-acts"><div class="btn">Confirm order</div><div class="btn o" id="or-check-mod">Modify order quantities</div><div class="x">Cancel order</div></div>
+              <div class="stk" id="or-check-stk">Any counted stock comes off now. Cancelling later puts it back.</div>
+            </div>
+          </div>
+          </div>
+          
+          <div class="cursor" id="or-check-cur"><svg width="36" height="36" viewBox="0 0 30 30"><path d="M6 4 L6 24 L11 19.5 L14.5 26.5 L17.8 25 L14.4 18.2 L21 18 Z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="toast" id="or-check-toast"><span class="ok">✓</span><span id="or-check-toast-t"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="or-check"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => root.querySelectorAll(s);
+      const cam = $("#or-check-cam"), cur = $("#or-check-cur");
+      UI.words(root, "#or-check-title, #or-check-help");
+      const tl = gsap.timeline({ paused: true });
+      tl.set(cur, { x: 700, y: 620 }, 0);
+      tl.fromTo("#or-check-win", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0);
+      tl.fromTo("#or-check-step", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      UI.wordsIn(tl, root, "#or-check-title", 0.3);
+      UI.wordsIn(tl, root, "#or-check-help", 0.9);
+      const toastAt = (text, t) => { $("#or-check-toast-t").textContent = text; UI.toast(tl, $("#or-check-toast"), t); };
+
+      tl.set("#or-check-det", { opacity: 0 }, 0);
+      UI.pop(tl, $("#or-check-kofi"), 1.0);
+      tl.fromTo("#or-check-kofi", { backgroundColor: "#fef9c3" }, { backgroundColor: "#ffffff", duration: 1.2, ease: "power2.out" }, 1.3);
+      UI.moveTo(tl, cur, $("#or-check-kofi"), cam, 1.4, 0.6);
+      UI.press(tl, cur, 2.2);
+      tl.to("#or-check-list", { opacity: 0, duration: 0.15 }, 2.3);
+      UI.pop(tl, $("#or-check-det"), 2.4);
+      UI.moveTo(tl, cur, $("#or-check-its"), cam, 3.0, 0.7);
+      UI.moveTo(tl, cur, $("#or-check-mod"), cam, 5.2, 0.7);
+      tl.to("#or-check-lt", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 8.7);
+      window.__timelines["or-check"] = tl;
+    })();
+  </script>
+</template>

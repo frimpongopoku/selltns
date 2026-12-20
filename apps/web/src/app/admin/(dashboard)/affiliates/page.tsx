@@ -3,6 +3,7 @@ import { getIncomingAffiliates, getOutgoingAffiliates } from "@/lib/api-server";
 import { getMe } from "@/lib/get-me";
 import { requireRole } from "@/lib/require-role";
 import { AffiliateManager } from "@/components/admin/affiliate-manager";
+import { GuideLink } from "@/components/guides/guide-link";
 
 export const metadata = { title: "Affiliates" };
 
@@ -18,7 +19,10 @@ export default async function AdminAffiliatesPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold">Affiliates</h1>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <h1 className="text-2xl font-semibold">Affiliates</h1>
+        <GuideLink slug="affiliates" />
+      </div>
       <p className="text-sm text-muted-foreground">
         Invite other shops to resell your products, or manage the shops that have made
         you their affiliate.
