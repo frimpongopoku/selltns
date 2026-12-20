@@ -342,15 +342,16 @@ export function ManualOrderForm({ tenantId }: { tenantId: string }) {
         />
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 border-t pt-5">
-        <Button type="submit" disabled={saving} className="gap-2">
+      {/* On a phone this pins above the tab bar (globals.css), total first. */}
+      <div className="admin-action-bar flex flex-wrap items-center gap-4 border-t pt-5 max-md:flex-row-reverse max-md:justify-between max-md:gap-x-3 max-md:gap-y-1">
+        <Button type="submit" disabled={saving} className="gap-2 max-md:h-12 max-md:px-6 max-md:text-[15px]">
           {saving && <Loader2 className="h-4 w-4 animate-spin" />}
           Record order
         </Button>
         <p className="text-sm">
           Total <span className="font-semibold">{formatMoney(total)}</span>
         </p>
-        <p className="w-full text-xs text-muted-foreground">
+        <p className="w-full text-xs text-muted-foreground max-md:order-last">
           No emails are sent. The customer won&apos;t be notified.
         </p>
       </div>

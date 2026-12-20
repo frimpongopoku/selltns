@@ -508,3 +508,83 @@
 .tour-text {
   animation: tour-text-in 220ms cubic-bezier(0.23, 1, 0.32, 1);
 }
+
+/* ==========================================================================
+   Admin on a phone (components/admin/mobile-tab-bar.tsx and friends).
+   Everything below is gated to touch or to widths under the md breakpoint
+   (768px), where the sidebar is hidden, so the laptop layout never changes.
+   ========================================================================== */
+html {
+  /* The grey flash iOS/Android paint over anything tapped. Press feedback
+     comes from each control's own :active state instead. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* iOS zooms into any field under 16px and never zooms back out. Inputs are
+   already 16px on phones; native selects and textareas styled text-sm aren't. */
+@media (pointer: coarse) {
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+:root {
+  /* Height of the bottom tab bar, not counting the home-indicator inset. */
+  --admin-tabbar-h: 4rem;
+}
+
+@media (max-width: 767.98px) {
+  /* Room under the page for the fixed tab bar. Unlayered, so it beats the
+     main element's p-5/sm:p-7 utilities on phones only. */
+  .admin-main {
+    padding-bottom: calc(var(--admin-tabbar-h) + env(safe-area-inset-bottom, 0px) + 2rem);
+  }
+
+  /* Toasts sit above the tab bar instead of under it. Sonner writes this
+     variable inline on its toaster, hence !important. */
+  :root:has(.admin-tabbar) [data-sonner-toaster] {
+    --mobile-offset-bottom: calc(var(--admin-tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px) !important;
+  }
+
+  /* A page's main action, pinned just above the tab bar (order actions,
+     Record order). The negative margins reach the main's side padding so
+     the bar runs edge to edge. */
+  .admin-action-bar:has(button) {
+    position: sticky;
+    bottom: calc(var(--admin-tabbar-h) + env(safe-area-inset-bottom, 0px));
+    z-index: 20;
+    margin-inline: -1.25rem;
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--border);
+    background: var(--background);
+  }
+}
+@media (min-width: 640px) and (max-width: 767.98px) {
+  .admin-action-bar:has(button) {
+    margin-inline: -1.75rem;
+    padding-inline: 1.75rem;
+  }
+}
+
+/* Press feedback for the phone-only controls (tab bar, quick actions,
+   order cards). Fast and subtle: these are tapped many times a day. */
+.press {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Horizontal chip rows: no scrollbar, and the page keeps vertical panning. */
+.chip-row {
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+}
+.chip-row::-webkit-scrollbar {
+  display: none;
+}

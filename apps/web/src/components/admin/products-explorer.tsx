@@ -157,7 +157,7 @@ export function ProductsExplorer({ tenantId, tenant }: { tenantId: string; tenan
           <div className="flex items-center gap-2">
             <span className="hidden text-xs text-muted-foreground xl:inline">or ⌘/Ctrl-click any product</span>
             <Button type="button" variant="outline" size="sm" onClick={() => setSelectMode(true)}>
-              Select products
+              Select<span className="max-md:hidden"> products</span>
             </Button>
           </div>
         )}
@@ -187,13 +187,14 @@ export function ProductsExplorer({ tenantId, tenant }: { tenantId: string; tenan
       </div>
 
       {availableTags.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        // On a phone the tags scroll sideways in one row instead of wrapping.
+        <div className="chip-row mt-3 flex flex-wrap gap-1.5 max-md:-mx-5 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-5 sm:max-md:-mx-7 sm:max-md:px-7">
           {availableTags.map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setTag(tag === t ? null : t)}
-              className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${
+              className={`shrink-0 rounded-full border px-2.5 py-1 text-xs transition-colors max-md:h-8 max-md:px-3 max-md:text-[13px] ${
                 tag === t
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border text-muted-foreground hover:bg-muted"
@@ -210,7 +211,7 @@ export function ProductsExplorer({ tenantId, tenant }: { tenantId: string; tenan
                 setStatus("all");
                 setTag(null);
               }}
-              className="inline-flex items-center gap-1 px-1.5 py-1 text-xs text-muted-foreground hover:text-foreground"
+              className="inline-flex shrink-0 items-center gap-1 px-1.5 py-1 text-xs text-muted-foreground hover:text-foreground"
             >
               <X className="h-3.5 w-3.5" />
               Clear filters

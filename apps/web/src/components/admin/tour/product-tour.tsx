@@ -21,7 +21,7 @@ import { useStoredFlag } from "@/lib/use-stored-flag";
 // marked with data-tour="…" (sidebar links, the storefront card, the
 // dashboard checklist), so it moves with the layout instead of guessing
 // coordinates. A step whose element isn't on screen falls back to its
-// `fallback` element (the phone menu button) or is skipped.
+// `fallback` element (the phone tab bar's More tab) or is skipped.
 //
 // It plays once per person, per browser, on the dashboard, and can be
 // replayed from the sidebar or the Getting started checklist.
@@ -294,7 +294,7 @@ function Tour({ steps: allSteps, onClose }: { steps: TourStep[]; onClose: () => 
   if (!step) return null;
 
   const body =
-    usingFallback && step.fallback === "menu" ? `${step.body} You'll find it in the menu.` : step.body;
+    usingFallback && step.fallback === "menu" ? `${step.body} You'll find it under More.` : step.body;
 
   return (
     <div className="fixed inset-0 z-[100]" aria-live="polite">

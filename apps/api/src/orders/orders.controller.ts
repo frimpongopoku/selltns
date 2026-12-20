@@ -68,6 +68,14 @@ export class OrdersController {
     );
   }
 
+  // Declared before ':id' so "pending-count" isn't read as an order id.
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('OWNER', 'MANAGER', 'STAFF')
+  @Get('pending-count')
+  async pendingCount(@CurrentUser() user: SessionPayload) {
+    return { count: await this.ordersService.pendingCount(user.tenantId) };
+  }
+
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('OWNER', 'MANAGER', 'STAFF')
   @Get(':id')

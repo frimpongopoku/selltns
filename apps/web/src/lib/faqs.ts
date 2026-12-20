@@ -115,6 +115,13 @@ export const FAQS: Faq[] = [
 
   // ── Shop owners ─────────────────────────────────────────────
   {
+    id: "use-on-phone",
+    audience: "owner",
+    guide: "phone-admin",
+    q: "Can I run my shop from my phone?",
+    a: "Yes. On a phone the admin has tabs at the bottom (Home, Orders, Products and More) and a + button for adding anything. You can confirm orders, message customers on WhatsApp and record sales without a computer.",
+  },
+  {
     id: "cost",
     audience: "owner",
     guide: "plans",
@@ -154,7 +161,7 @@ export const FAQS: Faq[] = [
     audience: "owner",
     guide: "record-order",
     q: "I got an order on WhatsApp or in person. Can I add it?",
-    a: "Yes. Go to Orders → Record an order. It's tracked like any other order, including stock and revenue.",
+    a: "Yes. Go to Orders → Record an order, or on a phone tap + and choose Record a sale. It's tracked like any other order, including stock and revenue.",
   },
   {
     id: "team-add-products",

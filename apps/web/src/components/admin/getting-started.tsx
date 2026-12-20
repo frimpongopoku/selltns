@@ -22,7 +22,7 @@ export interface ChecklistItem {
   guide: string;
 }
 
-function key(userId: string, what: string) {
+export function checklistKey(userId: string, what: string) {
   return `selltns:checklist:${what}:${userId}`;
 }
 
@@ -36,8 +36,8 @@ export function GettingStarted({
   shopUrl: string;
 }) {
   const tour = useTour();
-  const [hidden, setHidden] = useStoredFlag(key(userId, "hidden"));
-  const [shared, setShared] = useStoredFlag(key(userId, "shared"));
+  const [hidden, setHidden] = useStoredFlag(checklistKey(userId, "hidden"));
+  const [shared, setShared] = useStoredFlag(checklistKey(userId, "shared"));
 
   const items = serverItems.map((i) => (i.id === "share" ? { ...i, done: i.done || shared } : i));
   const doneCount = items.filter((i) => i.done).length;

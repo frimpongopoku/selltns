@@ -18,6 +18,13 @@ import {
   Globe,
   Users,
   Tag,
+  House,
+  ClipboardList,
+  Package,
+  LayoutGrid,
+  MessageCircle,
+  ChevronRight,
+  type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -1398,6 +1405,189 @@ function Plans({ step }: SceneProps) {
   );
 }
 
+/* ------------------------------------------------------- admin on a phone */
+
+const PHONE_TABS: { key: string; label: string; icon?: LucideIcon }[] = [
+  { key: "home", label: "Home", icon: House },
+  { key: "orders", label: "Orders", icon: ClipboardList },
+  { key: "plus", label: "" },
+  { key: "products", label: "Products", icon: Package },
+  { key: "more", label: "More", icon: LayoutGrid },
+];
+
+/** The admin on a phone: content above, the bottom tab bar with its raised +. */
+function AdminPhone({
+  active,
+  children,
+  overlay,
+  toast,
+}: {
+  active: string;
+  children: ReactNode;
+  overlay?: ReactNode;
+  toast?: { show: boolean; text: string };
+}) {
+  return (
+    <PhoneFrame>
+      <div className="space-y-[1.2cqh] p-[2cqw] [&_.truncate]:overflow-visible [&_.truncate]:whitespace-normal">
+        {children}
+      </div>
+      {overlay}
+      <div className="absolute inset-x-0 bottom-0 grid grid-cols-5 border-t bg-background pt-[0.6cqh] pb-[1cqh]">
+        {PHONE_TABS.map((tab) =>
+          tab.icon ? (
+            <span
+              key={tab.key}
+              data-cursor={`tab-${tab.key}`}
+              className={cn(
+                "flex flex-col items-center gap-[0.3cqh] text-[1.3cqw] transition-colors duration-300",
+                active === tab.key ? "font-semibold text-foreground" : "text-muted-foreground",
+              )}
+            >
+              <tab.icon className="size-[2.6cqw]" aria-hidden />
+              {tab.label}
+            </span>
+          ) : (
+            <span key={tab.key} className="flex justify-center">
+              <span
+                data-cursor="tab-plus"
+                className="-mt-[2.2cqh] flex size-[4.6cqw] items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md"
+              >
+                <Plus className="size-[2.4cqw]" aria-hidden />
+              </span>
+            </span>
+          ),
+        )}
+      </div>
+      {toast && <MockToast show={toast.show}>{toast.text}</MockToast>}
+    </PhoneFrame>
+  );
+}
+
+function PhoneOrderCard({ name, total, i, confirmed, actions }: { name: string; total: string; i: number; confirmed?: boolean; actions?: boolean }) {
+  return (
+    <div className="space-y-[1cqh] rounded-[1.4cqw] border bg-card p-[1.4cqw]">
+      <div className="flex items-center gap-[1.2cqw]">
+        <Thumb i={i} className="size-[5cqw] shrink-0" />
+        <div className="flex-1 space-y-[0.5cqh]">
+          <div className="flex justify-between gap-[1cqw]">
+            <Text className="text-[1.9cqw] font-semibold">{name}</Text>
+            <Text className="text-[1.9cqw] font-semibold tabular-nums">{total}</Text>
+          </div>
+          <StatusPill status={confirmed ? "Confirmed" : "Pending"} />
+        </div>
+      </div>
+      {actions && (
+        <div className="grid grid-cols-2 gap-[1cqw]">
+          <MockButton variant="outline" className="w-full px-[0.4cqw] text-[1.5cqw]">
+            <span className="flex items-center gap-[0.4cqw]">
+              <MessageCircle className="size-[1.6cqw] text-emerald-600" aria-hidden />
+              WhatsApp
+            </span>
+          </MockButton>
+          <MockButton className="w-full px-[0.4cqw] text-[1.5cqw]" pressed={confirmed === undefined}>
+            <span data-cursor="confirm">Confirm</span>
+          </MockButton>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PhoneAdmin({ step }: SceneProps) {
+  const ref = useStageRef();
+  const ph = useScenePhase(step, 3, ref);
+  const targets = ["tab-orders", "confirm", "tab-plus", "more-payments"];
+  return (
+    <Stage stageRef={ref} label="Running your shop from a phone">
+      {step === 0 && (
+        <AdminPhone active={ph === 2 ? "orders" : "home"}>
+          {ph < 2 ? (
+            <>
+              <div className="space-y-[0.6cqh] rounded-[1.8cqw] bg-primary p-[1.8cqw] text-primary-foreground">
+                <Text className="text-[4cqw] font-extrabold">2</Text>
+                <Text className="text-[1.9cqw] font-semibold">orders waiting for you</Text>
+              </div>
+              <div className="grid grid-cols-3 gap-[1cqw]">
+                {["Record a sale", "Add a product", "Share link"].map((label) => (
+                  <div key={label} className="rounded-[1.2cqw] border bg-card p-[1cqw]">
+                    <Text className="text-[1.5cqw] font-semibold">{label}</Text>
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : (
+            <Reveal show className="space-y-[1cqh]">
+              <Text className="text-[2.6cqw] font-extrabold">Orders</Text>
+              <PhoneOrderCard name="Ama" total="GHS 380" i={0} actions confirmed={false} />
+              <PhoneOrderCard name="Kofi" total="GHS 150" i={2} confirmed />
+            </Reveal>
+          )}
+        </AdminPhone>
+      )}
+      {step === 1 && (
+        <AdminPhone active="orders" toast={{ show: ph === 2, text: "Order confirmed" }}>
+          <Text className="text-[2.6cqw] font-extrabold">Orders</Text>
+          {ph < 2 ? (
+            <PhoneOrderCard name="Ama" total="GHS 380" i={0} actions confirmed={ph === 1 ? undefined : false} />
+          ) : (
+            <PhoneOrderCard name="Ama" total="GHS 380" i={0} confirmed />
+          )}
+          <PhoneOrderCard name="Kofi" total="GHS 150" i={2} confirmed />
+        </AdminPhone>
+      )}
+      {step === 2 && (
+        <AdminPhone
+          active="home"
+          overlay={
+            <Reveal
+              show={ph === 2}
+              className="absolute inset-x-0 bottom-0 z-10 space-y-[1cqh] rounded-t-[2.4cqw] border-t bg-background p-[1.8cqw] pb-[3cqh] shadow-[0_-1cqw_3cqw_-1cqw_rgb(0_0_0/0.2)]"
+            >
+              <Text className="text-[2.2cqw] font-extrabold">What are you adding?</Text>
+              {["Record a sale", "Add a product", "Upload photos", "New collection"].map((label, i) => (
+                <div key={label} className="flex items-center gap-[1.2cqw]">
+                  <span className={cn("size-[3.6cqw] shrink-0 rounded-[1cqw]", ["bg-emerald-100", "bg-blue-100", "bg-amber-100", "bg-pink-100"][i])} />
+                  <Text className="flex-1 text-[1.8cqw] font-semibold">{label}</Text>
+                  <ChevronRight className="size-[1.8cqw] text-muted-foreground" aria-hidden />
+                </div>
+              ))}
+            </Reveal>
+          }
+        >
+          <div className="h-[12cqh] rounded-[1.8cqw] bg-primary" />
+          <div className="grid grid-cols-3 gap-[1cqw]">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="h-[7cqh] rounded-[1.2cqw] border bg-card" />
+            ))}
+          </div>
+        </AdminPhone>
+      )}
+      {step === 3 && (
+        <AdminPhone active="more">
+          <Text className="text-[2.6cqw] font-extrabold">More</Text>
+          <div className="divide-y rounded-[1.4cqw] border bg-card">
+            {["Payment methods", "Collections", "Store profile", "Team & roles"].map((label, i) => (
+              <div
+                key={label}
+                data-cursor={i === 0 ? "more-payments" : undefined}
+                className={cn(
+                  "flex items-center justify-between px-[1.4cqw] py-[1cqh] transition-colors duration-200",
+                  i === 0 && ph >= 1 && "bg-muted",
+                )}
+              >
+                <Text className="text-[1.8cqw]">{label}</Text>
+                <ChevronRight className="size-[1.8cqw] text-muted-foreground" aria-hidden />
+              </div>
+            ))}
+          </div>
+        </AdminPhone>
+      )}
+      <Cursor target={targets[step]} tap={ph === 1} />
+    </Stage>
+  );
+}
+
 /* ------------------------------------------------------------ customers */
 
 function ShopPhone({ children, toast }: { children: ReactNode; toast?: { show: boolean; text: string } }) {
@@ -1656,6 +1846,7 @@ function PreordersAndCustom({ step }: SceneProps) {
 
 export const SCENES: Record<string, (props: SceneProps) => ReactNode> = {
   "getting-started": GettingStarted,
+  "phone-admin": PhoneAdmin,
   "add-products": AddProducts,
   "photo-drop": PhotoDrop,
   "team-sheet": TeamSheet,

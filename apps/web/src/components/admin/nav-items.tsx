@@ -62,3 +62,36 @@ export const SETTINGS_NAV_ITEMS = [
   // its own separate section.
   { href: "/admin/settings/domain", label: "Custom domain", icon: Globe, roles: ["OWNER"] as Role[] },
 ] as const;
+
+// The phone layout (components/admin/mobile-tab-bar.tsx) has no sidebar:
+// Home, Orders and Products are tabs, and everything else is grouped on the
+// More screen (/admin/more). Groups are listed by href so labels, icons and
+// role rules stay defined once, above.
+export const TAB_HREFS = ["/admin", "/admin/orders", "/admin/products"] as const;
+
+export const MORE_GROUPS: { title: string; hrefs: string[] }[] = [
+  {
+    title: "Selling",
+    hrefs: ["/admin/gallery", "/admin/preorders", "/admin/collections", "/admin/resell", "/admin/payments"],
+  },
+  {
+    title: "Your shop",
+    hrefs: [
+      "/admin/configure",
+      "/admin/settings/store",
+      "/admin/settings/theme",
+      "/admin/settings/qr-code",
+      "/admin/settings/fulfillment-labels",
+    ],
+  },
+  {
+    title: "Team and account",
+    hrefs: [
+      "/admin/settings/team",
+      "/admin/affiliates",
+      "/admin/verification",
+      "/admin/upgrade",
+      "/admin/settings/domain",
+    ],
+  },
+];

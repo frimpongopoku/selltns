@@ -6,6 +6,7 @@ import { requireRole } from "@/lib/require-role";
 import { PhotoDropManager } from "@/components/admin/photo-drop-manager";
 import { PhotoDropHelp } from "@/components/photo-drop/photo-drop-help";
 import { GuideLink } from "@/components/guides/guide-link";
+import { ProductsSectionTabs } from "@/components/admin/products-section-tabs";
 
 export const metadata = { title: "Photo drop" };
 
@@ -16,9 +17,10 @@ export default async function AdminPhotoDropPage() {
 
   return (
     <div>
+      <ProductsSectionTabs />
       <Link
         href="/admin/gallery"
-        className="mb-2 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        className="mb-2 hidden items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:inline-flex"
       >
         <ChevronLeft className="h-4 w-4" />
         Gallery

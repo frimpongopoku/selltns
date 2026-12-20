@@ -107,31 +107,32 @@ export function OrderActions({
   return (
     <div className="flex flex-wrap gap-2">
       {order.status === "PENDING" && (
-        <Button disabled={busy} className="gap-2" onClick={() => setStatus("CONFIRMED", "Confirmed by admin — ready for payment")}>
+        <Button disabled={busy} className="gap-2 max-md:h-12 max-md:basis-full max-md:text-[15px]" onClick={() => setStatus("CONFIRMED", "Confirmed by admin — ready for payment")}>
           {busy && <Loader2 className="h-4 w-4 animate-spin" />}
           Confirm order
         </Button>
       )}
       {["CONFIRMED", "MODIFIED"].includes(order.status) && (
-        <Button disabled={busy} className="gap-2" onClick={() => setStatus("COMPLETED", "Payment received, order fulfilled")}>
+        <Button disabled={busy} className="gap-2 max-md:h-12 max-md:basis-full max-md:text-[15px]" onClick={() => setStatus("COMPLETED", "Payment received, order fulfilled")}>
           {busy && <Loader2 className="h-4 w-4 animate-spin" />}
           Mark completed
         </Button>
       )}
       {canReopen && (
-        <Button variant="outline" disabled={busy} className="gap-2" onClick={handleReopen}>
+        <Button variant="outline" disabled={busy} className="gap-2 max-md:h-11 max-md:flex-1" onClick={handleReopen}>
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Undo2 className="h-4 w-4" />}
           Undo completion
         </Button>
       )}
       {["PENDING", "CONFIRMED", "MODIFIED"].includes(order.status) && (
         <>
-          <Button variant="outline" disabled={busy} onClick={() => setModifyOpen(true)}>
+          <Button variant="outline" disabled={busy} className="max-md:h-11 max-md:flex-1" onClick={() => setModifyOpen(true)}>
             Modify order
           </Button>
           <Button
             variant="destructive"
             disabled={busy}
+            className="max-md:h-11 max-md:flex-1"
             onClick={() => setStatus("CANCELLED", "Cancelled by admin")}
           >
             Cancel

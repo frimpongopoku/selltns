@@ -1,14 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu, ExternalLink, LogOut, Store, LifeBuoy, BookOpen, Compass } from "lucide-react";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { ExternalLink, LogOut, Store, LifeBuoy, BookOpen, Compass } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { AdminNavLinks } from "./admin-nav-links";
+import { MobileTabBar } from "./mobile-tab-bar";
 import { SpaceSwitcher } from "./space-switcher";
 import { signOut } from "@/lib/auth-actions";
 import { BUILD_LABEL } from "@/lib/build-info";
@@ -34,7 +32,7 @@ function BrandBlock({ tenant, spaces }: { tenant: Tenant; spaces: Space[] }) {
   );
 }
 
-function StorefrontLink({ tenant }: { tenant: Tenant }) {
+export function StorefrontLink({ tenant }: { tenant: Tenant }) {
   const isLiveOnCustomDomain = !!(tenant.customDomain && tenant.domainVerified);
   const href = isLiveOnCustomDomain ? `https://${tenant.customDomain}` : `/${tenant.slug}`;
   const displayUrl = isLiveOnCustomDomain ? tenant.customDomain : `${APP_DOMAIN}/${tenant.slug}`;
@@ -65,7 +63,7 @@ function StorefrontLink({ tenant }: { tenant: Tenant }) {
   );
 }
 
-function HelpLinks({ onNavigate }: { onNavigate?: () => void }) {
+export function HelpLinks({ onNavigate }: { onNavigate?: () => void }) {
   const tour = useTour();
   const item =
     "flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground";
@@ -94,7 +92,7 @@ function HelpLinks({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function BiibisoftCredit() {
+export function BiibisoftCredit() {
   return (
     <p className="px-1 text-center text-[11px] text-muted-foreground/70">
       Built by the{" "}
@@ -111,7 +109,7 @@ function BiibisoftCredit() {
   );
 }
 
-function UserBlock({ user }: { user: TeamMember }) {
+export function UserBlock({ user }: { user: TeamMember }) {
   const router = useRouter();
 
   async function handleLogout() {
@@ -146,14 +144,15 @@ export function AdminShell({
   tenant,
   spaces,
   user,
+  pendingCount = 0,
   children,
 }: {
   tenant: Tenant;
   spaces: Space[];
   user: TeamMember;
+  pendingCount?: number;
   children: React.ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
 
   return (
     <TourProvider role={user.role} userId={user.id} shopName={tenant.name}>
@@ -173,37 +172,21 @@ export function AdminShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Mobile topbar */}
-        <header className="flex items-center justify-between border-b bg-background px-4 py-3 md:hidden">
-          <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger render={<Button variant="ghost" size="icon" data-tour="menu" aria-label="Open menu" />}>
-              <Menu className="h-5 w-5" />
-            </SheetTrigger>
-            <SheetContent side="left" className="flex w-72 flex-col gap-6 p-5">
-              <SheetTitle className="sr-only">Admin navigation</SheetTitle>
-              <BrandBlock tenant={tenant} spaces={spaces} />
-              <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto">
-                <AdminNavLinks role={user.role} onNavigate={() => setOpen(false)} />
-              </div>
-              <StorefrontLink tenant={tenant} />
-              <HelpLinks onNavigate={() => setOpen(false)} />
-              <UserBlock user={user} />
-              <BiibisoftCredit />
-            </SheetContent>
-          </Sheet>
-          <p className="text-sm font-medium">{tenant.name}</p>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <Avatar className="h-8 w-8">
-              <AvatarFallback className="text-xs">{initials(user.name)}</AvatarFallback>
-            </Avatar>
+        {/* Phone top bar: the shop switcher and theme toggle. Navigation
+            lives in the bottom tab bar (MobileTabBar); the sidebar's other
+            contents are on the More screen. */}
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b bg-background/95 px-4 pt-[calc(env(safe-area-inset-top)+0.5rem)] pb-2 backdrop-blur-md md:hidden">
+          <div className="min-w-0">
+            <SpaceSwitcher tenant={tenant} spaces={spaces} />
           </div>
+          <ThemeToggle className="shrink-0" />
         </header>
 
-        <main className="mx-auto w-full max-w-[1400px] flex-1 p-5 sm:p-7 lg:p-10">
+        <main className="admin-main mx-auto w-full max-w-[1400px] flex-1 p-5 sm:p-7 lg:p-10">
           {children}
         </main>
       </div>
+      <MobileTabBar role={user.role} pendingCount={pendingCount} />
     </div>
     </TourProvider>
   );

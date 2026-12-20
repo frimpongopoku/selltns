@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/table";
 import { StatusBadge } from "@/components/storefront/status-badge";
 import { OrderDetailContent } from "@/components/admin/order-detail-content";
+import { MobileOrderCard } from "@/components/admin/mobile-order-card";
 import { formatMoney, formatDate } from "@/lib/format";
 import type { Order, OrderStatus, Tenant } from "@/lib/types";
 
@@ -43,9 +44,54 @@ export function OrdersTable({
     setOrders((prev) => prev.map((o) => (o.id === updated.id ? updated : o)));
   }
 
+  const countFor = (value: OrderStatus | "ALL") =>
+    value === "ALL" ? orders.length : orders.filter((o) => o.status === value).length;
+
   return (
     <>
-      <Tabs value={tab} onValueChange={(v) => setTab(v as OrderStatus | "ALL")}>
+      {/* Phone: swipeable status chips and order cards. */}
+      <div className="md:hidden">
+        <div
+          role="tablist"
+          aria-label="Filter by status"
+          className="chip-row -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-7 sm:px-7"
+        >
+          {TABS.map((t) => {
+            const active = tab === t.value;
+            return (
+              <button
+                key={t.value}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setTab(t.value)}
+                className={`press flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold ${
+                  active ? "border-foreground bg-foreground text-background" : "bg-card"
+                }`}
+              >
+                {t.label}
+                <span className="text-xs opacity-70">{countFor(t.value)}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="mt-3 flex flex-col gap-2.5">
+          {filtered.map((order) => (
+            <MobileOrderCard
+              key={order.id}
+              order={order}
+              tenantId={tenant.id}
+              quickActions
+              onUpdated={handleUpdated}
+            />
+          ))}
+          {filtered.length === 0 && (
+            <p className="py-12 text-center text-sm text-muted-foreground">No orders in this status.</p>
+          )}
+        </div>
+      </div>
+
+      <Tabs value={tab} className="hidden md:flex" onValueChange={(v) => setTab(v as OrderStatus | "ALL")}>
         <TabsList className="h-auto flex-wrap gap-y-1.5 group-data-horizontal/tabs:h-auto">
           {TABS.map((t) => (
             <TabsTrigger key={t.value} value={t.value}>

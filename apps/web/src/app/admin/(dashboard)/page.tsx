@@ -8,6 +8,8 @@ import { GuideLink } from "@/components/guides/guide-link";
 import { getOrders } from "@/lib/api-server";
 import { getMe } from "@/lib/get-me";
 import { StatCard } from "@/components/admin/stat-card";
+import { MobileHome } from "@/components/admin/mobile-home";
+import { MobileOrderCard } from "@/components/admin/mobile-order-card";
 import { StatusBadge } from "@/components/storefront/status-badge";
 import { formatMoney, formatDate } from "@/lib/format";
 import { Card } from "@/components/ui/card";
@@ -102,6 +104,13 @@ export default async function AdminDashboardPage() {
         <GuideLink slug="getting-started" label="Guides" />
       </div>
 
+      <MobileHome
+        pendingCount={pending}
+        shopUrl={getCanonicalUrl(tenant)}
+        shopName={tenant.name}
+        userId={me.user.id}
+      />
+
       {canSetUp && (
         <GettingStarted items={checklist} userId={me.user.id} shopUrl={getCanonicalUrl(tenant)} />
       )}
@@ -126,7 +135,7 @@ export default async function AdminDashboardPage() {
         </Link>
       )}
 
-      <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {[
           {
             label: "Pending order requests",
@@ -161,7 +170,27 @@ export default async function AdminDashboardPage() {
         ))}
       </div>
 
-      <Card className="mt-9 p-0">
+      {/* Phone: the latest orders as cards. */}
+      <section className="mt-7 md:hidden">
+        <div className="flex items-center justify-between">
+          <h2 className="font-semibold">Latest orders</h2>
+          <Link href="/admin/orders" className="py-2 text-sm font-medium text-muted-foreground">
+            See all
+          </Link>
+        </div>
+        <div className="mt-1.5 flex flex-col gap-2.5">
+          {orders.slice(0, 5).map((order) => (
+            <MobileOrderCard key={order.id} order={order} tenantId={tenant.id} />
+          ))}
+          {orders.length === 0 && (
+            <p className="rounded-2xl border bg-card py-10 text-center text-sm text-muted-foreground">
+              No order requests yet.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <Card className="mt-9 hidden p-0 md:flex">
         <div className="flex items-center justify-between border-b p-5">
           <h2 className="font-medium">Recent order requests</h2>
           <Link href="/admin/orders" className="text-sm text-primary hover:underline">

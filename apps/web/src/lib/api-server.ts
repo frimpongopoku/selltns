@@ -46,6 +46,11 @@ async function serverAdminRequest<T>(path: string): Promise<T> {
 
 export const getOrders = (tenantId: string) =>
   serverAdminRequest<Order[]>(`/orders?tenantId=${tenantId}`);
+// Best effort: the badge on the phone's Orders tab just hides if this fails.
+export const getPendingOrderCount = () =>
+  serverAdminRequest<{ count: number }>(`/orders/pending-count`)
+    .then((r) => r.count)
+    .catch(() => 0);
 export const getOrder = (id: string, tenantId: string) =>
   serverAdminRequest<Order>(`/orders/${id}?tenantId=${tenantId}`);
 export const getTeam = (tenantId: string) =>

@@ -6,6 +6,7 @@ import { getSessionToken } from "@/lib/session";
 import { requireRole } from "@/lib/require-role";
 import { GalleryGrid } from "@/components/admin/gallery-grid";
 import { GuideLink } from "@/components/guides/guide-link";
+import { ProductsSectionTabs } from "@/components/admin/products-section-tabs";
 
 export const metadata = { title: "Gallery" };
 
@@ -37,6 +38,7 @@ export default async function AdminGalleryPage() {
 
   return (
     <div>
+      <ProductsSectionTabs />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

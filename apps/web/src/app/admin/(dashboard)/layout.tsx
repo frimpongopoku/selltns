@@ -1,6 +1,8 @@
+import type { Viewport } from "next";
 import { redirect } from "next/navigation";
 import * as Sentry from "@sentry/nextjs";
 import { getMe } from "@/lib/get-me";
+import { getPendingOrderCount } from "@/lib/api-server";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { SentryUserContext } from "@/components/sentry-context";
 import { PostHogIdentify } from "@/components/analytics/posthog-identify";
@@ -19,6 +21,21 @@ export async function generateMetadata() {
   };
 }
 
+// Phone layout: draw under the notch and home indicator (the top bar and tab
+// bar pad themselves with env(safe-area-inset-*)), and let the keyboard
+// shrink the page on Android so the pinned action bars stay above it.
+// Zoom stays enabled.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+};
+
 export default async function AdminDashboardLayout({
   children,
 }: {
@@ -28,6 +45,7 @@ export default async function AdminDashboardLayout({
   if (!me) {
     redirect("/admin/login");
   }
+  const pendingCount = await getPendingOrderCount();
 
   Sentry.setUser({ id: me.user.id, email: me.user.email });
   Sentry.setTag("tenantId", me.tenant.id);
@@ -44,7 +62,7 @@ export default async function AdminDashboardLayout({
   };
 
   return (
-    <AdminShell tenant={me.tenant} spaces={me.spaces} user={currentUser}>
+    <AdminShell tenant={me.tenant} spaces={me.spaces} user={currentUser} pendingCount={pendingCount}>
       <SentryUserContext
         userId={me.user.id}
         email={me.user.email}

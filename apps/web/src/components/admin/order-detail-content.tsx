@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, ImageOff } from "lucide-react";
+import { ExternalLink, ImageOff, Link2, MessageCircle, Phone } from "lucide-react";
+import { toast } from "sonner";
 import { getCanonicalUrl } from "@/lib/canonical";
 import { formatMoney, formatDateTime } from "@/lib/format";
 import { itemOptionsLabel } from "@/lib/item-options";
@@ -12,6 +13,8 @@ import { OrderActions } from "@/components/admin/order-actions";
 import { PreorderActions } from "@/components/admin/preorder-actions";
 import { Card } from "@/components/ui/card";
 import { markOrderSeen } from "@/lib/api";
+import { orderWhatsApp } from "@/components/admin/mobile-order-card";
+import { waLink } from "@/lib/phone";
 import type { Order, Tenant } from "@/lib/types";
 
 export function OrderDetailContent({
@@ -43,6 +46,21 @@ export function OrderDetailContent({
     onUpdated?.(updated);
   }
 
+  const whatsapp = orderWhatsApp(order);
+  const phone = whatsapp ?? (/\d{9,}/.test(order.customerContact.replace(/\D/g, "")) ? order.customerContact : null);
+
+  async function copyTrackingLink() {
+    try {
+      await navigator.clipboard.writeText(trackingUrl);
+      toast.success("Customer's order link copied");
+    } catch {
+      toast.error("Couldn't copy the link");
+    }
+  }
+
+  const contactButton =
+    "press flex h-16 flex-col items-center justify-center gap-1 rounded-2xl border bg-card text-[13px] font-semibold";
+
   return (
     <div>
       <div className="flex flex-col gap-2 pr-8">
@@ -56,6 +74,36 @@ export function OrderDetailContent({
           )}
           <StatusBadge status={order.status} />
         </div>
+      </div>
+
+      {/* Phone: reach the customer in one tap. */}
+      <div className="mt-5 grid grid-cols-3 gap-2 md:hidden">
+        {whatsapp ? (
+          <a href={waLink(whatsapp)} target="_blank" rel="noopener noreferrer" className={contactButton}>
+            <MessageCircle className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden />
+            WhatsApp
+          </a>
+        ) : (
+          <span className={`${contactButton} text-muted-foreground opacity-60`} aria-disabled="true">
+            <MessageCircle className="h-5 w-5" aria-hidden />
+            WhatsApp
+          </span>
+        )}
+        {phone ? (
+          <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={contactButton}>
+            <Phone className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden />
+            Call
+          </a>
+        ) : (
+          <span className={`${contactButton} text-muted-foreground opacity-60`} aria-disabled="true">
+            <Phone className="h-5 w-5" aria-hidden />
+            Call
+          </span>
+        )}
+        <button type="button" onClick={copyTrackingLink} className={contactButton}>
+          <Link2 className="h-5 w-5 text-muted-foreground" aria-hidden />
+          Copy link
+        </button>
       </div>
 
       {showOpenFullPage && (
@@ -103,7 +151,8 @@ export function OrderDetailContent({
         </div>
       </Card>
 
-      <div className="mt-6">
+      {/* On a phone this pins above the tab bar (globals.css). */}
+      <div className="admin-action-bar mt-6">
         <OrderActions tenantId={tenant.id} order={order} onUpdated={handleUpdated} />
       </div>
 

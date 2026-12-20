@@ -139,12 +139,64 @@ export const GUIDES: Guide[] = [
       {
         title: "Share your shop link",
         body: "Your shop is live at its own link. Put it in your WhatsApp status, Instagram bio and TikTok profile. The QR code page has a printable version for your packaging.",
-        points: ["Tap Visit storefront in the sidebar to see it as a customer would.", "Copy the link and share it."],
+        points: [
+          "Tap Visit storefront in the sidebar (on a phone, at the top of More) to see it as a customer would.",
+          "Copy the link and share it. On a phone, Share shop link on Home opens your phone's share options.",
+        ],
       },
     ],
     tips: [
       "Get verified (Settings → Get verified) to show a Verified badge. Customers pay with more confidence when they see it.",
       "The Getting started checklist on your dashboard tracks these steps for you.",
+    ],
+  },
+  {
+    slug: "phone-admin",
+    title: "Run your shop from your phone",
+    summary: "The tabs, the + button and where everything lives on a small screen.",
+    category: "Start here",
+    covers: [
+      "apps/web/src/components/admin/mobile-tab-bar.tsx",
+      "apps/web/src/components/admin/mobile-home.tsx",
+      "apps/web/src/components/admin/mobile-order-card.tsx",
+      "apps/web/src/components/admin/products-section-tabs.tsx",
+      "apps/web/src/components/admin/nav-items.tsx",
+      "apps/web/src/components/admin/admin-shell.tsx",
+      "apps/web/src/app/admin/(dashboard)/more/page.tsx",
+    ],
+    minutes: 2,
+    adminHref: "/admin",
+    adminLabel: "Open your dashboard",
+    steps: [
+      {
+        title: "Use the tabs at the bottom",
+        body: "On a phone, the admin has four tabs: Home, Orders, Products and More. The red number on Orders is how many order requests are waiting for you.",
+        points: [
+          "Home shows what needs you now and your shortcuts.",
+          "Products also holds your Gallery and Photo Drop, at the top of the page.",
+        ],
+      },
+      {
+        title: "Confirm orders from the list",
+        body: "Pending orders show WhatsApp and Confirm right on the card, so you can reply or confirm without opening the order.",
+        points: [
+          "Tap an order to see everything, with WhatsApp, Call and Copy link at the top.",
+          "Confirm order and the other actions stay pinned at the bottom of the screen.",
+        ],
+      },
+      {
+        title: "Add anything with +",
+        body: "The round + in the middle of the tabs asks What are you adding? Pick Record a sale, Add a product, Upload photos, New collection or Photo Drop.",
+      },
+      {
+        title: "Everything else is under More",
+        body: "Payment methods, collections, pre-orders, your store profile and theme, team, and every other setting are grouped on the More tab, with Visit storefront at the top.",
+        points: ["Guides, the tour and Help & support are at the bottom of More, next to Log out."],
+      },
+    ],
+    tips: [
+      "On a computer you get the sidebar instead. Everything is in the same place it always was.",
+      "Some items only show for owners and managers, just like the sidebar.",
     ],
   },
   {
@@ -332,7 +384,10 @@ export const GUIDES: Guide[] = [
       {
         title: "Confirm the order",
         body: "Confirming tells the customer you can fulfil it. Their tracking link unlocks your payment page and they get an email.",
-        points: ["If the product counts stock, the stock comes off now."],
+        points: [
+          "If the product counts stock, the stock comes off now.",
+          "On a phone, pending orders have a Confirm button right on the card in Orders.",
+        ],
       },
       {
         title: "The customer pays you directly",
@@ -363,7 +418,7 @@ export const GUIDES: Guide[] = [
     steps: [
       {
         title: "Open Record an order",
-        body: "From Orders, tap Record an order. Use it for anything sold outside your storefront.",
+        body: "From Orders, tap Record an order. On a phone you can also tap + and choose Record a sale. Use it for anything sold outside your storefront.",
       },
       {
         title: "Pick the products and the customer",
@@ -522,7 +577,7 @@ export const GUIDES: Guide[] = [
     steps: [
       {
         title: "Your shop link",
-        body: "Visit storefront in the sidebar shows your link. It always works, even if you connect your own domain later.",
+        body: "Visit storefront in the sidebar (on a phone, at the top of More) shows your link. It always works, even if you connect your own domain later.",
       },
       {
         title: "QR code",

@@ -10,6 +10,7 @@ import { ProductsExplorer } from "@/components/admin/products-explorer";
 import { FeedLinkButton } from "@/components/admin/feed-link-button";
 import { getSessionToken } from "@/lib/session";
 import { GuideLink } from "@/components/guides/guide-link";
+import { ProductsSectionTabs } from "@/components/admin/products-section-tabs";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4311";
 
@@ -43,6 +44,7 @@ export default async function AdminProductsPage() {
 
   return (
     <div>
+      {canReview && <ProductsSectionTabs />}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

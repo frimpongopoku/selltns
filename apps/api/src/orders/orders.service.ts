@@ -303,6 +303,11 @@ export class OrdersService {
     return rows.map(mapOrder);
   }
 
+  // For the badge on the admin's Orders tab: cheaper than loading every order.
+  async pendingCount(tenantId: string): Promise<number> {
+    return this.prisma.order.count({ where: { tenantId, status: 'PENDING' } });
+  }
+
   async findOne(id: string, tenantId: string): Promise<Order> {
     const row = await this.prisma.order.findFirst({ where: { id, tenantId } });
     if (!row) throw new NotFoundException(`Order ${id} not found`);
