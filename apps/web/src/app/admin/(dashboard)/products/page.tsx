@@ -6,6 +6,7 @@ import { getMe } from "@/lib/get-me";
 import { getCanonicalUrl } from "@/lib/canonical";
 import { ProductQuickCreateDialog } from "@/components/admin/product-quick-create-dialog";
 import { ProductBulkCreateDialog } from "@/components/admin/product-bulk-create-dialog";
+import { ProductSpreadsheetDialog } from "@/components/admin/product-spreadsheet-dialog";
 import { ProductsExplorer } from "@/components/admin/products-explorer";
 import { FeedLinkButton } from "@/components/admin/feed-link-button";
 import { getSessionToken } from "@/lib/session";
@@ -71,6 +72,7 @@ export default async function AdminProductsPage() {
             </Link>
           )}
           <FeedLinkButton url={getCanonicalUrl(me.tenant, "/feed.xml")} />
+          <ProductSpreadsheetDialog tenant={me.tenant} />
           <ProductBulkCreateDialog tenantId={me.tenant.id} />
           <ProductQuickCreateDialog tenantId={me.tenant.id} />
         </div>

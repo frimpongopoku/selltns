@@ -210,6 +210,8 @@ export const GUIDES: Guide[] = [
       "apps/web/src/components/admin/product-form.tsx",
       "apps/web/src/components/admin/product-bulk-create-dialog.tsx",
       "apps/web/src/components/admin/bulk-edit-products-dialog.tsx",
+      "apps/web/src/components/admin/product-spreadsheet-dialog.tsx",
+      "apps/web/src/lib/products-csv.ts",
       "apps/web/src/components/admin/gallery-picker.tsx",
       "apps/web/src/components/admin/focus-picker.tsx",
       "apps/api/src/products/products.service.ts",
@@ -245,7 +247,10 @@ export const GUIDES: Guide[] = [
       {
         title: "Add several at once",
         body: "Tap Add several to pick a batch of photos and turn each one into a product in a single sheet. Fill in names and prices row by row, then create them all together.",
-        points: ["Use Bulk edit from the products list to change prices or stock for many products at once."],
+        points: [
+          "Select products in the list, then tap Edit to change names, descriptions, tags, prices or stock for many at once. Find and replace fixes a typo in every name.",
+          "Spreadsheet downloads every product as a CSV for Excel or Google Sheets. Edit it, upload it, and check the list of changes before saving.",
+        ],
       },
     ],
     tips: ["Switch a product off to hide it from your shop without deleting it."],

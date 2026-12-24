@@ -227,6 +227,8 @@ export const updateProduct = (
 export type BulkProductEdit = {
   id: string;
   title?: string;
+  description?: string;
+  tags?: string[];
   stock?: number;
   trackStock?: boolean;
   price?: number;

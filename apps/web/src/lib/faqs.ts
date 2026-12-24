@@ -115,6 +115,13 @@ export const FAQS: Faq[] = [
 
   // ── Shop owners ─────────────────────────────────────────────
   {
+    id: "spreadsheet",
+    audience: "owner",
+    guide: "add-products",
+    q: "Can I edit my products in Excel or Google Sheets?",
+    a: "Yes. On Products, tap Spreadsheet → Download. Change names, descriptions, tags, prices, stock, sizes or colors, keep the Number column, and upload the file. You'll see every change before it's saved. New products still need adding in Selltns, with their photos.",
+  },
+  {
     id: "share-preview",
     audience: "owner",
     guide: "share",

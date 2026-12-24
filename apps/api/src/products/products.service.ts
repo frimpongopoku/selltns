@@ -16,6 +16,7 @@ import {
   MAX_TAG_LENGTH,
   MAX_BULK_EDIT_PRODUCTS,
   MAX_BULK_TITLE_LENGTH,
+  MAX_BULK_DESCRIPTION_LENGTH,
   MAX_TAGS_PER_PRODUCT,
   MAX_VIDEOS_PER_PRODUCT,
   PRODUCTS_PAGE_SIZE,
@@ -51,6 +52,8 @@ export type ProductWithPreorder = PrismaProduct & {
 export interface BulkProductEdit {
   id: string;
   title?: string;
+  description?: string;
+  tags?: string[];
   stock?: number;
   trackStock?: boolean;
   price?: number;
@@ -176,10 +179,33 @@ function bulkEditOf(row: unknown): BulkProductEdit {
       );
     }
   }
+  let description: string | undefined;
+  if (r.description !== undefined) {
+    if (typeof r.description !== 'string') {
+      throw new BadRequestException('Descriptions must be text.');
+    }
+    description = r.description.trim();
+    if (description.length > MAX_BULK_DESCRIPTION_LENGTH) {
+      throw new BadRequestException(
+        `Descriptions must be ${MAX_BULK_DESCRIPTION_LENGTH.toLocaleString('en')} characters or fewer.`,
+      );
+    }
+  }
   return {
     id: r.id,
     // Renaming keeps the product's link (slug) — see update().
     title,
+    description,
+    // Normalised (lowercased, deduped) and checked here, before anything is
+    // saved, so one bad row can't leave a bulk edit half applied.
+    tags:
+      r.tags === undefined
+        ? undefined
+        : normalizeTags(r.tags, {
+            maxTags: MAX_TAGS_PER_PRODUCT,
+            maxTagLength: MAX_TAG_LENGTH,
+            noun: 'product',
+          }),
     stock: wholeNumber(r.stock, 'Stock'),
     trackStock: flag(r.trackStock, 'Track stock'),
     price: wholeNumber(r.price, 'Price'),

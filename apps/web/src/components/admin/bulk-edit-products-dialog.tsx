@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { bulkUpdateProducts, type BulkProductEdit } from "@/lib/api";
 import { productImagePosition } from "@/lib/image-focus";
@@ -22,10 +23,12 @@ import type { Product } from "@/lib/types";
 
 import { hasName, productName } from "@/lib/product-name";
 import { isPrice, priceInput, toPesewas } from "@/lib/money";
-type Field = "name" | "stock" | "price" | "sale" | "affiliate" | "sizes" | "colors" | "live";
+type Field = "name" | "description" | "tags" | "stock" | "price" | "sale" | "affiliate" | "sizes" | "colors" | "live";
 
 const FIELDS: { key: Field; label: string }[] = [
   { key: "name", label: "Name" },
+  { key: "description", label: "Description" },
+  { key: "tags", label: "Tags" },
   { key: "stock", label: "Stock" },
   { key: "price", label: "Price" },
   { key: "sale", label: "Sale price" },
@@ -35,8 +38,15 @@ const FIELDS: { key: Field; label: string }[] = [
   { key: "live", label: "Live" },
 ];
 
-// Mirrors MAX_BULK_TITLE_LENGTH on the API.
+// Mirrors MAX_BULK_TITLE_LENGTH / MAX_BULK_DESCRIPTION_LENGTH and the tag
+// limits on the API.
 const MAX_TITLE_LENGTH = 200;
+const MAX_DESCRIPTION_LENGTH = 5000;
+const MAX_TAGS = 10;
+const MAX_TAG_LENGTH = 30;
+
+// Tags are lowercase and unique, as the API stores them.
+const tagsOf = (text: string) => optionsOf(text.toLowerCase());
 
 // Mirrors MAX_OPTION_LENGTH on the API.
 const MAX_OPTION_LENGTH = 30;
@@ -68,8 +78,10 @@ function optionsError(options: string[], noun: "sizes" | "colors"): string | nul
 
 // What the vendor has typed for one product. Numbers stay strings while
 // typing so a cleared box doesn't snap to 0.
-type Draft = {
+export type Draft = {
   title: string;
+  description: string;
+  tags: string;
   stock: string;
   trackStock: boolean;
   price: string;
@@ -80,9 +92,11 @@ type Draft = {
   isActive: boolean;
 };
 
-function draftOf(p: Product): Draft {
+export function draftOf(p: Product): Draft {
   return {
     title: p.title,
+    description: p.description,
+    tags: optionsText(p.tags),
     stock: String(p.stock),
     trackStock: p.trackStock,
     price: priceInput(p.price),
@@ -98,13 +112,23 @@ const wholeNumber = (s: string) => /^\d+$/.test(s.trim());
 
 // The changes for one product, or null when nothing changed. Also returns
 // the problem with this row, if any, so it can be shown before saving.
-function editOf(p: Product, d: Draft): { edit: BulkProductEdit | null; error: string | null } {
+export function editOf(p: Product, d: Draft): { edit: BulkProductEdit | null; error: string | null } {
   const edit: BulkProductEdit = { id: p.id };
   let error: string | null = null;
 
   const title = d.title.trim();
   if (title.length > MAX_TITLE_LENGTH) error = `Name must be ${MAX_TITLE_LENGTH} characters or fewer`;
   else if (title !== p.title) edit.title = title;
+
+  const description = d.description.trim();
+  if (description.length > MAX_DESCRIPTION_LENGTH) {
+    error ??= `Description must be ${MAX_DESCRIPTION_LENGTH.toLocaleString("en")} characters or fewer`;
+  } else if (description !== p.description.trim()) edit.description = description;
+
+  const tags = tagsOf(d.tags);
+  if (tags.length > MAX_TAGS) error ??= `At most ${MAX_TAGS} tags`;
+  else if (tags.some((t) => t.length > MAX_TAG_LENGTH)) error ??= `Each tag must be ${MAX_TAG_LENGTH} characters or fewer`;
+  if (!sameOptions(tags, p.tags)) edit.tags = tags;
 
   if (d.trackStock !== p.trackStock) edit.trackStock = d.trackStock;
   if (d.trackStock) {
@@ -151,7 +175,7 @@ function editOf(p: Product, d: Draft): { edit: BulkProductEdit | null; error: st
   return { edit: Object.keys(edit).length > 1 ? edit : null, error };
 }
 
-// Edits names, stock, prices, sizes, colors and live status for many products at once:
+// Edits names, descriptions, tags, stock, prices, sizes, colors and live status for many products at once:
 // one row per product to type each value, plus a "set all" row on top.
 export function BulkEditProductsDialog({
   open,
@@ -205,6 +229,7 @@ function Editor({
   const [allAffiliate, setAllAffiliate] = useState("");
   const [allSizes, setAllSizes] = useState("");
   const [allColors, setAllColors] = useState("");
+  const [allTags, setAllTags] = useState("");
   const [saving, setSaving] = useState(false);
 
   const rows = products.map((p) => ({ product: p, draft: drafts[p.id], ...editOf(p, drafts[p.id]) }));
@@ -275,7 +300,7 @@ function Editor({
         </DialogTitle>
         <DialogDescription>
           Type a value for each product, or use the top row to set them all at once. Press Enter to
-          move down the column. Separate sizes and colors with commas. Renaming a product keeps its
+          move down the column. Separate tags, sizes and colors with commas. Renaming a product keeps its
           link the same.
         </DialogDescription>
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -304,6 +329,8 @@ function Editor({
           <thead className="sticky top-0 z-10 bg-background shadow-[0_1px_0_var(--border)]">
             <tr className="text-left text-xs text-muted-foreground">
               <th className="px-3 py-2 font-medium sm:px-4">Product</th>
+              {show("description") && <th className="px-1.5 py-2 sm:px-2 font-medium">Description</th>}
+              {show("tags") && <th className="px-1.5 py-2 sm:px-2 font-medium">Tags</th>}
               {show("stock") && <th className="px-1.5 py-2 sm:px-2 font-medium">Stock</th>}
               {show("price") && <th className="px-1.5 py-2 sm:px-2 font-medium">Price (GHS)</th>}
               {show("sale") && <th className="px-1.5 py-2 sm:px-2 font-medium">Sale price</th>}
@@ -346,6 +373,20 @@ function Editor({
                   "Set all"
                 )}
               </td>
+              {show("description") && (
+                <td className="px-1.5 py-2 text-xs text-muted-foreground sm:px-2">
+                  Each one is different
+                </td>
+              )}
+              {show("tags") && (
+                <OptionsSetAll
+                  value={allTags}
+                  onChange={setAllTags}
+                  placeholder="new, wedding"
+                  onReplace={() => patchAll(() => ({ tags: optionsText(tagsOf(allTags)) }))}
+                  onAdd={() => patchAll((d) => ({ tags: optionsText(tagsOf(`${d.tags},${allTags}`)) }))}
+                />
+              )}
               {show("stock") && (
                 <td className="px-1.5 py-2 sm:px-2">
                   <div className="flex flex-col gap-1">
@@ -568,6 +609,34 @@ function Editor({
                     </div>
                   </div>
                 </td>
+                {show("description") && (
+                  <td className="px-1.5 py-2 sm:px-2">
+                    <Textarea
+                      value={d.description}
+                      onChange={(e) => patch(p.id, { description: e.target.value })}
+                      rows={2}
+                      placeholder="No description"
+                      aria-label={`Description for ${productName(p)}`}
+                      className={cn(
+                        "min-h-8 w-56 resize-y py-1.5 text-sm sm:w-72",
+                        d.description.trim() !== p.description.trim() && "border-primary",
+                      )}
+                    />
+                  </td>
+                )}
+                {show("tags") && (
+                  <td className="px-1.5 py-2 sm:px-2">
+                    <Input
+                      data-bulk-cell={`tags-${i}`}
+                      value={d.tags}
+                      onChange={(e) => patch(p.id, { tags: e.target.value })}
+                      onKeyDown={(e) => handleEnter(e, "tags", i)}
+                      placeholder="None"
+                      aria-label={`Tags for ${productName(p)}, separated by commas`}
+                      className={cn("h-8 w-36 sm:w-44", !sameOptions(tagsOf(d.tags), p.tags) && "border-primary")}
+                    />
+                  </td>
+                )}
                 {show("stock") && (
                   <td className="px-1.5 py-2 sm:px-2">
                     {d.trackStock ? (
