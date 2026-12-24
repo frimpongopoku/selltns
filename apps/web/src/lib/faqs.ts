@@ -115,6 +115,13 @@ export const FAQS: Faq[] = [
 
   // ── Shop owners ─────────────────────────────────────────────
   {
+    id: "store-search",
+    audience: "owner",
+    guide: "add-products",
+    q: "Can customers search my shop?",
+    a: "Yes, once you have 8 or more products. Above your products there's a search box, a sort menu (featured, newest, price), and buttons for On sale, In stock and your most-used tags. Featured keeps the order you set. A filtered view has its own link, so customers can share it.",
+  },
+  {
     id: "policies",
     audience: "owner",
     guide: "storefront",

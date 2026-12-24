@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCollections, getProducts, getTenantBySlug } from "@/lib/api";
-import { ProductCard } from "@/components/storefront/product-card";
+import { ProductGrid } from "@/components/storefront/product-grid";
+import { viewFromParams } from "@/lib/storefront-filter";
 import { BespokeRequestBanner } from "@/components/storefront/bespoke-request-banner";
 import { getCanonicalUrl } from "@/lib/canonical";
 import { jsonLdScriptProps, storeJsonLd } from "@/lib/structured-data";
@@ -60,8 +61,10 @@ export async function generateMetadata({
 
 export default async function StoreHomePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { slug } = await params;
   const tenant = await getTenantBySlug(slug).catch(() => null);
@@ -108,7 +111,11 @@ export default async function StoreHomePage({
             {activeCollections.map((collection, i) => (
               <Link
                 key={collection.id}
-                href={storeHref(slug, isCustomDomain, `/collections/${collection.slug}`)}
+                href={storeHref(
+                  slug,
+                  isCustomDomain,
+                  `/collections/${collection.slug}`,
+                )}
                 style={{ animationDelay: `${i * 60}ms` }}
                 className="store-card group relative block aspect-[16/10] animate-in fade-in-0 slide-in-from-bottom-2 overflow-hidden fill-mode-both duration-500"
               >
@@ -131,7 +138,9 @@ export default async function StoreHomePage({
                   </p>
                   <p className="text-xs text-white/80">
                     {collection.products.filter((p) => p.isActive).length} piece
-                    {collection.products.filter((p) => p.isActive).length === 1 ? "" : "s"}
+                    {collection.products.filter((p) => p.isActive).length === 1
+                      ? ""
+                      : "s"}
                   </p>
                 </div>
               </Link>
@@ -140,26 +149,15 @@ export default async function StoreHomePage({
         </section>
       )}
 
-      <section id="products" className="mx-auto max-w-6xl px-4 pb-28 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          <h2 className="store-heading text-2xl font-semibold">All products</h2>
-          <span className="store-muted text-sm">{activeProducts.length} items</span>
-        </div>
-        {activeProducts.length === 0 ? (
-          <p className="store-muted mt-8">No products yet. Check back soon.</p>
-        ) : (
-          <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-            {activeProducts.map((product, i) => (
-              <div
-                key={product.id}
-                style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}
-                className="h-full animate-in fade-in-0 slide-in-from-bottom-2 fill-mode-both duration-500"
-              >
-                <ProductCard product={product} />
-              </div>
-            ))}
-          </div>
-        )}
+      <section
+        id="products"
+        className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-28 sm:px-6 lg:px-8"
+      >
+        <ProductGrid
+          products={activeProducts}
+          heading="All products"
+          initialView={viewFromParams(await searchParams)}
+        />
         <BespokeRequestBanner tenant={tenant} />
       </section>
     </div>

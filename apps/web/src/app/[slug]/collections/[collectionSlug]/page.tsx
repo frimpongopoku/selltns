@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCollection, getTenantBySlug } from "@/lib/api";
 import { ThemeScope } from "@/components/theme/theme-scope";
-import { ProductCard } from "@/components/storefront/product-card";
+import { ProductGrid } from "@/components/storefront/product-grid";
+import { viewFromParams } from "@/lib/storefront-filter";
 import { PreorderBanner } from "@/components/storefront/preorder-banner";
 import { BespokeRequestBanner } from "@/components/storefront/bespoke-request-banner";
 import { getCanonicalUrl } from "@/lib/canonical";
@@ -16,7 +17,9 @@ export async function generateMetadata({
   const { slug, collectionSlug } = await params;
   const tenant = await getTenantBySlug(slug).catch(() => null);
   if (!tenant) return { title: "Store not found" };
-  const collection = await getCollection(collectionSlug, tenant.id, true).catch(() => null);
+  const collection = await getCollection(collectionSlug, tenant.id, true).catch(
+    () => null,
+  );
   if (!collection) return { title: "Collection not found" };
   const title = collection.seoTitle || `${collection.title} — ${tenant.name}`;
   const description =
@@ -56,13 +59,17 @@ export async function generateMetadata({
 
 export default async function CollectionPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string; collectionSlug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { slug, collectionSlug } = await params;
   const tenant = await getTenantBySlug(slug).catch(() => null);
   if (!tenant) notFound();
-  const collection = await getCollection(collectionSlug, tenant.id, true).catch(() => null);
+  const collection = await getCollection(collectionSlug, tenant.id, true).catch(
+    () => null,
+  );
   if (!collection) notFound();
 
   const tokens = collection.themeOverride ?? tenant.themeTokens;
@@ -72,31 +79,31 @@ export default async function CollectionPage({
     <ThemeScope tokens={tokens} className="min-h-0">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScriptProps(collectionJsonLd(tenant, collection))}
+        dangerouslySetInnerHTML={jsonLdScriptProps(
+          collectionJsonLd(tenant, collection),
+        )}
       />
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         {collection.themeOverride && (
           <p className="store-accent-text mb-3 text-xs font-semibold tracking-wide uppercase">
-            Styled with the {collection.themeOverride.template.toLowerCase()} theme
+            Styled with the {collection.themeOverride.template.toLowerCase()}{" "}
+            theme
           </p>
         )}
-        <h1 className="store-heading text-3xl font-semibold">{collection.title}</h1>
-        <p className="store-muted mt-3 max-w-lg leading-relaxed">{collection.description}</p>
+        <h1 className="store-heading text-3xl font-semibold">
+          {collection.title}
+        </h1>
+        <p className="store-muted mt-3 max-w-lg leading-relaxed">
+          {collection.description}
+        </p>
         <PreorderBanner collection={collection} />
-        <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-          {activeProducts.map((product, i) => (
-            <div
-              key={product.id}
-              style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}
-              className="h-full animate-in fade-in-0 slide-in-from-bottom-2 fill-mode-both duration-500"
-            >
-              <ProductCard product={product} />
-            </div>
-          ))}
+        <div className="mt-9">
+          <ProductGrid
+            products={activeProducts}
+            initialView={viewFromParams(await searchParams)}
+            emptyText="No products in this collection yet."
+          />
         </div>
-        {activeProducts.length === 0 && (
-          <p className="store-muted mt-8">No products in this collection yet.</p>
-        )}
         <BespokeRequestBanner tenant={tenant} context={collection.title} />
       </div>
     </ThemeScope>

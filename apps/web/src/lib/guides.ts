@@ -250,6 +250,7 @@ export const GUIDES: Guide[] = [
         points: [
           "Select products in the list, then tap Edit to change names, descriptions, tags, prices or stock for many at once. Find and replace fixes a typo in every name.",
           "Spreadsheet downloads every product as a CSV for Excel or Google Sheets. Edit it, upload it, and check the list of changes before saving.",
+          "Tags become filter buttons on your shop once you have 8 or more products, most-used first. Use a few clear ones, like wedding or new arrivals.",
         ],
       },
     ],
@@ -753,12 +754,17 @@ export const GUIDES: Guide[] = [
       "apps/web/src/app/[slug]/checkout/checkout-form.tsx",
       "apps/web/src/components/storefront/product-purchase.tsx",
       "apps/web/src/components/storefront/add-to-cart-button.tsx",
+      "apps/web/src/components/storefront/product-grid.tsx",
+      "apps/web/src/lib/storefront-filter.ts",
     ],
     video: { src: "/guides/how-to-order.mp4", poster: "/guides/how-to-order.jpg" },
     steps: [
       {
         title: "Add what you want to your cart",
         body: "Open a product, choose a size or colour if it asks, and tap Add to cart. Keep browsing and add as many things as you like.",
+        points: [
+          "In a big shop, search above the products by name, colour or product number, sort by price or newest, or tap On sale, In stock or a category to narrow the list.",
+        ],
       },
       {
         title: "Review your order request",
