@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import type { Product as PrismaProduct } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
@@ -266,7 +270,11 @@ export class CollectionsService {
     const collections = await this.prisma.collection.findMany({
       where: { tenantId },
       include: PRODUCTS_INCLUDE,
-      orderBy: { createdAt: 'desc' },
+      // The owner's chosen home-page order first, then the rest newest first.
+      orderBy: [
+        { homePosition: { sort: 'asc', nulls: 'last' } },
+        { createdAt: 'desc' },
+      ],
     });
     const withPreorder = await this.withProductPreorderInfo(
       collections.map(mapCollection),
@@ -276,6 +284,37 @@ export class CollectionsService {
       withPreorder,
       positionsByCollection(collections),
     );
+  }
+
+  /**
+   * Sets the storefront home-page order: `ids` in order get positions
+   * 0..n-1, every other collection of the shop is unplaced (shown after,
+   * newest first).
+   */
+  async setHomeOrder(tenantId: string, ids: string[]) {
+    if (!Array.isArray(ids) || ids.some((id) => typeof id !== 'string')) {
+      throw new BadRequestException('ids must be a list of collection ids');
+    }
+    const unique = [...new Set(ids)];
+    const owned = await this.prisma.collection.count({
+      where: { tenantId, id: { in: unique } },
+    });
+    if (owned !== unique.length) {
+      throw new BadRequestException('Some of those collections are not yours');
+    }
+    await this.prisma.$transaction([
+      this.prisma.collection.updateMany({
+        where: { tenantId },
+        data: { homePosition: null },
+      }),
+      ...unique.map((id, homePosition) =>
+        this.prisma.collection.update({
+          where: { id },
+          data: { homePosition },
+        }),
+      ),
+    ]);
+    return { ok: true as const };
   }
 
   // Paginates the collections table directly via raw SQL (for search/cursor),

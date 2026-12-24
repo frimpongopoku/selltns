@@ -363,6 +363,9 @@ model Collection {
   depositPercentage Int?           @map("deposit_percentage")
   fulfillmentNote   String         @default("") @map("fulfillment_note")
   isActive          Boolean        @default(true) @map("is_active")
+  // Place on the storefront home page, set from Collections → Arrange.
+  // Null = not placed: listed after the placed ones, newest first.
+  homePosition      Int?           @map("home_position")
   createdAt         DateTime       @default(now()) @map("created_at")
   updatedAt         DateTime       @updatedAt @map("updated_at")
 

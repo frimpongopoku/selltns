@@ -5,6 +5,7 @@ import {
   Get,
   Param,
   Patch,
+  Put,
   Post,
   Query,
   UseGuards,
@@ -74,6 +75,17 @@ export class CollectionsController {
   @Post()
   create(@CurrentUser() user: SessionPayload, @Body() body: CollectionInput) {
     return this.collectionsService.create({ ...body, tenantId: user.tenantId });
+  }
+
+  // Storefront home-page order. Before `:id` routes.
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('OWNER', 'MANAGER')
+  @Put('home-order')
+  setHomeOrder(
+    @CurrentUser() user: SessionPayload,
+    @Body('ids') ids: string[],
+  ) {
+    return this.collectionsService.setHomeOrder(user.tenantId, ids);
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)

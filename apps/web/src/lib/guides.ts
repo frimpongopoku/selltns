@@ -330,6 +330,7 @@ export const GUIDES: Guide[] = [
     covers: [
       "apps/web/src/components/admin/collection-form.tsx",
       "apps/web/src/components/admin/collections-explorer.tsx",
+      "apps/web/src/components/admin/collection-home-order-dialog.tsx",
       "apps/web/src/components/admin/collection-items-order-list.tsx",
     ],
     video: { src: "/guides/collections.mp4", poster: "/guides/collections.jpg" },
@@ -352,7 +353,8 @@ export const GUIDES: Guide[] = [
         body: "Switch the collection on to show it on your storefront. Every collection has its own link and flyer to share.",
       },
     ],
-    tips: ["Make it a Pre-order collection to take deposits on made-to-order items. See the Pre-orders guide."],
+    tips: [
+      "Collections → Arrange sets the order collections appear in on your home page. Put your own ahead of ones you resell.","Make it a Pre-order collection to take deposits on made-to-order items. See the Pre-orders guide."],
   },
   {
     slug: "orders",

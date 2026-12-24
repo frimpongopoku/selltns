@@ -115,6 +115,13 @@ export const FAQS: Faq[] = [
 
   // ── Shop owners ─────────────────────────────────────────────
   {
+    id: "collection-order",
+    audience: "owner",
+    guide: "collections",
+    q: "Can I choose which collection shows first on my shop?",
+    a: "Yes. On Collections, tap Arrange, move collections up or down and tap Save order. Ones you haven't placed show after, newest first.",
+  },
+  {
     id: "suggest-feature",
     audience: "owner",
     guide: "report-a-problem",

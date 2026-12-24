@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getMe } from "@/lib/get-me";
 import { requireRole } from "@/lib/require-role";
 import { CollectionQuickCreateDialog } from "@/components/admin/collection-quick-create-dialog";
+import { CollectionHomeOrderDialog } from "@/components/admin/collection-home-order-dialog";
 import { CollectionsExplorer } from "@/components/admin/collections-explorer";
 import { GuideLink } from "@/components/guides/guide-link";
 
@@ -24,7 +25,10 @@ export default async function AdminCollectionsPage() {
             Curated sets of products — each can have its own theme and SEO.
           </p>
         </div>
-        <CollectionQuickCreateDialog tenantId={me.tenant.id} />
+        <div className="flex gap-2">
+          <CollectionHomeOrderDialog tenantId={me.tenant.id} />
+          <CollectionQuickCreateDialog tenantId={me.tenant.id} />
+        </div>
       </div>
 
       <CollectionsExplorer tenantId={me.tenant.id} tenant={me.tenant} />

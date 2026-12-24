@@ -273,6 +273,11 @@ export const getCollection = (
   request<CollectionWithProducts>(
     `/collections/${idOrSlug}?tenantId=${tenantId}${includeAffiliate ? "&includeAffiliate=true" : ""}`,
   );
+export const setCollectionHomeOrder = (ids: string[]) =>
+  adminRequest<{ ok: true }>("/collections/home-order", {
+    method: "PUT",
+    body: JSON.stringify({ ids }),
+  });
 export const createCollection = (tenantId: string, input: CollectionInput) =>
   adminRequest<CollectionWithProducts>("/collections", {
     method: "POST",

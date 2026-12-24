@@ -319,6 +319,8 @@ export interface ProductPage {
 
 export interface Collection {
   id: string;
+  /** Place on the storefront home page; null = after the placed ones, newest first. */
+  homePosition?: number | null;
   tenantId: string;
   title: string;
   slug: string;
