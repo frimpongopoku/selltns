@@ -98,9 +98,11 @@ export function SiteFooter({
               <Link href={helpHref} className="transition-colors hover:text-[var(--store-primary)]">
                 Help
               </Link>
-              <Link href="/privacy" className="transition-colors hover:text-[var(--store-primary)]">
+              {/* Absolute: on a shop's own domain, /privacy would be that
+                  domain's (non-existent) page, not Selltns' policy. */}
+              <a href={`https://${APP_DOMAIN}/privacy`} className="transition-colors hover:text-[var(--store-primary)]">
                 Privacy
-              </Link>
+              </a>
               <span className="store-muted">
                 {tenant.customDomain && tenant.domainVerified
                   ? tenant.customDomain

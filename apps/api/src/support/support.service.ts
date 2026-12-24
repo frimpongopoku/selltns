@@ -97,16 +97,22 @@ export function publicPagePath(pageUrl: string): string {
  * would otherwise open someone's order).
  */
 export function redactText(text: string): string {
-  return text
-    .replace(/https?:\/\/[^\s<>"')]+/gi, (url) => {
-      try {
-        return `${new URL(url).host}${publicPagePath(url)}`;
-      } catch {
-        return '[link]';
-      }
-    })
-    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[email]')
-    .replace(/\+?\d[\d\s().-]{7,}\d/g, '[phone]');
+  return (
+    text
+      .replace(/https?:\/\/[^\s<>"')]+/gi, (url) => {
+        try {
+          return `${new URL(url).host}${publicPagePath(url)}`;
+        } catch {
+          return '[link]';
+        }
+      })
+      .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[email]')
+      // Ghana numbers (024 123 4567, +233 24 123 4567) and other
+      // international ones (+44 7700 900123). Plain digit runs like error
+      // codes, prices and dates are left alone.
+      .replace(/(?:\+233[\s-]?|\b0)[235]\d[\s-]?\d{3}[\s-]?\d{4}\b/g, '[phone]')
+      .replace(/\+\d{1,3}[\s-]?\d(?:[\s-]?\d){6,12}\b/g, '[phone]')
+  );
 }
 
 @Injectable()

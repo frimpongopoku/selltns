@@ -19,7 +19,10 @@ export function useCollectionLibrary(tenantId: string) {
   // Debounced so typing doesn't fire a request per keystroke.
   const [debouncedQuery, setDebouncedQuery] = useState("");
   useEffect(() => {
-    const handle = setTimeout(() => setDebouncedQuery(query), SEARCH_DEBOUNCE_MS);
+    const handle = setTimeout(
+      () => setDebouncedQuery(query),
+      SEARCH_DEBOUNCE_MS,
+    );
     return () => clearTimeout(handle);
   }, [query]);
 
@@ -31,6 +34,7 @@ export function useCollectionLibrary(tenantId: string) {
     const id = ++requestId.current;
     setLoading(true);
     getCollectionsPage(tenantId, {
+      includeAffiliate: true,
       limit: PAGE_SIZE,
       q: debouncedQuery || undefined,
       tag: tag || undefined,
@@ -55,6 +59,7 @@ export function useCollectionLibrary(tenantId: string) {
     const id = ++requestId.current;
     setLoadingMore(true);
     getCollectionsPage(tenantId, {
+      includeAffiliate: true,
       limit: PAGE_SIZE,
       cursor,
       q: debouncedQuery || undefined,

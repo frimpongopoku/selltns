@@ -144,7 +144,7 @@ export function CollectionsExplorer({ tenantId, tenant }: { tenantId: string; te
                     <div className="p-5 pb-3">
                       <p className="font-medium">{collection.title}</p>
                       <p className="mt-1 text-sm text-muted-foreground">
-                        {collection.products.length} products
+                        {collection.products.length} {collection.products.length === 1 ? "product" : "products"}
                         {collection.type === "PREORDER"
                           ? ` · ${
                               collection.depositType === "FULL"

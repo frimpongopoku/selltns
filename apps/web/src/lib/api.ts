@@ -251,6 +251,8 @@ export interface GetCollectionsPageParams {
   limit?: number;
   q?: string;
   tag?: string;
+  /** Count and show items resold from partner shops too, as the storefront does. */
+  includeAffiliate?: boolean;
 }
 export const getCollectionsPage = (tenantId: string, params: GetCollectionsPageParams = {}) => {
   const search = new URLSearchParams({ tenantId, paginate: "true" });
@@ -258,6 +260,7 @@ export const getCollectionsPage = (tenantId: string, params: GetCollectionsPageP
   if (params.limit) search.set("limit", String(params.limit));
   if (params.q) search.set("q", params.q);
   if (params.tag) search.set("tag", params.tag);
+  if (params.includeAffiliate) search.set("includeAffiliate", "true");
   return request<CollectionPage>(`/collections?${search.toString()}`);
 };
 export const getCollectionTags = (tenantId: string) =>
