@@ -24,6 +24,10 @@ import {
   LayoutGrid,
   MessageCircle,
   ChevronRight,
+  Bug,
+  Lightbulb,
+  HelpCircle,
+  Flag,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -1262,6 +1266,109 @@ function Trust({ step }: SceneProps) {
   );
 }
 
+/* ------------------------------------------------------ report a problem */
+
+const REPORT_KINDS: { label: string; icon: LucideIcon }[] = [
+  { label: "Something's broken", icon: Bug },
+  { label: "I have an idea", icon: Lightbulb },
+  { label: "A question", icon: HelpCircle },
+];
+
+function ReportAProblem({ step }: SceneProps) {
+  const ref = useStageRef();
+  const ph = useScenePhase(step, 3, ref);
+  const targets = ["report-link", "report-kind", "report-send"];
+  return (
+    <Stage stageRef={ref} label="Reporting a problem to the Selltns team">
+      <BrowserFrame url={step === 0 ? "selltns.com/admin" : "selltns.com/admin/feedback"}>
+        <AdminLayout active={step === 0 ? "dashboard" : undefined}>
+          {step === 0 && (
+            <>
+              <PageTitle>Home</PageTitle>
+              <div className="grid grid-cols-3 gap-[1.6cqw]">
+                {[0, 1, 2].map((i) => (
+                  <Card key={i} className="space-y-[1cqh]">
+                    <Line w={50} />
+                    <Line w={30} strong />
+                  </Card>
+                ))}
+              </div>
+              <div className="absolute bottom-[3cqh] left-[3cqw] space-y-[1cqh]">
+                {["Guides", "Help & support"].map((l) => (
+                  <Text key={l} className="block text-[2cqw] text-muted-foreground">{l}</Text>
+                ))}
+                <span
+                  data-cursor="report-link"
+                  className={cn(
+                    "inline-flex items-center gap-[0.8cqw] rounded-[0.8cqw] px-[0.6cqw] py-[0.3cqh] text-[2cqw] font-medium transition-colors duration-200",
+                    ph >= 1 ? "bg-accent text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  <Flag className="size-[2cqw]" />
+                  Report a problem
+                </span>
+              </div>
+            </>
+          )}
+          {step > 0 && (
+            <>
+              <PageTitle>Report a problem or share an idea</PageTitle>
+              <Card className="space-y-[1.6cqh]">
+                <div className="grid grid-cols-3 gap-[1cqw]">
+                  {REPORT_KINDS.map((k, i) => {
+                    const on = step === 2 || (ph >= 1 && i === 0);
+                    const selected = on && i === 0;
+                    return (
+                      <span
+                        key={k.label}
+                        data-cursor={i === 0 ? "report-kind" : undefined}
+                        className={cn(
+                          "flex items-center gap-[0.8cqw] rounded-[1cqw] border px-[1cqw] py-[1cqh] text-[1.8cqw] font-medium transition-colors duration-200",
+                          selected ? "border-primary bg-primary/5" : "text-muted-foreground",
+                        )}
+                      >
+                        <k.icon className={cn("size-[2cqw] shrink-0", selected && "text-primary")} />
+                        <span className="truncate">{k.label}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+                <div className="grid grid-cols-2 gap-[1.4cqw]">
+                  <Field label="Your name" value={<Text>Ama Owusu</Text>} />
+                  <Field label="Email" value={<Text>ama@gmail.com</Text>} />
+                </div>
+                <Field
+                  label="Tell us more"
+                  active={step === 1 && ph >= 1}
+                  value={
+                    <Text className="truncate">
+                      {step === 2 || ph >= 2 ? "The Confirm button does nothing on my phone" : ""}
+                    </Text>
+                  }
+                />
+                {step === 2 && (
+                  <div className="flex items-center gap-[1.6cqw]">
+                    <MockButton pressed={ph === 1}>
+                      <span data-cursor="report-send">Send</span>
+                    </MockButton>
+                    <Reveal show={ph >= 2} from="scale">
+                      <span className="inline-flex items-center gap-[0.8cqw] rounded-full bg-emerald-100 px-[1.6cqw] py-[0.6cqh] text-[2cqw] font-medium text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                        <Mail className="size-[2.2cqw]" />
+                        We&apos;ll email you when it&apos;s fixed
+                      </span>
+                    </Reveal>
+                  </div>
+                )}
+              </Card>
+            </>
+          )}
+        </AdminLayout>
+      </BrowserFrame>
+      <Cursor target={targets[step]} tap={ph === 1} />
+    </Stage>
+  );
+}
+
 /* ----------------------------------------------------------- new owners */
 
 function CreateStore({ step }: SceneProps) {
@@ -1862,6 +1969,7 @@ export const SCENES: Record<string, (props: SceneProps) => ReactNode> = {
   trust: Trust,
   "create-store": CreateStore,
   plans: Plans,
+  "report-a-problem": ReportAProblem,
   "how-to-order": HowToOrder,
   "track-and-pay": TrackAndPay,
   "cancel-or-change": CancelOrChange,

@@ -115,6 +115,20 @@ export const FAQS: Faq[] = [
 
   // ── Shop owners ─────────────────────────────────────────────
   {
+    id: "suggest-feature",
+    audience: "owner",
+    guide: "report-a-problem",
+    q: "Can I suggest a feature?",
+    a: "Yes. Tap Report a problem (it's in the More tab on your phone), pick I have an idea and tell us what you'd use it for. We'll email you if we build it.",
+  },
+  {
+    id: "report-privacy",
+    audience: "owner",
+    guide: "report-a-problem",
+    q: "Who can see what I report?",
+    a: "Only the Selltns team. If we track a fix in public, we only share a short description of the problem. Your name, email, shop and customers' details stay private.",
+  },
+  {
     id: "use-on-phone",
     audience: "owner",
     guide: "phone-admin",
@@ -209,8 +223,9 @@ export const FAQS: Faq[] = [
   {
     id: "something-broken",
     audience: "owner",
+    guide: "report-a-problem",
     q: "Something isn't working in my dashboard.",
-    a: "Message us from Help & support with what you were doing when it happened, and a screenshot if you can. That's the quickest way to get it fixed.",
+    a: "Tap Report a problem, pick Something's broken and say what you were doing when it happened. We can see which page you sent it from, and we'll email you when it's fixed.",
     covers: ["apps/web/src/components/help/help-center.tsx"],
   },
 ];

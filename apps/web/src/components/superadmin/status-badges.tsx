@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import type { VerificationRequestStatus } from "@/lib/superadmin-types";
+import type { SupportTicketKind, SupportTicketStatus, VerificationRequestStatus } from "@/lib/superadmin-types";
 
 // Status color meaning (verified=green, rejected=red, pending=amber) stays
 // constant everywhere in the app, storefront included — only the console's
@@ -20,4 +20,29 @@ const REQUEST_STATUS_CLASS: Record<VerificationRequestStatus, string> = {
 
 export function RequestStatusBadge({ status }: { status: VerificationRequestStatus }) {
   return <Badge className={REQUEST_STATUS_CLASS[status]}>{status}</Badge>;
+}
+
+const TICKET_STATUS: Record<SupportTicketStatus, { label: string; className: string }> = {
+  new: { label: "New", className: "border-transparent bg-amber-500/15 text-amber-400" },
+  in_progress: { label: "In progress", className: "border-transparent bg-sky-500/15 text-sky-400" },
+  done: { label: "Done", className: "border-transparent bg-emerald-500/15 text-emerald-400" },
+};
+
+export function TicketStatusBadge({ status }: { status: SupportTicketStatus }) {
+  const s = TICKET_STATUS[status] ?? TICKET_STATUS.new;
+  return <Badge className={s.className}>{s.label}</Badge>;
+}
+
+export const TICKET_KIND_LABEL: Record<SupportTicketKind, string> = {
+  bug: "Problem",
+  suggestion: "Idea",
+  question: "Question",
+};
+
+export function TicketKindBadge({ kind }: { kind: SupportTicketKind }) {
+  return (
+    <Badge variant="outline" className="font-normal">
+      {TICKET_KIND_LABEL[kind] ?? kind}
+    </Badge>
+  );
 }

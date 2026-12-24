@@ -191,7 +191,7 @@ export const GUIDES: Guide[] = [
       {
         title: "Everything else is under More",
         body: "Payment methods, collections, pre-orders, your store profile and theme, team, and every other setting are grouped on the More tab, with Visit storefront at the top.",
-        points: ["Guides, the tour and Help & support are at the bottom of More, next to Log out."],
+        points: ["Guides, the tour, Help & support and Report a problem are at the bottom of More, next to Log out."],
       },
     ],
     tips: [
@@ -685,6 +685,39 @@ export const GUIDES: Guide[] = [
         points: ["You'll get an email either way.", "Your requests and their status are listed under Your requests."],
       },
     ],
+  },
+  {
+    slug: "report-a-problem",
+    title: "Report a problem or share an idea",
+    summary: "Tell the Selltns team when something breaks or could be better.",
+    category: "Team & account",
+    covers: [
+      "apps/web/src/app/admin/(dashboard)/feedback/page.tsx",
+      "apps/web/src/components/help/support-contact-form.tsx",
+      "apps/api/src/support/",
+    ],
+    minutes: 1,
+    adminHref: "/admin/feedback",
+    adminLabel: "Open Report a problem",
+    steps: [
+      {
+        title: "Open Report a problem",
+        body: "In the sidebar, under the help links, tap Report a problem. On your phone it's in the More tab. Your name, email and shop are filled in for you.",
+      },
+      {
+        title: "Say what it is",
+        body: "Pick Something's broken, I have an idea or A question, then tell us more and tap Send.",
+        points: [
+          "For a problem, say what you tapped, what you expected and what happened instead.",
+          "We can see which page you sent it from, so you don't need to paste the link.",
+        ],
+      },
+      {
+        title: "We'll email you",
+        body: "We answer questions by email. For a problem or an idea, we email you when it's fixed or built.",
+      },
+    ],
+    tips: ["Customers can use the same form from your shop's Help page."],
   },
   {
     slug: "how-to-order",

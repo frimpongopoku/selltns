@@ -15,6 +15,11 @@ import type {
   PlatformPaymentMethod,
   UpgradeRequestListItem,
   UpgradeRequestStatus,
+  SupportTicket,
+  SupportTicketCounts,
+  SupportTicketDetail,
+  SupportTicketKind,
+  SupportTicketStatus,
 } from "./superadmin-types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4311";
@@ -65,3 +70,17 @@ export const listUpgradeRequests = (status?: UpgradeRequestStatus) =>
   serverSuperAdminRequest<UpgradeRequestListItem[]>(
     `/billing/requests${status ? `?status=${status}` : ""}`,
   );
+
+export const listSupportTickets = (filter: { status?: SupportTicketStatus; kind?: SupportTicketKind }) => {
+  const qs = new URLSearchParams();
+  if (filter.status) qs.set("status", filter.status);
+  if (filter.kind) qs.set("kind", filter.kind);
+  const q = qs.toString();
+  return serverSuperAdminRequest<SupportTicket[]>(`/support${q ? `?${q}` : ""}`);
+};
+export const getSupportTicketCounts = () =>
+  serverSuperAdminRequest<SupportTicketCounts>(`/support/counts`);
+// cache()'d — the page and its generateMetadata both read it.
+export const getSupportTicket = cache((id: string) =>
+  serverSuperAdminRequest<SupportTicketDetail>(`/support/${id}`),
+);

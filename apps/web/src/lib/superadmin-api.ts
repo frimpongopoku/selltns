@@ -1,4 +1,4 @@
-import type { PlatformPaymentMethod, SuperAdminAdmin } from "./superadmin-types";
+import type { PlatformPaymentMethod, SuperAdminAdmin, SupportTicketStatus } from "./superadmin-types";
 
 async function parseFailure(path: string, res: Response): Promise<never> {
   const body = await res.text();
@@ -97,4 +97,16 @@ export const setTenantPlan = (tenantId: string, plan: "FREE" | "GROWTH" | "PRO")
   superAdminRequest<{ ok: true }>(`/billing/tenants/${tenantId}/plan`, {
     method: "POST",
     body: JSON.stringify({ plan }),
+  });
+
+// Support inbox
+export const setSupportTicketStatus = (id: string, status: SupportTicketStatus) =>
+  superAdminRequest<{ ok: true; notified: boolean }>(`/support/${id}/status`, {
+    method: "POST",
+    body: JSON.stringify({ status }),
+  });
+export const sendSupportTicketToGithub = (id: string, input: { title: string; body: string }) =>
+  superAdminRequest<{ number: number; url: string }>(`/support/${id}/github`, {
+    method: "POST",
+    body: JSON.stringify(input),
   });

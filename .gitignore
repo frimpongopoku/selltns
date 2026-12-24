@@ -15,3 +15,4 @@ skills-lock.json
 .agents/skills/design-taste-frontend/SKILL.md
 .claude/skills/design-taste-frontend
 apps/web/.env.local.example
+.env.tickets

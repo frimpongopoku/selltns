@@ -82,3 +82,33 @@ export interface UpgradeRequestListItem {
   reviewedAt: string | null;
   tenant: { name: string; slug: string; plan: PlanTier };
 }
+
+// Support inbox — reports from the help form, as tickets.
+export type SupportTicketKind = "bug" | "suggestion" | "question";
+export type SupportTicketStatus = "new" | "in_progress" | "done";
+
+export interface SupportTicket {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  pageUrl: string;
+  tenantId: string | null;
+  tenant: { id: string; name: string; slug: string } | null;
+  audience: "platform" | "biibisoft";
+  kind: SupportTicketKind;
+  status: SupportTicketStatus;
+  userAgent: string;
+  githubIssueNumber: number | null;
+  githubIssueUrl: string | null;
+  resolvedAt: string | null;
+  createdAt: string;
+}
+
+export interface SupportTicketDetail extends SupportTicket {
+  githubConfigured: boolean;
+  githubRepo: string | null;
+  githubDraft: { title: string; body: string };
+}
+
+export type SupportTicketCounts = Record<SupportTicketStatus, number>;

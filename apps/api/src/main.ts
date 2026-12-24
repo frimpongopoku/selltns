@@ -28,7 +28,11 @@ function checkRequiredEnv() {
 
 async function bootstrap() {
   checkRequiredEnv();
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  // rawBody: GitHub's webhook signature is over the exact bytes it sent
+  // (see support.controller.ts githubWebhook) — JSON parsing still runs.
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    rawBody: true,
+  });
   // Baseline security headers (X-Content-Type-Options, X-Frame-Options,
   // Referrer-Policy, HSTS, etc.) on every response. CSP is scoped to what
   // this API's two hand-rendered HTML pages (/ and /health) actually use —

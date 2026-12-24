@@ -657,8 +657,21 @@ model SupportMessage {
   // the footer's "Contact the Biibisoft team" entry point — same pipeline,
   // different destination inbox (see SupportService.submit()).
   audience  String   @default("platform")
+  // What the sender says it is: "bug", "suggestion" or "question".
+  kind      String   @default("question")
+  // Ticket workflow in the superadmin Support inbox: "new", "in_progress"
+  // or "done". A linked GitHub issue closing moves it to "done".
+  status    String   @default("new")
+  userAgent String   @default("") @map("user_agent")
+  // Set when a superadmin sends a cleaned-up, public copy to GitHub Issues.
+  githubIssueNumber Int?    @map("github_issue_number")
+  githubIssueUrl    String? @map("github_issue_url")
+  resolvedAt DateTime? @map("resolved_at")
   createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
 
+  @@index([status, createdAt])
+  @@index([githubIssueNumber])
   @@map("support_messages")
 }
 

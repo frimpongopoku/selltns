@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ExternalLink, LogOut, Store, LifeBuoy, BookOpen, Compass } from "lucide-react";
+import { ExternalLink, LogOut, Store, LifeBuoy, BookOpen, Compass, Flag } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { AdminNavLinks } from "./admin-nav-links";
@@ -87,6 +87,10 @@ export function HelpLinks({ onNavigate }: { onNavigate?: () => void }) {
       <Link href="/help" target="_blank" className={item}>
         <LifeBuoy className="h-3.5 w-3.5" />
         Help & support
+      </Link>
+      <Link href="/admin/feedback" className={item} onClick={onNavigate}>
+        <Flag className="h-3.5 w-3.5" />
+        Report a problem
       </Link>
     </div>
   );

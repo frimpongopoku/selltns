@@ -619,6 +619,8 @@ export const submitSupportMessage = (input: {
   // "platform" (default) = the site's Help/Support form; "biibisoft" = the
   // storefront footer's "Contact the Biibisoft team" entry point.
   audience?: "platform" | "biibisoft";
+  // What it is — sorts it in the superadmin Support inbox.
+  kind?: "bug" | "suggestion" | "question";
   honeypot?: string;
   formRenderedAt?: number;
 }) =>
