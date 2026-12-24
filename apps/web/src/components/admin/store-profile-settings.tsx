@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SocialIcon, SOCIAL_LABELS, type SocialNetwork } from "@/components/storefront/social-icons";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { ImageIcon, MessageCircle, MessageCircleHeart, Phone, Store, UserRound } from "lucide-react";
@@ -93,10 +94,89 @@ export function StoreProfileSettings({ tenant }: { tenant: Tenant }) {
         </div>
       </Card>
 
+      <SocialLinksCard tenant={tenant} />
       <OwnershipInfoCard tenant={tenant} />
       <ContactSectionCard tenant={tenant} />
       <BespokeRequestsCard tenant={tenant} />
     </div>
+  );
+}
+
+const SOCIAL_FIELDS: { network: SocialNetwork; placeholder: string }[] = [
+  { network: "instagram", placeholder: "@yourshop or instagram.com/yourshop" },
+  { network: "tiktok", placeholder: "@yourshop or tiktok.com/@yourshop" },
+  { network: "facebook", placeholder: "facebook.com/yourshop" },
+  { network: "x", placeholder: "@yourshop or x.com/yourshop" },
+];
+
+function SocialLinksCard({ tenant }: { tenant: Tenant }) {
+  const router = useRouter();
+  const initial = (n: SocialNetwork) => (tenant.socialLinks?.[n] ? `@${tenant.socialLinks[n]}` : "");
+  const [values, setValues] = useState<Record<SocialNetwork, string>>({
+    instagram: initial("instagram"),
+    tiktok: initial("tiktok"),
+    facebook: initial("facebook"),
+    x: initial("x"),
+  });
+  const [saving, setSaving] = useState(false);
+  const dirty = SOCIAL_FIELDS.some(({ network }) => values[network] !== initial(network));
+
+  async function handleSave() {
+    setSaving(true);
+    try {
+      const updated = await updateTenantProfile(tenant.id, {
+        socialLinks: Object.fromEntries(
+          SOCIAL_FIELDS.map(({ network }) => [network, values[network].trim() || null]),
+        ),
+      });
+      setValues({
+        instagram: updated.socialLinks?.instagram ? `@${updated.socialLinks.instagram}` : "",
+        tiktok: updated.socialLinks?.tiktok ? `@${updated.socialLinks.tiktok}` : "",
+        facebook: updated.socialLinks?.facebook ? `@${updated.socialLinks.facebook}` : "",
+        x: updated.socialLinks?.x ? `@${updated.socialLinks.x}` : "",
+      });
+      toast.success("Social links saved");
+      router.refresh();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Couldn't save your social links.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <Card className="p-5">
+      <p className="text-sm font-medium">Social media</p>
+      <p className="mt-1 text-xs text-muted-foreground">
+        Shown as icons at the bottom of your storefront. Paste a link or type your username. Leave blank to hide one.
+      </p>
+      <div className="mt-3 flex flex-col gap-3">
+        {SOCIAL_FIELDS.map(({ network, placeholder }) => (
+          <div key={network}>
+            <Label htmlFor={`social-${network}`} className="flex items-center gap-1.5">
+              <SocialIcon network={network} className="h-3.5 w-3.5" />
+              {SOCIAL_LABELS[network]}
+            </Label>
+            <Input
+              id={`social-${network}`}
+              className="mt-1.5"
+              placeholder={placeholder}
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              maxLength={200}
+              value={values[network]}
+              onChange={(e) => setValues((v) => ({ ...v, [network]: e.target.value }))}
+            />
+          </div>
+        ))}
+        <div>
+          <Button onClick={handleSave} disabled={!dirty || saving}>
+            {saving ? "Saving…" : "Save"}
+          </Button>
+        </div>
+      </div>
+    </Card>
   );
 }
 

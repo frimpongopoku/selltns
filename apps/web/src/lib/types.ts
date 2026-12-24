@@ -46,6 +46,8 @@ export interface Tenant {
   domainVerified: boolean;
   phoneNumber: string | null;
   whatsappNumber: string | null;
+  /** Handles only, e.g. { instagram: "facinated" }. Shown in the storefront footer. */
+  socialLinks?: Partial<Record<"instagram" | "tiktok" | "facebook" | "x", string>>;
   ownerDisplayName: string;
   ownerTitle: string;
   ownerBio: string;

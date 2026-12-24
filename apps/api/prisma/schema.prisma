@@ -96,6 +96,10 @@ model Tenant {
   // actually watch WhatsApp on. Either, both, or neither may be set.
   phoneNumber                String?  @map("phone_number")
   whatsappNumber             String?  @map("whatsapp_number")
+  // Social profiles shown as icons in the storefront footer:
+  // { instagram?, tiktok?, facebook?, x? } — handles only (no @, no URL),
+  // see tenants.service.ts normalizeSocialLinks.
+  socialLinks                Json     @default("{}") @map("social_links")
   ownerDisplayName           String   @default("") @map("owner_display_name")
   ownerTitle                 String   @default("") @map("owner_title")
   ownerBio                   String   @default("") @map("owner_bio")

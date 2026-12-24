@@ -10,6 +10,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { TenantsService } from './tenants.service';
+import type { SocialNetwork } from './tenants.service';
 import type { ThemeTokens } from '../common/types';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
@@ -107,6 +108,7 @@ export class TenantsController {
       phoneNumber?: string | null;
       whatsappNumber?: string | null;
       logoUrl?: string | null;
+      socialLinks?: Partial<Record<SocialNetwork, string | null>>;
     },
   ) {
     this.assertOwnTenant(id, user);
@@ -175,7 +177,8 @@ export class TenantsController {
   updateContactSection(
     @Param('id') id: string,
     @CurrentUser() user: SessionPayload,
-    @Body() body: { contactEmail?: string | null; contactSectionVisible?: boolean },
+    @Body()
+    body: { contactEmail?: string | null; contactSectionVisible?: boolean },
   ) {
     this.assertOwnTenant(id, user);
     return this.tenantsService.updateContactSection(id, body);

@@ -72,14 +72,21 @@ export class TenantsService {
       phoneNumber?: string | null;
       whatsappNumber?: string | null;
       logoUrl?: string | null;
+      socialLinks?: Partial<Record<SocialNetwork, string | null>>;
     },
   ): Promise<Tenant> {
+    const socialLinks =
+      input.socialLinks === undefined
+        ? undefined
+        : normalizeSocialLinks(input.socialLinks);
     const name = input.name?.trim();
     if (input.name !== undefined && !name) {
       throw new BadRequestException('Store name is required.');
     }
     if (name && name.length > 100) {
-      throw new BadRequestException('Store name must be 100 characters or fewer.');
+      throw new BadRequestException(
+        'Store name must be 100 characters or fewer.',
+      );
     }
     const tenant = await this.prisma.tenant
       .update({
@@ -89,6 +96,7 @@ export class TenantsService {
           phoneNumber: input.phoneNumber,
           whatsappNumber: input.whatsappNumber,
           logoUrl: input.logoUrl,
+          socialLinks,
         },
       })
       .catch(() => {
@@ -169,7 +177,10 @@ export class TenantsService {
     return tenant as unknown as Tenant;
   }
 
-  async updateBespokeRequests(tenantId: string, enabled: boolean): Promise<Tenant> {
+  async updateBespokeRequests(
+    tenantId: string,
+    enabled: boolean,
+  ): Promise<Tenant> {
     const tenant = await this.prisma.tenant
       .update({
         where: { id: tenantId },
@@ -276,4 +287,68 @@ export class TenantsService {
       throw new NotFoundException(`No verified store for host "${host}"`);
     return tenant;
   }
+}
+
+export const SOCIAL_NETWORKS = [
+  'instagram',
+  'tiktok',
+  'facebook',
+  'x',
+] as const;
+export type SocialNetwork = (typeof SOCIAL_NETWORKS)[number];
+
+const SOCIAL_HOSTS: Record<SocialNetwork, RegExp> = {
+  instagram: /(^|\.)instagram\.com$/,
+  tiktok: /(^|\.)tiktok\.com$/,
+  facebook: /(^|\.)(facebook|fb)\.com$/,
+  x: /(^|\.)(x|twitter)\.com$/,
+};
+
+/**
+ * Turns whatever the owner pasted — "@facinated", "facinated",
+ * "https://www.instagram.com/facinated/?hl=en", "tiktok.com/@facinated" —
+ * into the bare handle. Blank removes the link.
+ */
+export function normalizeSocialLinks(
+  input: Partial<Record<SocialNetwork, string | null>>,
+): Partial<Record<SocialNetwork, string>> {
+  const out: Partial<Record<SocialNetwork, string>> = {};
+  for (const network of SOCIAL_NETWORKS) {
+    const raw = input[network]?.trim();
+    if (!raw) continue;
+    let handle = raw;
+    if (/[./]/.test(raw) && !/^@?[\w.]+$/.test(raw)) {
+      let url: URL;
+      try {
+        url = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+      } catch {
+        throw new BadRequestException(
+          `That ${label(network)} link doesn't look right.`,
+        );
+      }
+      if (!SOCIAL_HOSTS[network].test(url.hostname.toLowerCase())) {
+        throw new BadRequestException(`That link isn't for ${label(network)}.`);
+      }
+      const first = url.pathname.split('/').filter(Boolean)[0] ?? '';
+      handle =
+        first === 'profile.php' ? (url.searchParams.get('id') ?? '') : first;
+    }
+    handle = handle.replace(/^@/, '');
+    if (!/^[\w.]{1,60}$/.test(handle)) {
+      throw new BadRequestException(
+        `That ${label(network)} username doesn't look right.`,
+      );
+    }
+    out[network] = handle;
+  }
+  return out;
+}
+
+function label(network: SocialNetwork) {
+  return {
+    instagram: 'Instagram',
+    tiktok: 'TikTok',
+    facebook: 'Facebook',
+    x: 'X',
+  }[network];
 }

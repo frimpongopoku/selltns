@@ -10,6 +10,7 @@ import { BUILD_LABEL } from "@/lib/build-info";
 import { ContactBiibisoftDialog, BIIBISOFT_CONTACT_EMAIL } from "./contact-biibisoft-dialog";
 import { ContactSection } from "./contact-section";
 import { APP_DOMAIN } from "@/lib/app-domain";
+import { SOCIAL_LABELS, SocialIcon, socialUrl, type SocialNetwork } from "./social-icons";
 
 function AffiliateShopList({ label, shops }: { label: string; shops: { id: string; name: string; slug: string }[] }) {
   if (shops.length === 0) return null;
@@ -57,6 +58,9 @@ export function SiteFooter({
   const collectionsHref = useStoreHref("/collections");
   const storyHref = useStoreHref("/story");
   const helpHref = useStoreHref("/help");
+  const socials = (["instagram", "tiktok", "facebook", "x"] as const)
+    .map((n) => [n, tenant.socialLinks?.[n]] as const)
+    .filter((e): e is readonly [SocialNetwork, string] => !!e[1]);
 
   return (
     <footer className="mt-auto border-t border-[var(--store-border)] bg-[var(--store-bg)]">
@@ -75,6 +79,24 @@ export function SiteFooter({
             <p className="store-muted mt-3 max-w-xs text-sm leading-relaxed">
               {tenant.footerTagline}
             </p>
+            {socials.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-1">
+                {socials.map(([network, handle]) => (
+                  <li key={network}>
+                    <a
+                      href={socialUrl(network, handle)}
+                      target="_blank"
+                      rel="noreferrer me"
+                      aria-label={`${tenant.name} on ${SOCIAL_LABELS[network]}`}
+                      title={`${SOCIAL_LABELS[network]} · @${handle}`}
+                      className="store-muted flex size-10 items-center justify-center rounded-full transition-colors hover:bg-[var(--store-border)] hover:text-[var(--store-primary)]"
+                    >
+                      <SocialIcon network={network} className="size-[18px]" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <div className="flex gap-12 text-sm sm:gap-16">
             <div className="flex flex-col gap-3">

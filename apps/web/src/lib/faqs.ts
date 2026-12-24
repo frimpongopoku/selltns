@@ -115,6 +115,13 @@ export const FAQS: Faq[] = [
 
   // ── Shop owners ─────────────────────────────────────────────
   {
+    id: "social-links",
+    audience: "owner",
+    guide: "getting-started",
+    q: "How do I add my Instagram or TikTok to my shop?",
+    a: "Settings → Store profile → Social media. Paste the link to your profile or type your username, then tap Save. The icons appear at the bottom of every page of your shop.",
+  },
+  {
     id: "collection-order",
     audience: "owner",
     guide: "collections",

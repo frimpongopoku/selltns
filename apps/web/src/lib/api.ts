@@ -121,6 +121,8 @@ export const updateTenantProfile = (
     phoneNumber?: string | null;
     whatsappNumber?: string | null;
     logoUrl?: string | null;
+    /** Paste a link or a handle; blank removes it. */
+    socialLinks?: Partial<Record<"instagram" | "tiktok" | "facebook" | "x", string | null>>;
   },
 ) =>
   adminRequest<Tenant>(`/tenants/${tenantId}/profile`, {

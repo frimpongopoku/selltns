@@ -104,6 +104,7 @@ export const GUIDES: Guide[] = [
       "apps/web/src/app/admin/(dashboard)/page.tsx",
       "apps/web/src/components/admin/getting-started.tsx",
       "apps/web/src/components/admin/store-profile-settings.tsx",
+      "apps/web/src/components/storefront/social-icons.tsx",
       "apps/web/src/components/admin/tour/product-tour.tsx",
     ],
     minutes: 5,
@@ -118,6 +119,7 @@ export const GUIDES: Guide[] = [
         points: [
           "Go to Settings → Store profile.",
           "Upload your logo and add a phone or WhatsApp number.",
+          "Under Social media, paste your Instagram, TikTok, Facebook or X link. They show as icons at the bottom of your shop.",
           "Add a short note about who runs the shop, if you like.",
         ],
       },
