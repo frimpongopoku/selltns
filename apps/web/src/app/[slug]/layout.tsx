@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { writtenPolicies } from "@/lib/policies";
 import type { Metadata } from "next";
 import * as Sentry from "@sentry/nextjs";
 import { getAffiliatePublicSummary, getCollections, getStoryBlocks, getTenantBySlug } from "@/lib/api";
@@ -57,7 +58,16 @@ export default async function StorefrontLayout({
   // contact section gets pre-obscured tokens instead (see lib/phone.ts) —
   // decoded client-side only, after mount, so a bot fetching the page
   // source never sees the raw number or email.
-  const publicTenant = { ...tenant, phoneNumber: null, whatsappNumber: null, contactEmail: null };
+  // Policy texts can be long and only their own pages need them; the
+  // footer just needs to know which exist.
+  const policyKinds = writtenPolicies(tenant.policies);
+  const publicTenant = {
+    ...tenant,
+    phoneNumber: null,
+    whatsappNumber: null,
+    contactEmail: null,
+    policies: undefined,
+  };
   const phoneNumberEncoded = tenant.phoneNumber ? obscurePhone(tenant.phoneNumber) : null;
   const whatsappNumberEncoded = tenant.whatsappNumber
     ? obscurePhone(tenant.whatsappNumber)
@@ -79,6 +89,7 @@ export default async function StorefrontLayout({
             hasStory={hasStory}
             hasCollections={hasCollections}
             affiliateSummary={affiliateSummary}
+            policyKinds={policyKinds}
             contactSectionVisible={tenant.contactSectionVisible}
             phoneNumberEncoded={phoneNumberEncoded}
             whatsappNumberEncoded={whatsappNumberEncoded}

@@ -106,6 +106,10 @@ model Tenant {
   seoTitle                   String   @default("") @map("seo_title")
   seoDescription             String   @default("") @map("seo_description")
   shareImage                 String?  @map("share_image")
+  // The shop's own policy pages (Configure pages → Policies):
+  // { delivery?, privacy?, terms? } as plain text, shown at
+  // /policies/<kind> on the storefront. Missing = no page.
+  policies                   Json     @default("{}")
   ownerDisplayName           String   @default("") @map("owner_display_name")
   ownerTitle                 String   @default("") @map("owner_title")
   ownerBio                   String   @default("") @map("owner_bio")

@@ -161,6 +161,14 @@ export const updateTenantStorefrontCopy = (
     method: "PATCH",
     body: JSON.stringify(input),
   });
+export const updateTenantPolicies = (
+  tenantId: string,
+  input: Partial<Record<"delivery" | "privacy" | "terms", string>>,
+) =>
+  adminRequest<Tenant>(`/tenants/${tenantId}/policies`, {
+    method: "PATCH",
+    body: JSON.stringify(input),
+  });
 export const updateAffiliateDisclosure = (tenantId: string, visible: boolean) =>
   adminRequest<Tenant>(`/tenants/${tenantId}/affiliate-disclosure`, {
     method: "PATCH",

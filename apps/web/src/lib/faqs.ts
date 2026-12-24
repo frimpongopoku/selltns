@@ -115,6 +115,13 @@ export const FAQS: Faq[] = [
 
   // ── Shop owners ─────────────────────────────────────────────
   {
+    id: "policies",
+    audience: "owner",
+    guide: "storefront",
+    q: "How do I add a delivery, returns or privacy page?",
+    a: "Configure pages → Policies. Write your delivery & returns, privacy policy and terms, or start from an example and change it. Each one you save gets its own page, linked at the bottom of your shop. Until you write a privacy policy, the Privacy link shows Selltns' policy.",
+  },
+  {
     id: "spreadsheet",
     audience: "owner",
     guide: "add-products",

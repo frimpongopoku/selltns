@@ -549,6 +549,8 @@ export const GUIDES: Guide[] = [
       "apps/web/src/components/admin/theme-picker.tsx",
       "apps/web/src/components/admin/storefront-copy-editor.tsx",
       "apps/web/src/components/admin/story-editor.tsx",
+      "apps/web/src/components/admin/policies-editor.tsx",
+      "apps/web/src/lib/policies.ts",
       "apps/web/src/app/admin/(dashboard)/configure/page.tsx",
     ],
     minutes: 3,
@@ -563,6 +565,9 @@ export const GUIDES: Guide[] = [
       {
         title: "Write your homepage wording",
         body: "Configure pages → Storefront copy. Set the tagline under your shop name and the line in your footer.",
+        points: [
+          "Configure pages → Policies: write your delivery & returns, privacy and terms. Each becomes a page linked at the bottom of your shop. Start from an example and make it yours.",
+        ],
       },
       {
         title: "Tell your story",

@@ -52,6 +52,8 @@ export interface Tenant {
   seoTitle?: string;
   seoDescription?: string;
   shareImage?: string | null;
+  /** The shop's own Delivery, Privacy and Terms pages, as plain text. */
+  policies?: Partial<Record<"delivery" | "privacy" | "terms", string>>;
   ownerDisplayName: string;
   ownerTitle: string;
   ownerBio: string;

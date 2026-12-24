@@ -10,7 +10,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { TenantsService } from './tenants.service';
-import type { SocialNetwork } from './tenants.service';
+import type { PolicyKind, SocialNetwork } from './tenants.service';
 import type { ThemeTokens } from '../common/types';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
@@ -130,6 +130,20 @@ export class TenantsController {
   ) {
     this.assertOwnTenant(id, user);
     return this.tenantsService.updateStorefrontCopy(id, body);
+  }
+
+  // The shop's Delivery, Privacy and Terms pages — storefront content, same
+  // roles as the storefront copy.
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('OWNER', 'MANAGER')
+  @Patch(':id/policies')
+  updatePolicies(
+    @Param('id') id: string,
+    @CurrentUser() user: SessionPayload,
+    @Body() body: Partial<Record<PolicyKind, unknown>>,
+  ) {
+    this.assertOwnTenant(id, user);
+    return this.tenantsService.updatePolicies(id, body);
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)

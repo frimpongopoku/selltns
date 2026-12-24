@@ -132,7 +132,14 @@ export class TenantsService {
     const tenant = await this.prisma.tenant
       .update({
         where: { id: tenantId },
-        data: input,
+        // Only these fields: the body comes straight from the request, and
+        // passing it through whole would let it set any tenant column.
+        data: {
+          ownerDisplayName: text(input.ownerDisplayName, 'Name', 200),
+          ownerTitle: text(input.ownerTitle, 'Title', 200),
+          ownerBio: text(input.ownerBio, 'Bio', 5000),
+          ownerInfoVisible: bool(input.ownerInfoVisible),
+        },
       })
       .catch(() => {
         throw new NotFoundException(`Tenant ${tenantId} not found`);
@@ -154,7 +161,10 @@ export class TenantsService {
     const tenant = await this.prisma.tenant
       .update({
         where: { id: tenantId },
-        data: { ...input, contactEmail },
+        data: {
+          contactEmail,
+          contactSectionVisible: bool(input.contactSectionVisible),
+        },
       })
       .catch(() => {
         throw new NotFoundException(`Tenant ${tenantId} not found`);
@@ -169,11 +179,41 @@ export class TenantsService {
     const tenant = await this.prisma.tenant
       .update({
         where: { id: tenantId },
-        data: input,
+        data: {
+          heroTagline: text(input.heroTagline, 'Homepage tagline', 500),
+          footerTagline: text(input.footerTagline, 'Footer line', 500),
+        },
       })
       .catch(() => {
         throw new NotFoundException(`Tenant ${tenantId} not found`);
       });
+    return tenant as unknown as Tenant;
+  }
+
+  /** Sets any of the shop's policy texts; blank removes that page. */
+  async updatePolicies(
+    tenantId: string,
+    input: Partial<Record<PolicyKind, unknown>>,
+  ): Promise<Tenant> {
+    const current = await this.prisma.tenant.findUnique({
+      where: { id: tenantId },
+      select: { policies: true },
+    });
+    if (!current) throw new NotFoundException(`Tenant ${tenantId} not found`);
+    const policies: Partial<Record<PolicyKind, string>> = {
+      ...(current.policies as Partial<Record<PolicyKind, string>>),
+    };
+    for (const kind of POLICY_KINDS) {
+      const value = text(input?.[kind], 'A policy', MAX_POLICY_LENGTH);
+      if (value === undefined) continue;
+      const trimmed = value.trim();
+      if (trimmed) policies[kind] = trimmed;
+      else delete policies[kind];
+    }
+    const tenant = await this.prisma.tenant.update({
+      where: { id: tenantId },
+      data: { policies },
+    });
     return tenant as unknown as Tenant;
   }
 
@@ -367,3 +407,29 @@ function label(network: SocialNetwork) {
     x: 'X',
   }[network];
 }
+
+/** A string field from a request body: undefined if absent, else checked. */
+function text(value: unknown, label: string, max: number): string | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'string') {
+    throw new BadRequestException(`${label} must be text.`);
+  }
+  if (value.length > max) {
+    throw new BadRequestException(
+      `${label} must be ${max} characters or fewer.`,
+    );
+  }
+  return value;
+}
+
+function bool(value: unknown): boolean | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'boolean') {
+    throw new BadRequestException('Expected true or false.');
+  }
+  return value;
+}
+
+export const POLICY_KINDS = ['delivery', 'privacy', 'terms'] as const;
+export type PolicyKind = (typeof POLICY_KINDS)[number];
+const MAX_POLICY_LENGTH = 20_000;

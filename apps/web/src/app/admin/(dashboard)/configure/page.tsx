@@ -3,6 +3,7 @@ import { getStoryBlocks } from "@/lib/api";
 import { getMe } from "@/lib/get-me";
 import { requireRole } from "@/lib/require-role";
 import { StoryEditor } from "@/components/admin/story-editor";
+import { PoliciesEditor } from "@/components/admin/policies-editor";
 import { StorefrontCopyEditor } from "@/components/admin/storefront-copy-editor";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { GuideLink } from "@/components/guides/guide-link";
@@ -30,6 +31,7 @@ export default async function AdminConfigurePage() {
           <TabsList>
             <TabsTrigger value="copy">Storefront copy</TabsTrigger>
             <TabsTrigger value="story">Story page</TabsTrigger>
+            <TabsTrigger value="policies">Policies</TabsTrigger>
           </TabsList>
 
           <TabsContent value="copy" className="mt-6">
@@ -43,6 +45,10 @@ export default async function AdminConfigurePage() {
               story.
             </p>
             <StoryEditor tenantId={me.tenant.id} blocks={blocks} />
+          </TabsContent>
+
+          <TabsContent value="policies" className="mt-6">
+            <PoliciesEditor tenant={me.tenant} />
           </TabsContent>
         </Tabs>
       </div>

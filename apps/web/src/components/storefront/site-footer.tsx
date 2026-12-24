@@ -10,6 +10,7 @@ import { BUILD_LABEL } from "@/lib/build-info";
 import { ContactBiibisoftDialog, BIIBISOFT_CONTACT_EMAIL } from "./contact-biibisoft-dialog";
 import { ContactSection } from "./contact-section";
 import { APP_DOMAIN } from "@/lib/app-domain";
+import { POLICIES, type PolicyKind } from "@/lib/policies";
 import { SOCIAL_LABELS, SocialIcon, socialUrl, type SocialNetwork } from "./social-icons";
 
 function AffiliateShopList({ label, shops }: { label: string; shops: { id: string; name: string; slug: string }[] }) {
@@ -39,6 +40,7 @@ export function SiteFooter({
   hasStory,
   hasCollections,
   affiliateSummary,
+  policyKinds = [],
   contactSectionVisible,
   phoneNumberEncoded,
   whatsappNumberEncoded,
@@ -48,6 +50,8 @@ export function SiteFooter({
   hasStory: boolean;
   hasCollections: boolean;
   affiliateSummary?: AffiliatePublicSummary;
+  /** The shop's own policy pages that exist (see lib/policies.ts). */
+  policyKinds?: PolicyKind[];
   contactSectionVisible?: boolean;
   phoneNumberEncoded?: string | null;
   whatsappNumberEncoded?: string | null;
@@ -58,6 +62,7 @@ export function SiteFooter({
   const collectionsHref = useStoreHref("/collections");
   const storyHref = useStoreHref("/story");
   const helpHref = useStoreHref("/help");
+  const policyBase = useStoreHref("/policies");
   const socials = (["instagram", "tiktok", "facebook", "x"] as const)
     .map((n) => [n, tenant.socialLinks?.[n]] as const)
     .filter((e): e is readonly [SocialNetwork, string] => !!e[1]);
@@ -80,7 +85,7 @@ export function SiteFooter({
               {tenant.footerTagline}
             </p>
             {socials.length > 0 && (
-              <ul className="mt-4 flex flex-wrap gap-1">
+              <ul className="mt-4 -ml-2.5 flex flex-wrap gap-1">
                 {socials.map(([network, handle]) => (
                   <li key={network}>
                     <a
@@ -120,11 +125,26 @@ export function SiteFooter({
               <Link href={helpHref} className="transition-colors hover:text-[var(--store-primary)]">
                 Help
               </Link>
-              {/* Absolute: on a shop's own domain, /privacy would be that
-                  domain's (non-existent) page, not Selltns' policy. */}
-              <a href={`https://${APP_DOMAIN}/privacy`} className="transition-colors hover:text-[var(--store-primary)]">
-                Privacy
-              </a>
+              {POLICIES.filter((p) => p.kind !== "privacy" && policyKinds.includes(p.kind)).map((p) => (
+                <Link
+                  key={p.kind}
+                  href={`${policyBase}/${p.kind}`}
+                  className="transition-colors hover:text-[var(--store-primary)]"
+                >
+                  {p.footer}
+                </Link>
+              ))}
+              {policyKinds.includes("privacy") ? (
+                <Link href={`${policyBase}/privacy`} className="transition-colors hover:text-[var(--store-primary)]">
+                  Privacy
+                </Link>
+              ) : (
+                // The shop hasn't written one: Selltns' policy, by full URL
+                // so it doesn't 404 on the shop's own domain.
+                <a href={`https://${APP_DOMAIN}/privacy`} className="transition-colors hover:text-[var(--store-primary)]">
+                  Privacy
+                </a>
+              )}
               <span className="store-muted">
                 {tenant.customDomain && tenant.domainVerified
                   ? tenant.customDomain
