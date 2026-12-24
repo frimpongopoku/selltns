@@ -16,19 +16,29 @@ import type { Product } from "@/lib/types";
 import { MAX_OPTIONS } from "@/lib/item-options";
 
 import { priceInput, toPesewas } from "@/lib/money";
+import { ChevronDown } from "lucide-react";
+import { SearchSharingFields } from "@/components/admin/search-sharing-fields";
+import { productShareDescription } from "@/lib/share-text";
 export function ProductForm({
   tenantId,
   product,
   onSaved,
+  shopName,
+  shareDomain = "selltns.com",
 }: {
   tenantId: string;
   product?: Product;
+  /** For the link-preview card in Search & sharing. */
+  shopName?: string;
+  shareDomain?: string;
   /** When provided, called instead of navigating to the products list on success. */
   onSaved?: (saved: Product) => void;
 }) {
   const router = useRouter();
   const [title, setTitle] = useState(product?.title ?? "");
   const [description, setDescription] = useState(product?.description ?? "");
+  const [seoTitle, setSeoTitle] = useState(product?.seoTitle ?? "");
+  const [seoDescription, setSeoDescription] = useState(product?.seoDescription ?? "");
   const [price, setPrice] = useState(priceInput(product?.price));
   const [onSale, setOnSale] = useState(product?.discountPrice != null);
   const [discountPrice, setDiscountPrice] = useState(priceInput(product?.discountPrice));
@@ -46,6 +56,8 @@ export function ProductForm({
   const [sizes, setSizes] = useState<string[]>(product?.sizes ?? []);
   const [colors, setColors] = useState<string[]>(product?.colors ?? []);
   const [saving, setSaving] = useState(false);
+  const numericPreviewPrice = toPesewas(price);
+  const numericPreviewDiscount = toPesewas(discountPrice);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -71,6 +83,8 @@ export function ProductForm({
     const payload = {
       title,
       description,
+      seoTitle,
+      seoDescription,
       price: numericPrice,
       discountPrice: numericDiscountPrice,
       affiliatePrice: numericAffiliatePrice,
@@ -288,6 +302,36 @@ export function ProductForm({
           </div>
         )}
       </div>
+
+      <details className="group rounded-lg border" open={!!(seoTitle || seoDescription) || undefined}>
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
+          <span>
+            Search &amp; sharing
+            <span className="block text-xs font-normal text-muted-foreground">
+              What Google and shared links show for this product.
+            </span>
+          </span>
+          <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="border-t p-3.5">
+          <SearchSharingFields
+            idPrefix="product"
+            title={seoTitle}
+            description={seoDescription}
+            onTitleChange={setSeoTitle}
+            onDescriptionChange={setSeoDescription}
+            fallbackTitle={title.trim() || "Your product name"}
+            fallbackDescription={productShareDescription({
+              price: numericPreviewPrice,
+              salePrice: onSale ? numericPreviewDiscount : null,
+              description,
+              shopName: shopName ?? "your shop",
+            })}
+            image={images[0]}
+            domain={shareDomain}
+          />
+        </div>
+      </details>
 
       <div className="flex items-start gap-3">
         <Switch checked={isActive} onCheckedChange={setIsActive} className="mt-0.5" />

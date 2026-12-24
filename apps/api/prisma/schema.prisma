@@ -100,6 +100,12 @@ model Tenant {
   // { instagram?, tiktok?, facebook?, x? } — handles only (no @, no URL),
   // see tenants.service.ts normalizeSocialLinks.
   socialLinks                Json     @default("{}") @map("social_links")
+  // Search & sharing (Settings → Store profile): what Google and link
+  // previews show for the shop's home page. Blank = fall back to the shop
+  // name / taglines / logo, as before.
+  seoTitle                   String   @default("") @map("seo_title")
+  seoDescription             String   @default("") @map("seo_description")
+  shareImage                 String?  @map("share_image")
   ownerDisplayName           String   @default("") @map("owner_display_name")
   ownerTitle                 String   @default("") @map("owner_title")
   ownerBio                   String   @default("") @map("owner_bio")
@@ -296,6 +302,10 @@ model Product {
   number                  Int
   slug                    String
   description             String   @default("")
+  // Search & sharing overrides for this product's page. Blank = use the
+  // name and description.
+  seoTitle                String   @default("") @map("seo_title")
+  seoDescription          String   @default("") @map("seo_description")
   price                   Int      @default(0)
   discountPrice           Int?     @map("discount_price")
   // The price affiliates pay when they resell this product — the source of

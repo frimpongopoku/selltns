@@ -575,6 +575,8 @@ export const GUIDES: Guide[] = [
       "apps/web/src/components/admin/product-flyer-manager.tsx",
       "apps/web/src/components/admin/collection-flyer-manager.tsx",
       "apps/web/src/components/admin/fulfillment-label-manager.tsx",
+      "apps/web/src/components/admin/search-sharing-fields.tsx",
+      "apps/web/src/lib/share-text.ts",
     ],
     minutes: 3,
     adminHref: "/admin/settings/qr-code",
@@ -583,6 +585,10 @@ export const GUIDES: Guide[] = [
       {
         title: "Your shop link",
         body: "Visit storefront in the sidebar (on a phone, at the top of More) shows your link. It always works, even if you connect your own domain later.",
+        points: [
+          "Choose the photo, title and description your link shows when shared: Settings → Store profile → Search & sharing.",
+          "Each product has its own Search & sharing section at the bottom of its page. Without one, a shared product shows its photo, price and description.",
+        ],
       },
       {
         title: "QR code",

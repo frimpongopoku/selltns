@@ -115,6 +115,13 @@ export const FAQS: Faq[] = [
 
   // ── Shop owners ─────────────────────────────────────────────
   {
+    id: "share-preview",
+    audience: "owner",
+    guide: "share",
+    q: "Can I change what my link shows when I share it on WhatsApp?",
+    a: "Yes. Settings → Store profile → Search & sharing sets the photo, title and description for your shop's link. Each product has the same section at the bottom of its page. WhatsApp and Facebook keep old previews for a while, so a link you shared before may take a day to update.",
+  },
+  {
     id: "social-links",
     audience: "owner",
     guide: "getting-started",

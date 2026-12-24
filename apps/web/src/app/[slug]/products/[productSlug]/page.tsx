@@ -16,6 +16,7 @@ import { productPath } from "@/lib/product-path";
 import { hasName, productName, productNumber } from "@/lib/product-name";
 
 import { coverPosition } from "@/lib/image-focus";
+import { productShareDescription } from "@/lib/share-text";
 export async function generateMetadata({
   params,
 }: {
@@ -27,34 +28,44 @@ export async function generateMetadata({
   const product = await getProduct(productSlug, tenant.id).catch(() => null);
   if (!product) return { title: "Product not found" };
   const name = productName(product);
-  const description = product.description.slice(0, 160);
+  const title = product.seoTitle?.trim() || name;
+  const description =
+    product.seoDescription?.trim() ||
+    product.description.replace(/\s+/g, " ").trim().slice(0, 160) ||
+    `${name} from ${tenant.name}.`;
   const canonical = getCanonicalUrl(tenant, productPath(product));
 
   // The price (and any discount) is the single most useful line a shared
-  // link's preview can show — lead the social-card description with it
-  // rather than burying it after the product copy.
-  const priceLine = isOnSale(product)
-    ? `Now ${formatMoney(discountedPrice(product))} (was ${formatMoney(product.price)}) — `
-    : `${formatMoney(product.price)} — `;
-  const socialDescription = `${priceLine}${description}`.slice(0, 200);
-  const images = product.images[0]
-    ? [{ url: product.images[0], alt: name }]
-    : undefined;
+  // link's preview can show, so it leads — unless the owner wrote their own
+  // sharing description.
+  const socialDescription =
+    product.seoDescription?.trim() ||
+    productShareDescription({
+      price: product.price,
+      salePrice: isOnSale(product) ? discountedPrice(product) : null,
+      description: product.description,
+      shopName: tenant.name,
+    });
+  // Product photo, else the shop's share photo or logo — never the generic
+  // Selltns card.
+  const image = product.images[0] || tenant.shareImage || tenant.logoUrl;
+  const images = image ? [{ url: image, alt: name }] : undefined;
 
   return {
-    title: name,
+    title,
     description,
     alternates: { canonical },
     openGraph: {
-      title: name,
+      title,
       description: socialDescription,
       url: canonical,
       type: "website",
+      siteName: tenant.name,
       images,
     },
     twitter: {
       card: "summary_large_image",
-      title: name,
+      title,
       description: socialDescription,
       images,
     },

@@ -82,6 +82,8 @@ export interface Product {
   number: number;
   slug: string;
   description: string;
+  seoTitle?: string;
+  seoDescription?: string;
   price: number;
   // A discounted "sale" price — only ever meaningful when set and lower than
   // `price`. `price` itself never changes when a discount is applied, so

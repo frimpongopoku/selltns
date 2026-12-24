@@ -18,15 +18,27 @@ export async function generateMetadata({
   const { slug } = await params;
   const tenant = await getTenantBySlug(slug).catch(() => null);
   if (!tenant) return { title: "Store not found" };
+  // Search & sharing (Settings → Store profile) first, then the shop's own
+  // name, taglines and logo.
+  const title = tenant.seoTitle?.trim() || tenant.name;
   const description =
-    tenant.heroTagline || tenant.footerTagline || `Shop with ${tenant.name} on Selltns.`;
+    tenant.seoDescription?.trim() ||
+    tenant.heroTagline ||
+    tenant.footerTagline ||
+    `Shop with ${tenant.name} on Selltns.`;
   const canonical = getCanonicalUrl(tenant);
+  // A chosen share photo, else the logo — real social crawlers decode either
+  // fine (WebP included; that limitation is specific to compositing through
+  // next/og's Satori renderer). With neither, opengraph-image.tsx renders
+  // the fallback card.
+  const image = tenant.shareImage || tenant.logoUrl;
+  const images = image ? [{ url: image, alt: tenant.name }] : undefined;
   return {
-    title: tenant.name,
+    title,
     description,
     alternates: { canonical },
     openGraph: {
-      title: tenant.name,
+      title,
       description,
       url: canonical,
       type: "website",
@@ -34,13 +46,14 @@ export async function generateMetadata({
       // rather than merging with it, so siteName has to be set here too —
       // otherwise Discord/etc. show the card with no publisher line.
       siteName: tenant.name,
-      // Point straight at the vendor's own logo when there is one — real
-      // social crawlers decode it fine (WebP included; that limitation is
-      // specific to compositing it through next/og's Satori renderer, not
-      // to how Facebook/WhatsApp/Discord fetch an og:image directly).
-      // Skips opengraph-image.tsx entirely for this request; that file is
-      // the fallback for when there's no logo to show instead.
-      images: tenant.logoUrl ? [{ url: tenant.logoUrl }] : undefined,
+      images,
+    },
+    twitter: {
+      // A wide share photo deserves the big card; a square logo doesn't.
+      card: tenant.shareImage ? "summary_large_image" : "summary",
+      title,
+      description,
+      images,
     },
   };
 }

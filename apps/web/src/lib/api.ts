@@ -123,6 +123,9 @@ export const updateTenantProfile = (
     logoUrl?: string | null;
     /** Paste a link or a handle; blank removes it. */
     socialLinks?: Partial<Record<"instagram" | "tiktok" | "facebook" | "x", string | null>>;
+    seoTitle?: string;
+    seoDescription?: string;
+    shareImage?: string | null;
   },
 ) =>
   adminRequest<Tenant>(`/tenants/${tenantId}/profile`, {

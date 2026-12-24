@@ -48,6 +48,10 @@ export interface Tenant {
   whatsappNumber: string | null;
   /** Handles only, e.g. { instagram: "facinated" }. Shown in the storefront footer. */
   socialLinks?: Partial<Record<"instagram" | "tiktok" | "facebook" | "x", string>>;
+  /** Search & sharing for the home page; blank = name / taglines / logo. */
+  seoTitle?: string;
+  seoDescription?: string;
+  shareImage?: string | null;
   ownerDisplayName: string;
   ownerTitle: string;
   ownerBio: string;
@@ -273,6 +277,9 @@ export interface Product {
   number: number;
   slug: string;
   description: string;
+  /** Search & sharing overrides; blank = name and description. */
+  seoTitle?: string;
+  seoDescription?: string;
   price: number;
   // The active sale price, only meaningful when set and lower than `price`.
   // `price` itself never changes when a discount is applied or removed.

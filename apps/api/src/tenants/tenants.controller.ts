@@ -109,6 +109,9 @@ export class TenantsController {
       whatsappNumber?: string | null;
       logoUrl?: string | null;
       socialLinks?: Partial<Record<SocialNetwork, string | null>>;
+      seoTitle?: string;
+      seoDescription?: string;
+      shareImage?: string | null;
     },
   ) {
     this.assertOwnTenant(id, user);

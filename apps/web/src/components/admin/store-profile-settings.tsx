@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { GalleryPicker } from "@/components/admin/gallery-picker";
+import { SearchSharingFields } from "@/components/admin/search-sharing-fields";
+import { shareDomain } from "@/lib/share-text";
 import { SocialIcon, SOCIAL_LABELS, type SocialNetwork } from "@/components/storefront/social-icons";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -95,6 +98,7 @@ export function StoreProfileSettings({ tenant }: { tenant: Tenant }) {
       </Card>
 
       <SocialLinksCard tenant={tenant} />
+      <SearchSharingCard tenant={tenant} />
       <OwnershipInfoCard tenant={tenant} />
       <ContactSectionCard tenant={tenant} />
       <BespokeRequestsCard tenant={tenant} />
@@ -170,6 +174,70 @@ function SocialLinksCard({ tenant }: { tenant: Tenant }) {
             />
           </div>
         ))}
+        <div>
+          <Button onClick={handleSave} disabled={!dirty || saving}>
+            {saving ? "Saving…" : "Save"}
+          </Button>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+function SearchSharingCard({ tenant }: { tenant: Tenant }) {
+  const router = useRouter();
+  const [title, setTitle] = useState(tenant.seoTitle ?? "");
+  const [description, setDescription] = useState(tenant.seoDescription ?? "");
+  const [image, setImage] = useState<string[]>(tenant.shareImage ? [tenant.shareImage] : []);
+  const [saving, setSaving] = useState(false);
+  const dirty =
+    title !== (tenant.seoTitle ?? "") ||
+    description !== (tenant.seoDescription ?? "") ||
+    (image[0] ?? null) !== (tenant.shareImage ?? null);
+
+  async function handleSave() {
+    setSaving(true);
+    try {
+      await updateTenantProfile(tenant.id, {
+        seoTitle: title,
+        seoDescription: description,
+        shareImage: image[0] ?? null,
+      });
+      toast.success("Saved. New shares of your link use this.");
+      router.refresh();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Couldn't save. Please try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <Card className="p-5">
+      <p className="text-sm font-medium">Search &amp; sharing</p>
+      <p className="mt-1 text-xs text-muted-foreground">
+        What Google and link previews on WhatsApp, Instagram and Facebook show for your shop. Leave a field blank to
+        use your shop name, tagline and logo.
+      </p>
+      <div className="mt-4 flex flex-col gap-4">
+        <div>
+          <Label>Share photo</Label>
+          <p className="mt-0.5 text-xs text-muted-foreground">A wide photo works best, about twice as wide as it is tall.</p>
+          <div className="mt-1.5">
+            <GalleryPicker tenantId={tenant.id} selected={image} onChange={(urls) => setImage(urls.slice(-1))} max={1} />
+          </div>
+        </div>
+        <SearchSharingFields
+          idPrefix="store"
+          title={title}
+          description={description}
+          onTitleChange={setTitle}
+          onDescriptionChange={setDescription}
+          fallbackTitle={tenant.name}
+          fallbackDescription={tenant.heroTagline || tenant.footerTagline || `Shop with ${tenant.name} on Selltns.`}
+          image={image[0] ?? tenant.logoUrl}
+          domain={shareDomain(tenant)}
+        />
         <div>
           <Button onClick={handleSave} disabled={!dirty || saving}>
             {saving ? "Saving…" : "Save"}

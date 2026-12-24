@@ -22,6 +22,11 @@ import {
   PRODUCTS_PAGE_SIZE_MAX,
 } from './products.constants';
 import type { Product, PreorderInfo } from '../common/types';
+import {
+  SEO_DESCRIPTION_MAX,
+  SEO_TITLE_MAX,
+  seoText,
+} from '../common/seo-text';
 import { attachPreorderInfo } from '../common/preorder-info';
 import type { Product as PrismaProduct } from '@prisma/client';
 import { AffiliatesService } from '../affiliates/affiliates.service';
@@ -443,6 +448,9 @@ export class ProductsService {
     const fields = {
       title,
       description: input.description ?? '',
+      seoTitle: seoText(input.seoTitle, SEO_TITLE_MAX, 'title') ?? '',
+      seoDescription:
+        seoText(input.seoDescription, SEO_DESCRIPTION_MAX, 'description') ?? '',
       price,
       discountPrice: resolveDiscountPrice(input.discountPrice, price, null),
       affiliatePrice: resolveAffiliatePrice(input.affiliatePrice, price, null),
@@ -502,6 +510,11 @@ export class ProductsService {
         title: input.title !== undefined ? input.title.trim() : existing.title,
         slug,
         description: input.description ?? existing.description,
+        seoTitle:
+          seoText(input.seoTitle, SEO_TITLE_MAX, 'title') ?? existing.seoTitle,
+        seoDescription:
+          seoText(input.seoDescription, SEO_DESCRIPTION_MAX, 'description') ??
+          existing.seoDescription,
         price,
         discountPrice: resolveDiscountPrice(
           input.discountPrice,

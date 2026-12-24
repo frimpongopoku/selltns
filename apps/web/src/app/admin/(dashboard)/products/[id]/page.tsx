@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { getProduct } from "@/lib/api";
 import { getMe } from "@/lib/get-me";
+import { shareDomain } from "@/lib/share-text";
 import { ProductForm } from "@/components/admin/product-form";
 import { ProductFlyerManager } from "@/components/admin/product-flyer-manager";
 import { AffiliateVisibilityManager } from "@/components/admin/affiliate-visibility-manager";
@@ -22,7 +23,12 @@ export default async function EditProductPage({
       <h1 className="text-2xl font-semibold">{productName(product)}</h1>
       <p className="text-sm text-muted-foreground">Edit product details.</p>
       <div className="mt-7">
-        <ProductForm tenantId={me.tenant.id} product={product} />
+        <ProductForm
+          tenantId={me.tenant.id}
+          product={product}
+          shopName={me.tenant.name}
+          shareDomain={shareDomain(me.tenant)}
+        />
       </div>
 
       <div className="mt-12 max-w-3xl border-t pt-8">

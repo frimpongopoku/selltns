@@ -1,4 +1,9 @@
 import {
+  SEO_DESCRIPTION_MAX,
+  SEO_TITLE_MAX,
+  seoText,
+} from '../common/seo-text';
+import {
   BadRequestException,
   ConflictException,
   Inject,
@@ -73,6 +78,9 @@ export class TenantsService {
       whatsappNumber?: string | null;
       logoUrl?: string | null;
       socialLinks?: Partial<Record<SocialNetwork, string | null>>;
+      seoTitle?: string;
+      seoDescription?: string;
+      shareImage?: string | null;
     },
   ): Promise<Tenant> {
     const socialLinks =
@@ -97,6 +105,13 @@ export class TenantsService {
           whatsappNumber: input.whatsappNumber,
           logoUrl: input.logoUrl,
           socialLinks,
+          seoTitle: seoText(input.seoTitle, SEO_TITLE_MAX, 'title'),
+          seoDescription: seoText(
+            input.seoDescription,
+            SEO_DESCRIPTION_MAX,
+            'description',
+          ),
+          shareImage: input.shareImage,
         },
       })
       .catch(() => {
