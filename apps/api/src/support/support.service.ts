@@ -13,8 +13,16 @@ export type SupportMessageAudience = 'platform' | 'biibisoft';
 export type SupportTicketKind = 'bug' | 'suggestion' | 'question';
 export type SupportTicketStatus = 'new' | 'in_progress' | 'done';
 
-export const TICKET_KINDS: SupportTicketKind[] = ['bug', 'suggestion', 'question'];
-export const TICKET_STATUSES: SupportTicketStatus[] = ['new', 'in_progress', 'done'];
+export const TICKET_KINDS: SupportTicketKind[] = [
+  'bug',
+  'suggestion',
+  'question',
+];
+export const TICKET_STATUSES: SupportTicketStatus[] = [
+  'new',
+  'in_progress',
+  'done',
+];
 
 export interface SubmitSupportMessageInput {
   name: string;
@@ -59,7 +67,18 @@ export function publicPagePath(pageUrl: string): string {
     const url = new URL(pageUrl);
     const parts = url.pathname.split('/').filter(Boolean);
     const cleaned = parts.map((part, i) => {
-      if (i === 0 && !['admin', 'help', 'sheet', 'drop', 'demo', 'register', 'superadmin'].includes(part)) {
+      if (
+        i === 0 &&
+        ![
+          'admin',
+          'help',
+          'sheet',
+          'drop',
+          'demo',
+          'register',
+          'superadmin',
+        ].includes(part)
+      ) {
         return ':shop';
       }
       // IDs and tokens: anything long or with digits mixed in.
@@ -70,6 +89,24 @@ export function publicPagePath(pageUrl: string): string {
   } catch {
     return '';
   }
+}
+
+/**
+ * Message text with contact details and IDs taken out, for the public feed:
+ * emails, phone numbers, and the IDs/tokens in any link (a tracking link
+ * would otherwise open someone's order).
+ */
+export function redactText(text: string): string {
+  return text
+    .replace(/https?:\/\/[^\s<>"')]+/gi, (url) => {
+      try {
+        return `${new URL(url).host}${publicPagePath(url)}`;
+      } catch {
+        return '[link]';
+      }
+    })
+    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[email]')
+    .replace(/\+?\d[\d\s().-]{7,}\d/g, '[phone]');
 }
 
 @Injectable()
@@ -111,12 +148,16 @@ export class SupportService {
       throw new BadRequestException('That name or email is too long.');
     }
     if (message.length > MAX_MESSAGE_LENGTH) {
-      throw new BadRequestException('That message is too long. Please keep it under 5,000 characters.');
+      throw new BadRequestException(
+        'That message is too long. Please keep it under 5,000 characters.',
+      );
     }
 
     const audience: SupportMessageAudience =
       input.audience === 'biibisoft' ? 'biibisoft' : 'platform';
-    const kind: SupportTicketKind = TICKET_KINDS.includes(input.kind as SupportTicketKind)
+    const kind: SupportTicketKind = TICKET_KINDS.includes(
+      input.kind as SupportTicketKind,
+    )
       ? (input.kind as SupportTicketKind)
       : 'question';
 
@@ -157,7 +198,9 @@ export class SupportService {
         .catch((err) => {
           // The message is already persisted — a failed notification
           // shouldn't fail the whole request, just get logged for follow-up.
-          this.logger.error(`Failed to send support notification email: ${err}`);
+          this.logger.error(
+            `Failed to send support notification email: ${err}`,
+          );
         });
     } else {
       this.logger.warn(
@@ -171,7 +214,11 @@ export class SupportService {
   // ── Superadmin inbox ──────────────────────────────────────────
 
   private async withTenants<T extends { tenantId: string | null }>(rows: T[]) {
-    const ids = [...new Set(rows.map((r) => r.tenantId).filter((id): id is string => !!id))];
+    const ids = [
+      ...new Set(
+        rows.map((r) => r.tenantId).filter((id): id is string => !!id),
+      ),
+    ];
     const tenants = ids.length
       ? await this.prisma.tenant.findMany({
           where: { id: { in: ids } },
@@ -179,10 +226,16 @@ export class SupportService {
         })
       : [];
     const byId = new Map(tenants.map((t) => [t.id, t]));
-    return rows.map((r) => ({ ...r, tenant: r.tenantId ? (byId.get(r.tenantId) ?? null) : null }));
+    return rows.map((r) => ({
+      ...r,
+      tenant: r.tenantId ? (byId.get(r.tenantId) ?? null) : null,
+    }));
   }
 
-  async list(filter: { status?: SupportTicketStatus; kind?: SupportTicketKind }) {
+  async list(filter: {
+    status?: SupportTicketStatus;
+    kind?: SupportTicketKind;
+  }) {
     const rows = await this.prisma.supportMessage.findMany({
       where: { status: filter.status, kind: filter.kind },
       orderBy: { createdAt: 'desc' },
@@ -196,7 +249,11 @@ export class SupportService {
       by: ['status'],
       _count: { _all: true },
     });
-    const out: Record<SupportTicketStatus, number> = { new: 0, in_progress: 0, done: 0 };
+    const out: Record<SupportTicketStatus, number> = {
+      new: 0,
+      in_progress: 0,
+      done: 0,
+    };
     for (const g of grouped) {
       if (g.status in out) out[g.status as SupportTicketStatus] = g._count._all;
     }
@@ -225,7 +282,10 @@ export class SupportService {
     userAgent: string;
   }) {
     const firstLine = row.message.split('\n').find((l) => l.trim()) ?? '';
-    const title = firstLine.length > 80 ? `${firstLine.slice(0, 77).trimEnd()}…` : firstLine;
+    const title =
+      firstLine.length > 80
+        ? `${firstLine.slice(0, 77).trimEnd()}…`
+        : firstLine;
     const page = publicPagePath(row.pageUrl);
     const body = [
       row.message,
@@ -235,7 +295,7 @@ export class SupportService {
       row.userAgent ? `**Device:** ${row.userAgent}` : null,
       `**Selltns ticket:** \`${row.id}\``,
       '',
-      '_Filed from a Selltns support report. The reporter\'s details stay private in the superadmin Support inbox._',
+      "_Filed from a Selltns support report. The reporter's details stay private in the superadmin Support inbox._",
     ]
       .filter((line) => line !== null)
       .join('\n');
@@ -249,7 +309,14 @@ export class SupportService {
   }
 
   private async applyStatus(
-    row: { id: string; status: string; kind: string; name: string; email: string; message: string },
+    row: {
+      id: string;
+      status: string;
+      kind: string;
+      name: string;
+      email: string;
+      message: string;
+    },
     status: SupportTicketStatus,
   ) {
     if (row.status === status) return { ok: true as const, notified: false };
@@ -271,16 +338,18 @@ export class SupportService {
               : 'Your Selltns idea is done',
           html: `
             <p>Hi ${escapeHtml(row.name)},</p>
-            <p>${row.kind === 'bug' ? 'Thanks for reporting this. It\'s now fixed.' : 'Thanks for the idea. We\'ve built it.'}</p>
+            <p>${row.kind === 'bug' ? "Thanks for reporting this. It's now fixed." : "Thanks for the idea. We've built it."}</p>
             <blockquote style="margin: 0; padding-left: 12px; border-left: 3px solid #ddd; color: #555; white-space: pre-wrap;">${escapeHtml(row.message.slice(0, 600))}</blockquote>
             <p>If something still isn't right, reply to this email.</p>
             <p>— The Selltns team</p>
           `,
-          text: `Hi ${row.name},\n\n${row.kind === 'bug' ? 'Thanks for reporting this. It\'s now fixed.' : 'Thanks for the idea. We\'ve built it.'}\n\n> ${row.message.slice(0, 600)}\n\nIf something still isn't right, reply to this email.\n\n— The Selltns team`,
+          text: `Hi ${row.name},\n\n${row.kind === 'bug' ? "Thanks for reporting this. It's now fixed." : "Thanks for the idea. We've built it."}\n\n> ${row.message.slice(0, 600)}\n\nIf something still isn't right, reply to this email.\n\n— The Selltns team`,
         })
         .catch((err) => {
           notified = false;
-          this.logger.error(`Failed to email reporter for ticket ${row.id}: ${err}`);
+          this.logger.error(
+            `Failed to email reporter for ticket ${row.id}: ${err}`,
+          );
         });
     }
     return { ok: true as const, notified };
@@ -295,12 +364,20 @@ export class SupportService {
     const title = input.title?.trim() ?? '';
     const body = input.body?.trim() ?? '';
     if (!title) throw new BadRequestException('Give the issue a title.');
-    if (title.length > 200) throw new BadRequestException('Keep the title under 200 characters.');
+    if (title.length > 200)
+      throw new BadRequestException('Keep the title under 200 characters.');
 
     const issue = await this.github.createIssue({
       title,
       body,
-      labels: [row.kind === 'bug' ? 'bug' : row.kind === 'suggestion' ? 'suggestion' : 'question', 'from-support'],
+      labels: [
+        row.kind === 'bug'
+          ? 'bug'
+          : row.kind === 'suggestion'
+            ? 'suggestion'
+            : 'question',
+        'from-support',
+      ],
     });
     await this.prisma.supportMessage.update({
       where: { id },
@@ -316,7 +393,10 @@ export class SupportService {
   // ── GitHub webhook ────────────────────────────────────────────
 
   /** Closing a linked issue finishes its ticket; reopening puts it back in progress. */
-  async handleIssueEvent(action: string | undefined, issueNumber: number | undefined) {
+  async handleIssueEvent(
+    action: string | undefined,
+    issueNumber: number | undefined,
+  ) {
     if (!issueNumber || (action !== 'closed' && action !== 'reopened')) {
       return { handled: false };
     }
@@ -332,29 +412,33 @@ export class SupportService {
   // ── Bot feed ──────────────────────────────────────────────────
 
   /**
-   * Tickets for an agent to read without signing in (token-protected, see
-   * SupportFeedController). Leaves out the reporter's name and email: an
-   * agent needs what went wrong, not who said it.
+   * Problem reports and ideas, readable by anyone without signing in, so an
+   * agent can pick them up and fix them (scripts/tickets.mjs). Public, so it
+   * never includes who sent it or their shop, skips questions (often
+   * personal) and messages to Biibisoft, and redacts the text.
    */
-  async feed(filter: { statuses: SupportTicketStatus[]; since?: Date; limit: number }) {
+  async feed(filter: {
+    statuses: SupportTicketStatus[];
+    since?: Date;
+    limit: number;
+  }) {
     const rows = await this.prisma.supportMessage.findMany({
       where: {
         audience: 'platform',
+        kind: { in: ['bug', 'suggestion'] },
         status: { in: filter.statuses },
         createdAt: filter.since ? { gte: filter.since } : undefined,
       },
       orderBy: { createdAt: 'desc' },
       take: filter.limit,
     });
-    const withTenants = await this.withTenants(rows);
-    return withTenants.map((r) => ({
+    return rows.map((r) => ({
       id: r.id,
       kind: r.kind,
       status: r.status,
-      message: r.message,
+      message: redactText(r.message),
       page: publicPagePath(r.pageUrl),
       device: r.userAgent,
-      shop: r.tenant?.slug ?? null,
       githubIssue: r.githubIssueUrl,
       createdAt: r.createdAt,
       resolvedAt: r.resolvedAt,

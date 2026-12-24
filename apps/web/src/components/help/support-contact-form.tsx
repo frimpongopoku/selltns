@@ -178,6 +178,12 @@ export function SupportContactForm({
           value={message}
           onChange={(e) => setMessage(e.target.value)}
         />
+        {showKinds && kind !== "question" && (
+          <p className="mt-1.5 text-xs text-muted-foreground">
+            We work from an open list of problems and ideas. Your name, emails and phone numbers are left out of it.
+            Don&apos;t include passwords.
+          </p>
+        )}
       </div>
       <div>
         <Button type="submit" disabled={sending}>

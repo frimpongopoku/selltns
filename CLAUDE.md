@@ -11,3 +11,7 @@ Every feature change updates the docs that describe it, in the same commit:
 - **New feature with no guide yet?** Add one, with `covers` listing the files it describes.
 
 `covers` on each guide and FAQ lists the code it describes. The pre-commit hook (`scripts/check-docs.mjs`, enabled by `npm install` through `core.hooksPath`) fails a commit that changes covered code without touching the docs. When the docs really are still accurate, commit with `SKIP_DOCS_CHECK=1`. Don't use that to skip a real update. Moving or renaming a covered file? Update `covers`; `npm run docs:check` reports paths that no longer exist.
+
+## Reading user reports
+
+Problem reports and ideas from the help form: run `npm run tickets` (add `-- --json` or `-- --status=new,in_progress,done`). No login or key needed; it reads the public, de-identified feed at `https://api.selltns.com/support/feed`. Full details (who sent it, their shop) are only in Superadmin → Support.

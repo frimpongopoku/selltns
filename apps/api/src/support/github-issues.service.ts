@@ -1,4 +1,8 @@
-import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 // Thin client for the one GitHub call Selltns makes: opening an issue from a
@@ -30,23 +34,28 @@ export class GithubIssuesService {
   }): Promise<{ number: number; url: string }> {
     if (!this.configured) {
       throw new ServiceUnavailableException(
-        'GitHub isn\'t connected. Set GITHUB_ISSUES_TOKEN and GITHUB_ISSUES_REPO on the API.',
+        "GitHub isn't connected. Set GITHUB_ISSUES_TOKEN and GITHUB_ISSUES_REPO on the API.",
       );
     }
-    const res = await fetch(`https://api.github.com/repos/${this.repo}/issues`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-        Accept: 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'Content-Type': 'application/json',
-        'User-Agent': 'selltns-support',
+    const res = await fetch(
+      `https://api.github.com/repos/${this.repo}/issues`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${this.token}`,
+          Accept: 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+          'Content-Type': 'application/json',
+          'User-Agent': 'selltns-support',
+        },
+        body: JSON.stringify(input),
       },
-      body: JSON.stringify(input),
-    });
+    );
     if (!res.ok) {
       const detail = await res.text();
-      this.logger.error(`GitHub issue create failed (${res.status}): ${detail}`);
+      this.logger.error(
+        `GitHub issue create failed (${res.status}): ${detail}`,
+      );
       throw new ServiceUnavailableException(
         `GitHub refused the issue (${res.status}). Check the token can write Issues on ${this.repo}.`,
       );
@@ -56,7 +65,10 @@ export class GithubIssuesService {
   }
 
   /** Checks GitHub's X-Hub-Signature-256 header against the raw request body. */
-  verifyWebhook(rawBody: Buffer | undefined, signature: string | undefined): boolean {
+  verifyWebhook(
+    rawBody: Buffer | undefined,
+    signature: string | undefined,
+  ): boolean {
     if (!this.webhookSecret || !rawBody || !signature?.startsWith('sha256=')) {
       return false;
     }
@@ -69,6 +81,10 @@ export class GithubIssuesService {
 
   /** The issue's repo matches the one we file into (so a webhook on another repo can't close tickets). */
   isOurRepo(fullName: string | undefined): boolean {
-    return !!fullName && !!this.repo && fullName.toLowerCase() === this.repo.toLowerCase();
+    return (
+      !!fullName &&
+      !!this.repo &&
+      fullName.toLowerCase() === this.repo.toLowerCase()
+    );
   }
 }

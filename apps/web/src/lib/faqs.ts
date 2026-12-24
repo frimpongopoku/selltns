@@ -126,7 +126,7 @@ export const FAQS: Faq[] = [
     audience: "owner",
     guide: "report-a-problem",
     q: "Who can see what I report?",
-    a: "Only the Selltns team. If we track a fix in public, we only share a short description of the problem. Your name, email, shop and customers' details stay private.",
+    a: "Your name, email and shop are only seen by the Selltns team. To get fixes done faster, the text of problems and ideas goes on an open list with emails, phone numbers and order links removed. Questions are never on it. So don't put passwords or anything private in a report.",
   },
   {
     id: "use-on-phone",

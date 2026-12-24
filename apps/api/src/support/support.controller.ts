@@ -5,7 +5,6 @@ import {
   Get,
   Headers,
   HttpCode,
-  NotFoundException,
   Param,
   Post,
   Query,
@@ -16,7 +15,6 @@ import {
 import type { RawBodyRequest } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import type { Request } from 'express';
-import { timingSafeEqual } from 'node:crypto';
 import {
   SupportService,
   TICKET_KINDS,
@@ -49,37 +47,33 @@ export class SupportController {
     return this.supportService.submit(body, userAgent ?? '');
   }
 
-  // Read-only ticket feed for an agent or script, no sign-in: send
-  // `Authorization: Bearer $SUPPORT_FEED_TOKEN`. Off (404) until the token
-  // is set. See scripts/tickets.mjs.
+  // Public, read-only feed of problem reports and ideas, de-identified
+  // (see SupportService.feed) — no sign-in, so an agent can read and fix
+  // them: `npm run tickets` (scripts/tickets.mjs).
   @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @Get('feed')
   feed(
-    @Headers('authorization') authorization?: string,
     @Query('status') status?: string,
     @Query('since') since?: string,
     @Query('limit') limit?: string,
   ) {
-    const expected = process.env.SUPPORT_FEED_TOKEN;
-    if (!expected || expected === 'CHANGE_ME') throw new NotFoundException();
-    const given = authorization?.startsWith('Bearer ') ? authorization.slice(7) : '';
-    const a = Buffer.from(given);
-    const b = Buffer.from(expected);
-    if (a.length !== b.length || !timingSafeEqual(a, b)) {
-      throw new UnauthorizedException('Bad or missing feed token');
-    }
-
     const statuses = (status ?? 'new,in_progress')
       .split(',')
       .map((s) => s.trim())
-      .filter((s): s is SupportTicketStatus => TICKET_STATUSES.includes(s as SupportTicketStatus));
+      .filter((s): s is SupportTicketStatus =>
+        TICKET_STATUSES.includes(s as SupportTicketStatus),
+      );
     if (statuses.length === 0) throw new BadRequestException('Unknown status');
     const sinceDate = since ? new Date(since) : undefined;
     if (sinceDate && Number.isNaN(sinceDate.getTime())) {
       throw new BadRequestException('since must be an ISO date');
     }
     const take = Math.min(Math.max(Number(limit) || 50, 1), 200);
-    return this.supportService.feed({ statuses, since: sinceDate, limit: take });
+    return this.supportService.feed({
+      statuses,
+      since: sinceDate,
+      limit: take,
+    });
   }
 
   // GitHub "Issues" webhook: closing a linked issue marks its ticket Done
@@ -100,8 +94,12 @@ export class SupportController {
       issue?: { number?: number };
       repository?: { full_name?: string };
     };
-    if (!this.github.isOurRepo(payload.repository?.full_name)) return { handled: false };
-    return this.supportService.handleIssueEvent(payload.action, payload.issue?.number);
+    if (!this.github.isOurRepo(payload.repository?.full_name))
+      return { handled: false };
+    return this.supportService.handleIssueEvent(
+      payload.action,
+      payload.issue?.number,
+    );
   }
 }
 
@@ -144,7 +142,10 @@ export class SuperAdminSupportController {
   }
 
   @Post(':id/github')
-  sendToGithub(@Param('id') id: string, @Body() body: { title?: string; body?: string }) {
+  sendToGithub(
+    @Param('id') id: string,
+    @Body() body: { title?: string; body?: string },
+  ) {
     return this.supportService.sendToGithub(id, body);
   }
 }

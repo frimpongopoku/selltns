@@ -710,6 +710,7 @@ export const GUIDES: Guide[] = [
         points: [
           "For a problem, say what you tapped, what you expected and what happened instead.",
           "We can see which page you sent it from, so you don't need to paste the link.",
+          "Problems and ideas go on an open list we work from, with your name, emails and phone numbers left out. Don't include passwords.",
         ],
       },
       {
