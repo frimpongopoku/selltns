@@ -354,7 +354,9 @@ export const GUIDES: Guide[] = [
       {
         title: "Add products and set their order",
         body: "Tap Add products to pick from your catalog. Use the arrows to set the order customers see. You can include products you resell for other shops too.",
-        points: ["The count on each collection includes the products you resell."],
+        points: [
+          "The count on each collection is its live products, the same number your shop shows, including ones you resell. Hidden products are counted separately.",
+        ],
       },
       {
         title: "Turn it on and share it",

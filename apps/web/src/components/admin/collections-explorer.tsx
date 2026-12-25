@@ -144,7 +144,7 @@ export function CollectionsExplorer({ tenantId, tenant }: { tenantId: string; te
                     <div className="p-5 pb-3">
                       <p className="font-medium">{collection.title}</p>
                       <p className="mt-1 text-sm text-muted-foreground">
-                        {collection.products.length} {collection.products.length === 1 ? "product" : "products"}
+                        {liveCountLabel(collection.products)}
                         {collection.type === "PREORDER"
                           ? ` · ${
                               collection.depositType === "FULL"
@@ -215,4 +215,13 @@ export function CollectionsExplorer({ tenantId, tenant }: { tenantId: string; te
       </Dialog>
     </div>
   );
+}
+
+// Matches the storefront, which counts only live products; hidden ones
+// are named separately so the two numbers never seem to disagree.
+function liveCountLabel(products: { isActive: boolean }[]): string {
+  const live = products.filter((p) => p.isActive).length;
+  const hidden = products.length - live;
+  const liveText = `${live.toLocaleString("en-GH")} ${live === 1 ? "product" : "products"}`;
+  return hidden > 0 ? `${liveText} · ${hidden.toLocaleString("en-GH")} hidden` : liveText;
 }

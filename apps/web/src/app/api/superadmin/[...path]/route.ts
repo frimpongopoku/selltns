@@ -49,6 +49,9 @@ export async function POST(request: Request, { params }: RouteContext) {
 export async function PATCH(request: Request, { params }: RouteContext) {
   return proxy(request, (await params).path);
 }
+export async function PUT(request: Request, { params }: RouteContext) {
+  return proxy(request, (await params).path);
+}
 export async function DELETE(request: Request, { params }: RouteContext) {
   return proxy(request, (await params).path);
 }
